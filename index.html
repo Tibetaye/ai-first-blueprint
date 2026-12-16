@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-first blueprint</title>
-<meta name="claude:search" content="A business transformation workspace for small service companies, starting with marketing agencies. Upload company documents or answer an adaptive interview, then get an AI-first blueprint with a readiness assessment, editable process map, human-AI task allocation, an editable org chart with AI agents, agent and workflow specs, ROI and a roadmap. Build, test, approve and monitor a Client Reporting Agent, and export the blueprint as PDF or JSON. Like a consultant's report, org chart editor and agent builder in one, in pale pink, teal and claret.">
+<meta name="claude:search" content="A business transformation workspace for small service companies, starting with marketing agencies. Upload documents or answer an adaptive interview to get an AI-first blueprint: readiness, process map, human-AI split, editable org chart, agent specs, ROI and roadmap. An AI Lab shows the organisation and each agent's workflow as 3D models with an integration guide. Build and approve a Client Reporting Agent and export PDF or JSON. Pale pink, teal and claret.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -134,6 +134,20 @@ td input,td select{min-height:38px;padding:6px 8px;font-size:15px}
 details summary{cursor:pointer;font-weight:600;min-height:32px}
 @media(min-width:601px){.ptab{min-width:860px}.ptab td:first-child{min-width:200px}}
 @media(max-width:600px){#co{display:none}.logo{font-size:16px}header .band{padding-block:8px}}
+.labwrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 300px;margin-top:14px}
+@media(max-width:860px){.labwrap{grid-template-columns:minmax(0,1fr)}}
+.stage{position:relative;height:clamp(380px,62vh,620px);border-radius:16px;overflow:hidden;background:#1c1512;touch-action:none}
+.stage canvas{display:block;outline:none}
+.lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lbl{position:absolute;left:0;top:0;font-size:13px;font-weight:600;color:#f6ece8;background:rgba(28,21,18,.78);padding:3px 8px;border-radius:6px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.lbl.ai{color:#fff;background:rgba(153,15,61,.88)}.lbl.lead{background:#f6ece8;color:#1a1817}.lbl.dept{font-size:14px;background:none;font-weight:800}
+.lbl.st-human{background:rgba(13,118,128,.9)}.lbl.st-ai{background:rgba(153,15,61,.88)}.lbl.st-trigger{background:#f2c26b;color:#1a1817}.lbl.exc{background:#e8452c;color:#fff;white-space:normal;width:max-content;max-width:180px}.lbl.warn{background:#f2c26b;color:#1a1817}
+.sctl{position:absolute;right:10px;bottom:10px;display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sctl button{background:rgba(28,21,18,.85);color:#f6ece8;border-color:#40322c}
+.sctl button[aria-pressed=true]{border-color:#4fb8c1;color:#4fb8c1}
+.side{align-self:start}
+#flowList li{padding:3px 6px;border-radius:6px}#flowList li.on{background:var(--clabg);color:var(--cla);font-weight:700}
+.gsteps{display:grid;gap:12px}.gstep{padding:10px 0;border-bottom:1px solid var(--line)}.gstep:last-child{border:0}
 footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -148,8 +162,9 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
     <a href="#business" data-v="business"><b>1</b>Business</a>
     <a href="#intake" data-v="intake"><b>2</b>Understand</a>
     <a href="#blueprint" data-v="blueprint"><b>3</b>Blueprint</a>
-    <a href="#agent" data-v="agent"><b>4</b>Reporting agent</a>
-    <a href="#export" data-v="export"><b>5</b>Export</a>
+    <a href="#lab" data-v="lab"><b>4</b>AI Lab</a>
+    <a href="#agent" data-v="agent"><b>5</b>Reporting agent</a>
+    <a href="#export" data-v="export"><b>6</b>Export</a>
   </nav>
 </div></div></header>
 <main id="main" class="band"><div class="wrap"><p class="busy">Loading your workspace</p></div></main>
@@ -217,7 +232,7 @@ function defaultAgentCfg(spec){
   };
 }
 function blankAgent(){return {cfg:defaultAgentCfg(),stage:0,defined:false,configured:false,approval:null,active:false,paused:false,runs:[],log:[]}}
-function blank(){return {v:1,profile:{name:'',country:'',industry:'Marketing or creative agency',size:'',services:'',objectives:'',systems:'',currency:'USD',rate:45},docs:[],interview:{msgs:[],done:false},bp:null,agent:blankAgent(),updated:null,example:false}}
+function blank(){return {v:1,profile:{name:'',country:'',industry:'Marketing or creative agency',size:'',services:'',objectives:'',systems:'',currency:'USD',rate:45},docs:[],interview:{msgs:[],done:false},bp:null,agent:blankAgent(),guides:{},guideDone:{},updated:null,example:false}}
 
 /* ---------- example workspace (marked as sample) ---------- */
 function exampleWorkspace(){
@@ -347,7 +362,7 @@ function context(){
 
 /* ---------- views ---------- */
 let view='business',agentStep=null;
-const views={business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,export:vExport};
+const views={business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,lab:vLab,export:vExport};
 function route(){
   const h=location.hash.slice(1);view=views[h]?h:'business';
   render();
@@ -360,9 +375,10 @@ function render(){
   after();
 }
 function done(v){
-  return {business:!!S.profile.name,intake:S.interview.done||S.docs.some(d=>d.summary),blueprint:!!S.bp,agent:!!S.agent.active,export:false}[v];
+  return {business:!!S.profile.name,intake:S.interview.done||S.docs.some(d=>d.summary),blueprint:!!S.bp,lab:Object.keys(S.guides||{}).length>0,agent:!!S.agent.active,export:false}[v];
 }
 function after(){
+  if(view==='lab')mountLab();else disposeLab();
   if(view==='intake'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
 }
 
@@ -754,6 +770,224 @@ async function run(kind){
   busy.run=false;save();render();
 }
 
+/* ----- AI Lab (3D) ----- */
+let labSel='org',lab=null,labPick=null;
+const THREE_URL='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+function agentFlow(a){
+  const b=S.bp,w=b.workflows.find(x=>x.agent===a.id)||b.workflows.find(x=>x.name&&a.name&&x.name.toLowerCase().includes(a.name.split(' ')[1]?.toLowerCase()||'§'));
+  if(w)return {name:w.name,owner:w.owner,trigger:w.trigger,steps:w.steps,exceptions:w.exceptions,derived:false};
+  const st=[];lines(a.sources).slice(0,1).forEach(s=>st.push(['system','Receive input from '+s]));
+  lines(a.tasks).slice(0,4).forEach(t=>st.push(['ai',t]));
+  st.push(['human',(a.supervisor||'Supervisor')+' reviews and approves']);st.push(['system','Record the outcome in the audit log']);
+  return {name:a.name+' workflow',owner:a.supervisor,trigger:lines(a.sources)[0]?'New item from '+lines(a.sources)[0]:'Scheduled run',steps:st,exceptions:lines(a.escalation).slice(0,2).map(x=>'Escalate: '+x),derived:true};
+}
+function vLab(){
+  if(!S.bp)return `<h1>AI Lab</h1><div class="card"><p>The lab shows your blueprint in 3D. Draft a blueprint first.</p><a class="btn pri" href="#blueprint">Go to the blueprint</a></div>`;
+  const b=S.bp,ag=b.agents,isOrg=labSel==='org',a=ag.find(x=>x.id===labSel);
+  if(!isOrg&&!a)labSel='org';
+  const f=a?agentFlow(a):null;
+  return `<div class="row" style="justify-content:space-between;align-items:end"><div><h1>AI Lab</h1><p class="mute" style="margin:0">Your blueprint in 3D. Drag to turn, scroll or pinch to zoom, tap a shape for details.</p></div></div>
+  <div class="scroll" style="margin-top:14px"><div class="row" style="flex-wrap:nowrap" role="tablist">
+   <button role="tab" aria-selected="${labSel==='org'}" class="sm ${labSel==='org'?'pri':''}" data-act="labSel" data-id="org" style="flex:none">Organisation</button>
+   ${ag.map(x=>`<button role="tab" aria-selected="${labSel===x.id}" class="sm ${labSel===x.id?'pri':''}" data-act="labSel" data-id="${esc(x.id)}" style="flex:none">${esc(x.name)}</button>`).join('')}</div></div>
+  <div class="labwrap">
+   <div class="stage" id="stage"><div class="lbls" id="lbls"></div><p class="busy" id="stageMsg" style="position:absolute;left:16px;top:12px;color:#d9cbc5">Loading the 3D lab</p>
+    <div class="sctl"><button class="sm" data-act="labSpin" aria-pressed="${lab?.spin!==false}">Auto-rotate</button><button class="sm" data-act="labReset">Reset view</button>${isOrg?'':'<button class="sm" data-act="labPlay">Replay flow</button>'}</div></div>
+   <aside class="card side" id="labSide">${isOrg?orgLegend():flowLegend(a,f)}</aside>
+  </div>
+  ${isOrg?`<p class="note t">Each platform is a department. People stand as pillars; AI agents float as faceted shapes, tied to the person who supervises them. ${b.org.approved?'This org chart is approved.':'This org chart is not approved yet.'}</p>`:guideHtml(a,f)}`;
+}
+function orgLegend(){
+  const b=S.bp,n=b.org.depts.reduce((s,d)=>s+d.members.length,0),ai=b.org.depts.reduce((s,d)=>s+d.members.filter(m=>m.kind==='ai').length,0);
+  return `<h3>Organisation</h3><div class="stats" style="grid-template-columns:1fr 1fr"><div class="stat"><b>${b.org.depts.length}</b><span>departments</span></div><div class="stat hi"><b>${ai}</b><span>AI agents</span></div></div>
+  <div class="lg" style="flex-direction:column;margin-top:12px"><span><i style="background:#4fb8c1"></i>Person</span><span><i style="background:#f07ea3"></i>AI agent</span><span><i style="background:#f6ece8"></i>Supervision line</span></div>
+  <div id="pick" style="margin-top:14px"><p class="mute" style="font-size:15px">Tap a person or agent to see its role. ${n} roles in total.</p></div>`;
+}
+function flowLegend(a,f){
+  return `<h3>${esc(f.name)}</h3><p style="font-size:15px;margin:0 0 8px">Trigger: ${esc(f.trigger)}<br>Accountable: ${esc(f.owner||a.supervisor)}</p>
+  ${f.derived?'<p class="tag w" style="white-space:normal">Workflow drawn from the agent spec</p>':''}
+  <div class="lg" style="flex-direction:column;margin-top:10px"><span><i style="background:#f2c26b"></i>Trigger</span><span><i style="background:#f07ea3"></i>AI agent step</span><span><i style="background:#4fb8c1"></i>Human decision</span><span><i style="background:#bfb0aa"></i>System step</span><span><i style="background:#e8452c"></i>Exception path</span></div>
+  <ol id="flowList" style="padding-left:20px;margin:12px 0 0;font-size:15px">${f.steps.map(([t,x],i)=>`<li data-st="${i}">${esc(x)}</li>`).join('')}</ol>
+  <div id="pick"></div>`;
+}
+/* integration guide */
+function tplGuide(a,f){
+  const sup=a.supervisor||'the supervisor',src=lines(a.sources),perm=lines(a.permissions);
+  return {source:'template',summary:`How to bring the ${a.name} into daily work in ${a.dept||'its department'}, with ${sup} accountable.`,
+   prerequisites:[`Name ${sup} as the agent's supervisor and book weekly review time`,...src.filter(s=>!/csv|upload|manual/i.test(s)).map(s=>`Confirm who administers ${s} and that read access can be granted`),'Write down the current procedure this agent supports, step by step','Agree what the agent may and may not do: '+(perm.join('; ')||'read and draft only')],
+   steps:[
+    {title:'Map the current workflow',detail:`Walk through the last few real cases of "${f.name}" with the people who do it. Mark every hand-off and decision.`,owner:sup,duration:'2 hours'},
+    {title:'Connect the information sources',detail:src.length?`Set up read-only access to ${src.join(', ')}. Start with exports or uploads until the connector is tested.`:'Decide where the agent gets its input and set up read-only access.',owner:'Operations',duration:'1–3 days'},
+    {title:'Configure the agent',detail:`Enter its responsibilities (${lines(a.tasks).slice(0,3).join('; ')}), its instructions and escalation rules (${lines(a.escalation).join('; ')||'to be agreed'}).`,owner:sup,duration:'Half a day'},
+    {title:'Test on past cases',detail:'Run the agent on 3 to 5 cases you have already handled and compare its output with what your team produced. Note every correction.',owner:sup,duration:'1 week'},
+    {title:'Run side by side',detail:'For two to four weeks the agent drafts while the team still does the work. The supervisor approves every output before it is used.',owner:sup,duration:'2–4 weeks'},
+    {title:'Hand over with approval gates',detail:`The agent takes the steps marked AI in the workflow; ${sup} keeps every human decision step. Nothing leaves the business without approval.`,owner:sup,duration:'Ongoing'},
+    {title:'Review and adjust',detail:'Each month review the log: edits, escalations, errors and time saved. Tighten or widen the agent\'s permissions based on evidence.',owner:'Management',duration:'Monthly'}],
+   handoffs:f.steps.filter(s=>s[0]==='human').map(s=>s[1]),
+   risks:['Staff bypass the approval step when busy','Input data arrives incomplete or late','The team is unclear how their role changes: discuss it before go-live'],
+   golive:['Supervisor named and trained','At least 3 test cases passed','Escalation contacts agreed','Rollback plan: the team can return to the manual process the same day','Staff briefed on what changes for them'],
+   metrics:lines(a.kpis).length?lines(a.kpis):['Hours saved per month','Share of outputs approved without edits']};
+}
+function guideHtml(a,f){
+  const g=S.guides[a.id],done=S.guideDone[a.id]||{};
+  const ck=(k,t)=>`<div class="chk"><input type="checkbox" id="gc_${esc(a.id)}_${k}" data-act="gchk" data-a="${esc(a.id)}" data-k="${k}" ${done[k]?'checked':''}><label for="gc_${esc(a.id)}_${k}">${esc(t)}</label></div>`;
+  const head=`<section class="sec"><h2>Practical integration guide <small>${esc(a.name)}</small></h2>`;
+  if(!g)return head+`<div class="card"><p>A step-by-step plan for fitting this agent into your workflow: what to prepare, who does what, where people stay in control, and how to go live safely.</p>
+   ${busy['g'+a.id]?'<p class="busy">Writing the guide</p>':`<div class="row">${sample?`<button class="pri" data-act="genGuide" data-id="${esc(a.id)}">Write the guide with Claude</button>`:''}<button ${sample?'':'class="pri"'} data-act="tplGuide" data-id="${esc(a.id)}">Use the standard guide</button></div>`}</div></section>`;
+  const tot=g.prerequisites.length+g.steps.length+g.golive.length,dn=Object.values(done).filter(Boolean).length;
+  return head+`<div class="card"><div class="row" style="justify-content:space-between"><p style="margin:0">${esc(g.summary)}</p><span class="tag ${dn===tot?'ok':'t'}" id="gprog">${dn} of ${tot} done</span></div>
+   <p style="margin:6px 0 0"><small>${g.source==='claude'?'Written by Claude for this business':'Standard guide built from the agent specification'}</small> ${sample?`<button class="sm ghost" data-act="genGuide" data-id="${esc(a.id)}">${g.source==='claude'?'Rewrite':'Tailor with Claude'}</button>`:''}</p></div>
+   <div class="g2" style="margin-top:14px">
+    <div class="card"><h3>Before you start</h3>${g.prerequisites.map((x,i)=>ck('p'+i,x)).join('')}</div>
+    <div class="card"><h3>Where people stay in control</h3><ul style="margin:0;padding-left:20px">${g.handoffs.map(x=>`<li>${esc(x)}</li>`).join('')||'<li>Every output is approved by the supervisor</li>'}</ul><h3 style="margin-top:14px">Watch for</h3><ul style="margin:0;padding-left:20px">${g.risks.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>
+   </div>
+   <div class="card" style="margin-top:14px"><h3>Integration steps</h3><div class="gsteps">${g.steps.map((s,i)=>`<div class="gstep"><div class="chk" style="padding:0"><input type="checkbox" id="gc_${esc(a.id)}_s${i}" data-act="gchk" data-a="${esc(a.id)}" data-k="s${i}" ${done['s'+i]?'checked':''}><label for="gc_${esc(a.id)}_s${i}"><b>${i+1}. ${esc(s.title)}</b></label></div><p style="margin:4px 0 0 32px;font-size:15px">${esc(s.detail)}</p><p style="margin:4px 0 0 32px" class="mute"><small>${esc(s.owner)} · ${esc(s.duration)}</small></p></div>`).join('')}</div></div>
+   <div class="g2" style="margin-top:14px"><div class="card"><h3>Go-live checklist</h3>${g.golive.map((x,i)=>ck('g'+i,x)).join('')}</div><div class="card"><h3>How to measure it</h3><ul style="margin:0;padding-left:20px">${g.metrics.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></section>`;
+}
+function normGuide(r){return {source:'claude',summary:String(r.summary||''),prerequisites:lines(r.prerequisites),steps:arr(r.steps).map(s=>({title:String(s.title||''),detail:String(s.detail||''),owner:String(s.owner||''),duration:String(s.duration||'')})),handoffs:lines(r.handoffs),risks:lines(r.risks),golive:lines(r.golive),metrics:lines(r.metrics)}}
+async function genGuide(id){
+  const a=S.bp.agents.find(x=>x.id===id);if(!a)return;const f=agentFlow(a);
+  busy['g'+id]=true;render();
+  try{
+    const r=await ask(`Write a practical, specific guide for integrating this AI agent into a small business's existing workflow. Plain language for a business owner, not a developer. Respect human oversight: the supervisor approves outputs, and changes to staff roles are discussed with staff.\n\nBusiness: ${S.profile.name}, ${S.profile.industry}, ${S.profile.size} people, ${S.profile.country}. Systems: ${S.profile.systems}.\nAgent: ${JSON.stringify(a)}\nWorkflow: ${JSON.stringify(f)}\n\nReturn JSON: {"summary":string,"prerequisites":string[4-6],"steps":[{"title","detail","owner","duration"}] (6-8 steps from mapping the current process to monthly review),"handoffs":string[] (where people decide),"risks":string[3-5],"golive":string[4-6],"metrics":string[3-5]}`);
+    S.guides[id]=normGuide(r);S.guideDone[id]={};
+  }catch(e){toast(e.message||'Could not write the guide')}
+  busy['g'+id]=false;save();render();
+}
+
+/* 3D scenes */
+function disposeLab(){if(!lab)return;cancelAnimationFrame(lab.raf);lab.ro?.disconnect();try{lab.r.dispose();lab.r.forceContextLoss?.()}catch(e){}lab.r.domElement.remove();lab=null}
+async function mountLab(){
+  const st=$('#stage');if(!st)return;
+  const spin=lab?lab.spin:!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  disposeLab();
+  try{await loadScript(THREE_URL)}catch(e){$('#stageMsg').textContent='Could not load the 3D library.';return}
+  if(!$('#stage')||$('#stage')!==st)return;
+  const T=window.THREE;let r;
+  try{r=new T.WebGLRenderer({antialias:true,alpha:false})}catch(e){$('#stageMsg').textContent='3D is not supported in this browser.';$('#stageMsg').classList.remove('busy');return}
+  $('#stageMsg').remove();
+  r.setPixelRatio(Math.min(devicePixelRatio||1,2));r.setClearColor(0x1c1512);st.prepend(r.domElement);
+  const sc=new T.Scene();sc.fog=new T.Fog(0x1c1512,30,70);
+  const cam=new T.PerspectiveCamera(45,1,.1,200);
+  sc.add(new T.HemisphereLight(0xfff1ea,0x3d1524,.75));const dl=new T.DirectionalLight(0xffffff,.8);dl.position.set(8,14,6);sc.add(dl);
+  const L={r,sc,cam,T,labels:[],pick:[],anim:[],spin,yaw:.6,pitch:.55,dist:24,target:new T.Vector3(0,1.5,0),t0:performance.now()};lab=L;
+  const ground=new T.Mesh(new T.CircleGeometry(90,64),new T.MeshLambertMaterial({color:0x271e1a}));ground.rotation.x=-Math.PI/2;sc.add(ground);
+  const grid=new T.PolarGridHelper(26,16,8,64,0x40322c,0x40322c);grid.position.y=.01;sc.add(grid);
+  if(labSel==='org')buildOrg(L);else{const a=S.bp.agents.find(x=>x.id===labSel);if(a)buildFlow(L,agentFlow(a))}
+  L.home={yaw:L.yaw,pitch:L.pitch,dist:L.dist};
+  const size=()=>{const w=st.clientWidth,h=st.clientHeight;r.setSize(w,h,false);r.domElement.style.width=w+'px';r.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()};
+  L.ro=new ResizeObserver(size);L.ro.observe(st);size();
+  // controls
+  const el=r.domElement;let drag=null,pts=new Map(),pinch=0,moved=0;
+  el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY];moved=0;L.spin=false;syncSpin()});
+  el.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);
+    if(pts.size===2){const [p,q]=[...pts.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch)L.dist=clamp(L.dist*pinch/d,8,60);pinch=d;moved=99;return}
+    if(!drag)return;const dx=e.clientX-drag[0],dy=e.clientY-drag[1];moved+=Math.abs(dx)+Math.abs(dy);L.yaw-=dx*.008;L.pitch=clamp(L.pitch+dy*.006,.12,1.35);drag=[e.clientX,e.clientY]});
+  const up=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;if(!pts.size){if(moved<6)pickAt(L,e);drag=null}};
+  el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();L.dist=clamp(L.dist*(1+Math.sign(e.deltaY)*.08),8,60)},{passive:false});
+  el.tabIndex=0;el.setAttribute('aria-label','3D view. Arrow keys turn it, plus and minus zoom.');
+  el.addEventListener('keydown',e=>{const k=e.key;if(k==='ArrowLeft')L.yaw+=.12;else if(k==='ArrowRight')L.yaw-=.12;else if(k==='ArrowUp')L.pitch=clamp(L.pitch+.08,.12,1.35);else if(k==='ArrowDown')L.pitch=clamp(L.pitch-.08,.12,1.35);else if(k==='+'||k==='=')L.dist=clamp(L.dist*.9,8,60);else if(k==='-')L.dist=clamp(L.dist*1.1,8,60);else return;e.preventDefault()});
+  const lb=$('#lbls'),v=new T.Vector3();
+  const loop=t=>{
+    if(L.spin)L.yaw+=.0025;
+    cam.position.set(L.target.x+L.dist*Math.cos(L.pitch)*Math.sin(L.yaw),L.target.y+L.dist*Math.sin(L.pitch),L.target.z+L.dist*Math.cos(L.pitch)*Math.cos(L.yaw));cam.lookAt(L.target);
+    L.anim.forEach(f=>f(t));
+    r.render(sc,cam);
+    const w=st.clientWidth,h=st.clientHeight;
+    L.labels.forEach(o=>{v.copy(o.p);o.obj&&o.obj.getWorldPosition(v);v.y+=o.dy||0;v.project(cam);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;o.el.style.display=vis?'':'none';if(vis)o.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-100%)`});
+    L.raf=requestAnimationFrame(loop)};
+  L.raf=requestAnimationFrame(loop);
+  syncSpin();
+}
+function syncSpin(){const b=document.querySelector('[data-act="labSpin"]');if(b&&lab)b.setAttribute('aria-pressed',String(!!lab.spin))}
+function label(L,text,pos,obj,cls,dy){const d=document.createElement('div');d.className='lbl '+(cls||'');d.textContent=text;$('#lbls').appendChild(d);L.labels.push({el:d,p:pos.clone(),obj,dy});return d}
+const COL={human:0x4fb8c1,ai:0xf07ea3,trigger:0xf2c26b,system:0xbfb0aa,exc:0xe8452c,lead:0xf6ece8};
+function person(L,col){const T=L.T,g=new T.Group(),m=new T.MeshStandardMaterial({color:col,roughness:.5,metalness:.1});
+  const body=new T.Mesh(new T.CylinderGeometry(.42,.52,1.4,20),m);body.position.y=.7;const head=new T.Mesh(new T.SphereGeometry(.36,20,16),m);head.position.y=1.75;g.add(body,head);return g}
+function agentGem(L,col){const T=L.T,g=new T.Group();
+  const core=new T.Mesh(new T.IcosahedronGeometry(.62,0),new T.MeshStandardMaterial({color:col,emissive:col,emissiveIntensity:.35,roughness:.25,metalness:.35,flatShading:true}));
+  const ring=new T.Mesh(new T.TorusGeometry(.95,.05,8,40),new T.MeshBasicMaterial({color:col,transparent:true,opacity:.55}));ring.rotation.x=Math.PI/2;
+  core.position.y=ring.position.y=1.6;g.add(core,ring);
+  const glow=new T.PointLight(col,.6,5);glow.position.y=1.6;g.add(glow);
+  const ph=Math.random()*6;if(!matchMedia('(prefers-reduced-motion: reduce)').matches)L.anim.push(t=>{core.rotation.y=t/1400+ph;core.position.y=1.6+Math.sin(t/700+ph)*.15;ring.rotation.z=t/2000});
+  g.userData.core=core;return g}
+function line(L,a,b,col,op){const T=L.T,geo=new T.BufferGeometry().setFromPoints([a,b]);const l=new T.Line(geo,new T.LineBasicMaterial({color:col,transparent:true,opacity:op??.6}));L.sc.add(l);return l}
+function buildOrg(L){
+  const T=L.T,b=S.bp,ds=b.org.depts,n=Math.max(ds.length,1),R=ds.length<=1?0:Math.max(9,ds.length*3.2);
+  const leadM=new T.Mesh(new T.CylinderGeometry(1.6,1.9,.6,6),new T.MeshStandardMaterial({color:0xf6ece8,roughness:.6}));leadM.position.y=.3;L.sc.add(leadM);
+  const lp=person(L,0xf6ece8);lp.position.y=.6;L.sc.add(lp);label(L,b.org.lead,new T.Vector3(0,3.2,0),null,'lead');
+  L.pick.push({obj:lp,info:{title:b.org.lead,kind:'Leadership',text:'Top of the organisation. Approves the blueprint and org chart.'}});
+  const humanPos={};humanPos[b.org.lead]=new T.Vector3(0,2,0);
+  const pal=[0x0d7680,0x990f3d,0x5e504b,0x8a5300,0x2f5f8a,0x4b6b3a];
+  ds.forEach((d,i)=>{
+    const ang=i/n*Math.PI*2,cx=Math.sin(ang)*R,cz=Math.cos(ang)*R,cnt=Math.max(d.members.length,1),pr=Math.max(2.8,Math.sqrt(cnt)*1.7);
+    const plat=new T.Mesh(new T.CylinderGeometry(pr,pr+.2,.4,40),new T.MeshStandardMaterial({color:pal[i%pal.length],roughness:.7}));plat.position.set(cx,.2,cz);L.sc.add(plat);
+    label(L,d.name,new T.Vector3(cx,.3,cz+pr+.4),null,'dept');
+    line(L,new T.Vector3(0,.6,0),new T.Vector3(cx,.4,cz),0x6b5a4e,.8);
+    const hs=d.members.filter(m=>m.kind!=='ai'),as=d.members.filter(m=>m.kind==='ai');
+    const place=(arr2,rad,off)=>arr2.map((m,j)=>{const a2=j/Math.max(arr2.length,1)*Math.PI*2+off;return new T.Vector3(cx+Math.sin(a2)*rad,.4,cz+Math.cos(a2)*rad)});
+    const hp=place(hs,hs.length>1?pr*.5:0,0),ap=place(as,pr*.85,.6);
+    hs.forEach((m,j)=>{const p=person(L,COL.human);p.position.copy(hp[j]);L.sc.add(p);humanPos[m.name]=hp[j].clone().add(new T.Vector3(0,1.6,0));label(L,m.name,hp[j],p,'',2.6);
+      L.pick.push({obj:p,info:{title:m.name,kind:'Person · '+d.name,text:procOf(m.name)}})});
+    as.forEach((m,j)=>{const g=agentGem(L,COL.ai);g.position.copy(ap[j]).setY(.5);L.sc.add(g);label(L,m.name,ap[j],g,'ai',2.7);
+      const spec=b.agents.find(x=>x.name===m.name);
+      L.pick.push({obj:g,info:{title:m.name,kind:'AI agent · '+d.name,text:(spec?.purpose||'')+' Supervised by '+(m.supervisor||'nobody yet')+'.',agent:spec?.id}});
+      g.userData.sup=m.supervisor});
+    L.sc.userData['d'+i]=as;
+  });
+  // supervision lines after all humans placed
+  L.sc.children.filter(o=>o.userData.sup!==undefined).forEach(g=>{const hp=humanPos[g.userData.sup];const from=g.position.clone().setY(2.1);if(hp)line(L,from,hp,0xf6ece8,.7);else label(L,'No supervisor',from,null,'warn',.6)});
+  L.dist=clamp(R*1.7+9,14,60);L.target.set(0,1.2,0);
+}
+function procOf(name){const p=S.bp.processes.filter(x=>x.owner&&name&&(x.owner.toLowerCase().includes(name.toLowerCase().split(' ')[0])||name.toLowerCase().includes(x.owner.toLowerCase().split(' ')[0])));return p.length?'Owns: '+p.map(x=>x.activity).join(', ')+'.':'Human role in the redesigned structure.'}
+function buildFlow(L,f){
+  const T=L.T,steps=[['trigger',f.trigger],...f.steps],n=steps.length,R=Math.max(7,n*1.6);
+  const pts=steps.map((s,i)=>{const a=-Math.PI*.85+i/(n-1||1)*Math.PI*1.7;return new T.Vector3(Math.sin(a)*R,0,-Math.cos(a)*R*.55+ (i%2?.8:-.8))});
+  const curve=new T.CatmullRomCurve3(pts.map(p=>p.clone().setY(.35)));
+  const tube=new T.Mesh(new T.TubeGeometry(curve,160,.12,8,false),new T.MeshStandardMaterial({color:0x6b5a4e,emissive:0x2a1d18}));L.sc.add(tube);
+  const nodes=[];
+  steps.forEach(([t,x],i)=>{
+    const p=pts[i],base=new T.Mesh(new T.CylinderGeometry(1.05,1.15,.3,32),new T.MeshStandardMaterial({color:0x40322c}));base.position.copy(p).setY(.15);L.sc.add(base);
+    let o;
+    if(t==='ai')o=agentGem(L,COL.ai);
+    else if(t==='human')o=person(L,COL.human);
+    else if(t==='trigger'){o=new T.Group();const c=new T.Mesh(new T.ConeGeometry(.6,1.3,4),new T.MeshStandardMaterial({color:COL.trigger,flatShading:true}));c.position.y=1;c.rotation.y=Math.PI/4;o.add(c)}
+    else{o=new T.Group();const bx=new T.Mesh(new T.BoxGeometry(1.1,1.1,1.1),new T.MeshStandardMaterial({color:COL.system,roughness:.4}));bx.position.y=.85;o.add(bx);const sl=new T.Mesh(new T.BoxGeometry(1.14,.08,1.14),new T.MeshStandardMaterial({color:0x5e504b}));sl.position.y=.85;o.add(sl)}
+    o.position.copy(p).setY(.3);L.sc.add(o);nodes.push(o);
+    const lab=['trigger','ai','human','system'].includes(t)?t:'system';
+    label(L,(i?i+'. ':'')+x,p,o,'st st-'+lab,2.8);
+    L.pick.push({obj:o,info:{title:x,kind:{trigger:'Trigger',ai:'AI agent step',human:'Human decision',system:'System step'}[lab],text:lab==='human'?'A person decides here. The flow waits until they approve.':lab==='ai'?'The agent does this within its permissions.':lab==='trigger'?'This starts the workflow.':'Handled by a connected system.'},step:i-1});
+  });
+  // exceptions branch off the first human or ai step
+  const anchorI=Math.max(1,steps.findIndex(s=>s[0]==='human'));
+  lines(f.exceptions).slice(0,3).forEach((x,k)=>{const a=pts[anchorI]||pts[0],p=a.clone().add(new T.Vector3((k-1)*3.4,0,5.5));
+    const m=new T.Mesh(new T.OctahedronGeometry(.5,0),new T.MeshStandardMaterial({color:COL.exc,flatShading:true}));m.position.copy(p).setY(1);L.sc.add(m);
+    line(L,a.clone().setY(.4),p.clone().setY(.6),COL.exc,.8);label(L,x,p,m,'exc',1.2);
+    L.pick.push({obj:m,info:{title:x,kind:'Exception path',text:'When this happens the normal flow stops and a person takes over.'}})});
+  // packet
+  const pk=new T.Mesh(new T.SphereGeometry(.28,16,12),new T.MeshBasicMaterial({color:0xfff1ea}));const pl=new T.PointLight(0xfff1ea,1,4);pk.add(pl);L.sc.add(pk);
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const segT=1600,hold=1400;let cur=-1;
+  L.play=()=>{L.t0=performance.now()};
+  L.anim.push(t=>{
+    const el=t-L.t0;let acc=0,u=1,idx=n-1;
+    for(let i=0;i<n-1;i++){const h=steps[i+1][0]==='human'?hold:250;if(el<acc+segT){u=(i+(el-acc)/segT)/(n-1);idx=i;break}acc+=segT;if(el<acc+h){u=(i+1)/(n-1);idx=i+1;break}acc+=h}
+    if(reduce)u=1,idx=n-1;
+    pk.position.copy(curve.getPointAt(clamp(u,0,1))).setY(.75);
+    if(idx!==cur){cur=idx;document.querySelectorAll('#flowList li').forEach(li=>li.classList.toggle('on',+li.dataset.st===idx-1));nodes.forEach((o,i)=>o.scale.setScalar(i===idx?1.18:1))}
+    if(el>acc+3000)L.t0=t;
+  });
+  L.dist=clamp(R*1.6+6,14,55);L.pitch=.8;L.target.set(0,1,0);
+}
+function pickAt(L,e){
+  const T=L.T,rc=new T.Raycaster(),rect=L.r.domElement.getBoundingClientRect(),m=new T.Vector2((e.clientX-rect.left)/rect.width*2-1,-(e.clientY-rect.top)/rect.height*2+1);
+  rc.setFromCamera(m,L.cam);const hit=rc.intersectObjects(L.pick.map(p=>p.obj),true)[0];const box=$('#pick');if(!box)return;
+  if(!hit){box.innerHTML='';return}
+  const p=L.pick.find(x=>{let o=hit.object;while(o){if(o===x.obj)return true;o=o.parent}return false});if(!p)return;
+  box.innerHTML=`<div class="card" style="padding:12px 14px;background:var(--soft)"><span class="tag c">${esc(p.info.kind)}</span><h3 style="margin:8px 0 4px">${esc(p.info.title)}</h3><p style="margin:0;font-size:15px">${esc(p.info.text)}</p>${p.info.agent?`<button class="sm" style="margin-top:8px" data-act="labSel" data-id="${esc(p.info.agent)}">See its workflow and guide</button>`:''}</div>`;
+}
+
 /* ----- 5 export ----- */
 function vExport(){
   if(!S.bp)return `<h1>Export</h1><div class="card"><p>Draft a blueprint first.</p><a class="btn pri" href="#blueprint">Go to the blueprint</a></div>`;
@@ -859,6 +1093,13 @@ document.addEventListener('click',async e=>{
     case 'runApprove':case 'runReject':{const r=A.runs[i];r.status=act==='runApprove'?'approved':'rejected';r.decidedAt=now();log(act==='runApprove'?'Report approved':'Report rejected',`${r.client}, ${r.period}${r.edited?' (edited)':''}`);save();render();break}
     case 'copy':{const r=A.runs[i];try{await navigator.clipboard.writeText(r.draft);toast('Report copied')}catch(x){toast('Copy was blocked. Select the text instead.')}break}
     case 'pdf':makePdf();break;
+    case 'labSel':labSel=b.dataset.id;labPick=null;render();break;
+    case 'labSpin':if(lab){lab.spin=!lab.spin;syncSpin()}break;
+    case 'labReset':if(lab){Object.assign(lab,lab.home);lab.play?.()}break;
+    case 'labPlay':lab?.play?.();break;
+    case 'genGuide':genGuide(b.dataset.id);break;
+    case 'tplGuide':{const a=S.bp.agents.find(x=>x.id===b.dataset.id);if(a){S.guides[a.id]=tplGuide(a,agentFlow(a));S.guideDone[a.id]={};save();render()}break}
+    case 'gchk':{const d=S.guideDone[b.dataset.a]=S.guideDone[b.dataset.a]||{};d[b.dataset.k]=b.checked;save();const g=S.guides[b.dataset.a];if(g){const tot=g.prerequisites.length+g.steps.length+g.golive.length,dn=Object.values(d).filter(Boolean).length,t=$('#gprog');if(t){t.textContent=dn+' of '+tot+' done';t.className='tag '+(dn===tot?'ok':'t')}}break}
     case 'json':saveFile((S.profile.name||'blueprint').replace(/[^\w-]+/g,'-')+'-specification.json',JSON.stringify(pkg(),null,2),'application/json');break;
     case 'copyJson':try{await navigator.clipboard.writeText(JSON.stringify(pkg(),null,2));toast('JSON copied')}catch(x){toast('Copy was blocked. Open the preview and select the text.')}break;
   }
@@ -872,7 +1113,7 @@ function startMic(btn){
 
 /* ---------- boot ---------- */
 let dl=null;
-addEventListener('hashchange',()=>{if(['business','intake','blueprint','agent','export'].includes(location.hash.slice(1))||!location.hash)route()});
+addEventListener('hashchange',()=>{if(['business','intake','blueprint','lab','agent','export'].includes(location.hash.slice(1))||!location.hash)route()});
 async function boot(){
   await load();ready=true;route();
 }
