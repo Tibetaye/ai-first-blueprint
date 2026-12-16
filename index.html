@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI-first blueprint</title>
-<meta name="claude:search" content="A business transformation workspace for small service companies, starting with marketing agencies. Upload documents or answer an adaptive interview to get an AI-first blueprint: readiness, process map, human-AI split, editable org chart, agent specs, ROI and roadmap. An AI Lab shows the organisation and each agent's workflow as 3D models with an integration guide. Build and approve a Client Reporting Agent and export PDF or JSON. Pale pink, teal and claret.">
+<title>MesobMatrix AI</title>
+<meta name="claude:search" content="MesobMatrix AI, an AI-first business transformation app for desktop and phone. Add your businesses, upload documents or answer an adaptive interview, and get a blueprint: readiness, process map, human-AI split, editable org chart, agent specs, ROI and roadmap. An AI Lab shows the organisation and agent workflows as 3D models with integration guides; build and approve a Client Reporting Agent; export PDF or JSON. Teal, pink and claret.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#0d7680">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mesob AI">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -21,23 +28,45 @@ h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size
 p{margin:0 0 .8em;max-width:70ch}
 a{color:var(--teal)}
 small,.mute{color:var(--mute)}small{font-size:13px}
-header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-header .band{padding-block:10px}
-.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
-.logo svg{flex:none}
-#co{font-weight:500;color:var(--mute);font-size:15px}
-#savest{font-size:13px;color:var(--mute)}
-nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
-nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
-nav a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:12px}
-nav a.on{background:var(--teal);color:#fff}nav a.on b{background:#fff;color:var(--teal);border-color:#fff}
-nav a.done b{background:var(--ok);color:#fff;border-color:var(--ok)}
+.app{min-height:100vh}
+.sb{background:#0a5960;color:#fff;display:flex;flex-direction:column;gap:18px;padding:18px 14px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:inherit;text-decoration:none;letter-spacing:-.01em}
+.logo svg{flex:none}.logo b{color:#f07ea3;font-weight:800}
+.sb label{color:#bfe0e3;font-size:13px}
+.sb select,.mb select{min-height:40px;padding:6px 10px;font-size:15px}
+.sb select{background:rgba(255,255,255,.12);color:#fff;border-color:rgba(255,255,255,.3)}
+select option{color:#1a1817;background:#fff}
+.sb button{border-color:rgba(255,255,255,.45);color:#fff;background:transparent}
+.sb button.pri{background:#fff;color:#0a5960;border-color:#fff}
+nav.side{display:flex;flex-direction:column;gap:2px;align-self:stretch}nav.side a{width:100%}
+nav.side a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:#e6f3f4;text-decoration:none;font-weight:600;font-size:15px}
+nav.side a:hover{background:rgba(255,255,255,.08)}
+nav.side a.on{background:#fff;color:#0a5960}
+nav.side a.done::after{content:"";width:8px;height:8px;border-radius:50%;background:#7fd29b;margin-left:auto}
+nav svg{flex:none;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sbf{margin-top:auto;display:grid;gap:8px}
+#savest,#savestM{font-size:13px;color:#bfe0e3}#savestM{color:var(--mute)}
+.mb{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:space-between;padding:8px max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px));padding-top:max(8px,env(safe-area-inset-top,0px))}
+.mb .logo{font-size:17px}.mb select{max-width:46vw;width:auto}
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:58px;font-size:12px;font-weight:600;color:var(--mute);text-decoration:none}
+.tabbar a.on{color:var(--teal)}
+@media(min-width:900px){.app{display:grid;grid-template-columns:248px minmax(0,1fr)}.sb{position:sticky;top:0;height:100vh;overflow:auto}.mb,.tabbar{display:none}}
+@media(max-width:899px){.sb{display:none}.mainc{padding-bottom:calc(64px + env(safe-area-inset-bottom,0px))}.toast{bottom:calc(76px + env(safe-area-inset-bottom,0px))}}
+.journey{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,130px),1fr))}
+.journey a{display:block;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.journey a b{display:block;font-size:15px}.journey a span{font-size:13px;color:var(--mute)}
+.journey a.ok{border-color:var(--ok)}.journey a.ok span{color:var(--ok)}
+.journey a.nx{background:var(--teal);border-color:var(--teal);color:#fff}.journey a.nx span{color:#d4ecee}
+.next{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) auto;align-items:center;background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.next h2{margin:0}.next p{margin:.3em 0 0;opacity:.85}
+@media(max-width:600px){.next{grid-template-columns:1fr}}
+.wsl{display:grid;gap:8px}.wsl div{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}.wsl div:last-child{border:0}
 button,.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--teal);background:var(--card);color:var(--teal);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
-button.pri{background:var(--teal);color:#fff}
+button.pri,.btn.pri{background:var(--teal);color:#fff}
 button.cla{background:var(--cla);border-color:var(--cla);color:#fff}
 button.ghost{border-color:transparent;background:transparent}
-button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button.sm,.btn.sm{min-height:36px;padding:0 12px;font-size:14px}
 button:disabled{opacity:.45;cursor:not-allowed}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cla);outline-offset:2px}
 input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
@@ -133,7 +162,6 @@ td input,td select{min-height:38px;padding:6px 8px;font-size:15px}
 .drop.over{background:var(--tealbg)}
 details summary{cursor:pointer;font-weight:600;min-height:32px}
 @media(min-width:601px){.ptab{min-width:860px}.ptab td:first-child{min-width:200px}}
-@media(max-width:600px){#co{display:none}.logo{font-size:16px}header .band{padding-block:8px}}
 .labwrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 300px;margin-top:14px}
 @media(max-width:860px){.labwrap{grid-template-columns:minmax(0,1fr)}}
 .stage{position:relative;height:clamp(380px,62vh,620px);border-radius:16px;overflow:hidden;background:#1c1512;touch-action:none}
@@ -153,22 +181,21 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<header><div class="band"><div class="wrap">
-  <div class="top">
-    <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0d7680"/><rect x="7" y="7" width="9" height="9" rx="2" fill="#fff"/><rect x="18" y="18" width="9" height="9" rx="4.5" fill="#f07ea3"/><path d="M11.5 16v6.5h6.5" stroke="#fff" stroke-width="2" fill="none"/></svg><span>AI-first blueprint</span><span id="co"></span></div>
-    <span id="savest">Not saved yet</span>
-  </div>
-  <nav id="nav" aria-label="Sections">
-    <a href="#business" data-v="business"><b>1</b>Business</a>
-    <a href="#intake" data-v="intake"><b>2</b>Understand</a>
-    <a href="#blueprint" data-v="blueprint"><b>3</b>Blueprint</a>
-    <a href="#lab" data-v="lab"><b>4</b>AI Lab</a>
-    <a href="#agent" data-v="agent"><b>5</b>Reporting agent</a>
-    <a href="#export" data-v="export"><b>6</b>Export</a>
-  </nav>
-</div></div></header>
-<main id="main" class="band"><div class="wrap"><p class="busy">Loading your workspace</p></div></main>
-<footer class="band"><div class="wrap">First version. Recommendations are proposals for a person to review, not decisions. Employment decisions need human and legal judgment.</div></footer>
+<div class="app">
+<aside class="sb" aria-label="App">
+  <a class="logo" href="#home"><svg width="36" height="36" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0d7680"/><path d="M12 33C17 23 26 12 32 6c6 6 15 17 20 27z" fill="#f6ece8"/><path d="M18.5 24h27M15 29.5h34M23.5 17.5h17" stroke="#990f3d" stroke-width="2.2" fill="none"/><g fill="#0d7680"><circle cx="28" cy="21" r="1.7"/><circle cx="36" cy="21" r="1.7"/><circle cx="23" cy="26.7" r="1.7"/><circle cx="32" cy="26.7" r="1.7"/><circle cx="41" cy="26.7" r="1.7"/></g><circle cx="32" cy="6" r="2.6" fill="#f07ea3"/><path d="M10 33h44c0 4-10 6.5-22 6.5S10 37 10 33z" fill="#f07ea3"/><path d="M25 39.5l3 10h8l3-10z" fill="#f6ece8"/><path d="M21 52c0-2.2 5-3.4 11-3.4s11 1.2 11 3.4-5 2.8-11 2.8-11-.6-11-2.8z" fill="#f6ece8"/></svg><span>MesobMatrix <b>AI</b></span></a>
+  <div><label for="wsSel">Business</label><select id="wsSel" data-ws="1"></select>
+   <div class="row" style="margin-top:8px"><button class="sm" data-act="wsNew">New business</button></div></div>
+  <nav class="side" id="nav" aria-label="Sections"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#business" data-v="business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3v18M12 9h8v12M3 21h18M8 9v.01M8 13v.01M8 17v.01M16 13v.01M16 17v.01"/></svg>Business</a><a href="#intake" data-v="intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Understand</a><a href="#blueprint" data-v="blueprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Blueprint</a><a href="#lab" data-v="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>AI Lab</a><a href="#agent" data-v="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M6 9h12v10H6zM10 13v1M14 13v1M9 17h6M3 13v2M21 13v2"/></svg>Reporting agent</a><a href="#export" data-v="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Export</a></nav>
+  <div class="sbf"><button class="sm pri hide" data-act="install" data-inst="1">Install app</button><span id="savest">Not saved yet</span></div>
+</aside>
+<div class="mainc">
+<header class="mb"><a class="logo" href="#home"><svg width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0d7680"/><path d="M12 33C17 23 26 12 32 6c6 6 15 17 20 27z" fill="#f6ece8"/><path d="M18.5 24h27M15 29.5h34M23.5 17.5h17" stroke="#990f3d" stroke-width="2.2" fill="none"/><g fill="#0d7680"><circle cx="28" cy="21" r="1.7"/><circle cx="36" cy="21" r="1.7"/><circle cx="23" cy="26.7" r="1.7"/><circle cx="32" cy="26.7" r="1.7"/><circle cx="41" cy="26.7" r="1.7"/></g><circle cx="32" cy="6" r="2.6" fill="#f07ea3"/><path d="M10 33h44c0 4-10 6.5-22 6.5S10 37 10 33z" fill="#f07ea3"/><path d="M25 39.5l3 10h8l3-10z" fill="#f6ece8"/><path d="M21 52c0-2.2 5-3.4 11-3.4s11 1.2 11 3.4-5 2.8-11 2.8-11-.6-11-2.8z" fill="#f6ece8"/></svg><span>Mesob<b>AI</b></span></a><select id="wsSelM" data-ws="1" aria-label="Business"></select></header>
+<main id="main" class="band"><div class="wrap"><p class="busy">Loading MesobMatrix AI</p></div></main>
+<footer class="band"><div class="wrap">MesobMatrix AI. Recommendations are proposals for a person to review, not decisions. Employment decisions need human and legal judgment. <span id="savestM"></span></div></footer>
+</div>
+<nav class="tabbar" id="tabbar" aria-label="Sections"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#intake" data-v="intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Understand</a><a href="#blueprint" data-v="blueprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Blueprint</a><a href="#lab" data-v="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>AI Lab</a><a href="#agent" data-v="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M6 9h12v10H6zM10 13v1M14 13v1M9 17h6M3 13v2M21 13v2"/></svg>Agent</a></nav>
+</div>
 <div id="toast" class="toast hide" role="status"></div>
 <script>
 {
@@ -300,45 +327,82 @@ function exampleBlueprint(){
 }
 
 /* ---------- state & storage ---------- */
-let S=blank(),db=null,uidSelf=null,sample=null,dict=null,saveT=null,ready=false,busy={};
-const LS='aifb-workspace-v1';
-function save(){
-  S.updated=now();$('#savest').textContent='Saving…';
-  clearTimeout(saveT);saveT=setTimeout(persist,700);
-}
+let S=blank(),db=null,uidSelf=null,sample=null,dict=null,saveT=null,ready=false,busy={},dirty=false;
+const LS='aifb-workspace-v1',IDX='mm-index-v1';
+let W={current:'main',list:[]};
+const wsDoc=id=>'data/users/'+uidSelf+(id==='main'?'/main':'/lists/ws/'+id);
+const lsKey=id=>id==='main'?LS:LS+'-'+id;
+function setSave(t){$('#savest').textContent=t;$('#savestM').textContent=t}
+function save(){S.updated=now();dirty=true;setSave('Saving…');clearTimeout(saveT);saveT=setTimeout(persist,700)}
+async function flush(){if(dirty){clearTimeout(saveT);await persist()}}
+function wsName(x){return (x.profile?.name||'').trim()||'Untitled business'}
 async function persist(){
-  const data=JSON.parse(JSON.stringify(S));
+  dirty=false;
+  const data=JSON.parse(JSON.stringify(S)),id=W.current;
+  const e=W.list.find(x=>x.id===id);const meta={id,name:wsName(S)+(S.example?' (example)':''),updated:S.updated||now()};
+  if(e)Object.assign(e,meta);else W.list.push(meta);
   try{
     if(db&&uidSelf){
       const docs=data.docs.map(d=>({id:d.id,name:d.name,chars:d.chars,summary:d.summary||null}));
-      await db.doc('data/users/'+uidSelf+'/main').set({...data,docs,docText:null});
+      await db.doc(wsDoc(id)).set({...data,docs,docText:null});
       for(const d of S.docs){if(!d.saved){await db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).set({id:d.id,text:(d.text||'').slice(0,60000)});d.saved=true}}
-      $('#savest').textContent='Saved to your account';
+      await db.doc('data/users/'+uidSelf+'/index').set(JSON.parse(JSON.stringify(W)));
+      setSave('Saved to your account');
     }else{
-      localStorage.setItem(LS,JSON.stringify(data));
-      $('#savest').textContent='Saved in this browser';
+      localStorage.setItem(lsKey(id),JSON.stringify(data));localStorage.setItem(IDX,JSON.stringify(W));
+      setSave('Saved in this browser');
     }
-  }catch(e){
-    try{localStorage.setItem(LS,JSON.stringify(data));$('#savest').textContent='Saved in this browser only'}catch(e2){$('#savest').textContent='Could not save'}
+  }catch(err){
+    try{localStorage.setItem(lsKey(id),JSON.stringify(data));localStorage.setItem(IDX,JSON.stringify(W));setSave('Saved in this browser only')}catch(e2){setSave('Could not save')}
   }
+  wsOptions();
 }
-async function load(){
+const timeout=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
+async function readWs(id){
   let got=null;
-  try{
-    if(db&&uidSelf){
-      const snap=await Promise.race([db.doc('data/users/'+uidSelf+'/main').get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
-      if(snap.exists){
-        got=JSON.parse(JSON.stringify(snap.data()));
-        const ds=await db.collection('data/users/'+uidSelf+'/lists/docs').get();
-        const texts={};ds.docs.forEach(x=>{const v=x.data();texts[v.id]=v.text});
-        got.docs=(got.docs||[]).map(d=>({...d,text:texts[d.id]||'',saved:true}));
-      }
-    }
-  }catch(e){}
-  if(!got){try{const ls=localStorage.getItem(LS);if(ls)got=JSON.parse(ls)}catch(e){}}
-  if(got){const b=blank();S={...b,...got,profile:{...b.profile,...got.profile},interview:{...b.interview,...got.interview},agent:{...blankAgent(),...got.agent,cfg:{...defaultAgentCfg(),...(got.agent||{}).cfg}}};$('#savest').textContent=db?'Saved to your account':'Saved in this browser'}
+  try{if(db&&uidSelf){const snap=await timeout(db.doc(wsDoc(id)).get());if(snap.exists){got=JSON.parse(JSON.stringify(snap.data()));
+    if((got.docs||[]).length){const texts={};await Promise.all(got.docs.map(async d=>{try{const t=await db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).get();if(t.exists)texts[d.id]=t.data().text}catch(e){}}));got.docs=got.docs.map(d=>({...d,text:texts[d.id]||'',saved:true}))}}}}catch(e){}
+  if(!got){try{const ls=localStorage.getItem(lsKey(id));if(ls)got=JSON.parse(ls)}catch(e){}}
+  return got;
 }
-
+function hydrate(got){const b=blank();return {...b,...got,profile:{...b.profile,...got.profile},interview:{...b.interview,...got.interview},agent:{...blankAgent(),...got.agent,cfg:{...defaultAgentCfg(),...(got.agent||{}).cfg}},guides:got.guides||{},guideDone:got.guideDone||{}}}
+async function load(){
+  let idx=null;
+  try{if(db&&uidSelf){const s2=await timeout(db.doc('data/users/'+uidSelf+'/index').get());if(s2.exists)idx=JSON.parse(JSON.stringify(s2.data()))}}catch(e){}
+  if(!idx){try{const l=localStorage.getItem(IDX);if(l)idx=JSON.parse(l)}catch(e){}}
+  if(idx&&Array.isArray(idx.list))W={current:idx.current||'main',list:idx.list};
+  let got=await readWs(W.current);
+  if(!got&&W.current!=='main'&&W.list[0]){W.current=W.list[0].id;got=await readWs(W.current)}
+  if(got){S=hydrate(got);if(!W.list.some(x=>x.id===W.current))W.list.push({id:W.current,name:wsName(S),updated:S.updated});setSave(db?'Saved to your account':'Saved in this browser')}
+  wsOptions();
+}
+function wsOptions(){
+  const list=W.list.length?W.list:[{id:W.current,name:wsName(S)}];
+  const h=list.map(x=>`<option value="${esc(x.id)}" ${x.id===W.current?'selected':''}>${esc(x.name||'Untitled business')}</option>`).join('');
+  document.querySelectorAll('[data-ws]').forEach(sel=>{if(sel!==document.activeElement)sel.innerHTML=h});
+}
+async function switchWs(id){
+  if(id===W.current)return;await flush();
+  const got=await readWs(id);W.current=id;S=got?hydrate(got):blank();agentStep=null;labSel='org';
+  try{if(db&&uidSelf)await db.doc('data/users/'+uidSelf+'/index').set(JSON.parse(JSON.stringify(W)));else localStorage.setItem(IDX,JSON.stringify(W))}catch(e){}
+  wsOptions();location.hash='#home';render();toast('Switched to '+wsName(S));
+}
+async function newWs(state,hash){
+  await flush();const id=uid();S=state||blank();W.current=id;W.list.push({id,name:wsName(S),updated:now()});agentStep=null;labSel='org';
+  save();wsOptions();location.hash=hash||'#business';render();
+}
+async function dupWs(){
+  await flush();const c=JSON.parse(JSON.stringify(S));c.profile.name=wsName(S)+' copy';c.docs=c.docs.map(d=>({...d,id:uid(),saved:false}));c.example=false;
+  await newWs(hydrate(c),'#home');toast('Duplicated as '+c.profile.name);
+}
+async function delWs(){
+  const id=W.current;
+  try{if(db&&uidSelf){await db.doc(wsDoc(id)).delete();for(const d of S.docs)db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).delete().catch(()=>{})}else localStorage.removeItem(lsKey(id))}catch(e){}
+  W.list=W.list.filter(x=>x.id!==id);dirty=false;clearTimeout(saveT);
+  if(W.list.length){W.current='';await switchWs(W.list[0].id)}
+  else{W.current=uid();S=blank();save();location.hash='#home';render()}
+  toast('Business deleted');
+}
 /* ---------- Claude ---------- */
 async function ask(prompt,opts={}){
   if(!sample)throw {code:'unavailable',message:'Claude is not available in this view.'};
@@ -361,34 +425,44 @@ function context(){
 }
 
 /* ---------- views ---------- */
-let view='business',agentStep=null;
-const views={business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,lab:vLab,export:vExport};
+let view='home',agentStep=null;
+const views={home:vHome,business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,lab:vLab,export:vExport};
 function route(){
-  const h=location.hash.slice(1);view=views[h]?h:'business';
+  const h=location.hash.slice(1);view=views[h]?h:'home';
   render();
 }
 function render(){
   if(!ready)return;
-  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===view);a.classList.toggle('done',done(a.dataset.v))});
-  $('#co').textContent=S.profile.name?('· '+S.profile.name+(S.example?' (example)':'')):'';
-  $('#main').innerHTML='<div class="wrap">'+views[view]()+'</div>';
+  document.querySelectorAll('#nav a,#tabbar a').forEach(a=>{a.classList.toggle('on',a.dataset.v===view);a.classList.toggle('done',!!done(a.dataset.v));if(a.dataset.v===view)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  wsOptions();
+  $('#main').innerHTML='<div class="wrap">'+views[view]()+'</div>';if(view!==lastView){scrollTo(0,0);lastView=view}
   after();
 }
+let lastView=null;
 function done(v){
   return {business:!!S.profile.name,intake:S.interview.done||S.docs.some(d=>d.summary),blueprint:!!S.bp,lab:Object.keys(S.guides||{}).length>0,agent:!!S.agent.active,export:false}[v];
 }
 function after(){
+  showInstall();
   if(view==='lab')mountLab();else disposeLab();
   if(view==='intake'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
 }
 
-/* ----- 1 business ----- */
-function vBusiness(){
-  const p=S.profile;
+/* ----- home ----- */
+function nextStep(){
+  if(!S.profile.name)return ['business','Describe your business','Add the profile so everything else fits your company.','Add profile'];
+  if(!(S.interview.done||S.docs.some(d=>d.summary)||S.interview.msgs.length>4))return ['intake','Help MesobMatrix understand the business','Upload documents or answer the guided interview.','Continue'];
+  if(!S.bp)return ['blueprint','Draft your AI-first blueprint','Readiness, processes, org chart, agents and ROI in one place.','Draft blueprint'];
+  if(!S.bp.org.approved)return ['blueprint','Review and approve the org chart','Check who supervises each AI agent, then approve.','Open org chart'];
+  if(!Object.keys(S.guides).length)return ['lab','Explore the AI Lab','See the structure and each agent workflow in 3D, and open an integration guide.','Open AI Lab'];
+  if(!S.agent.active)return ['agent','Build the Client Reporting Agent','Configure, test and approve it before activation.','Build agent'];
+  return ['agent','Review the approval queue','Approve this period’s drafts and check the monitor.','Open agent'];
+}
+function vHome(){
   const hero=`<section class="hero">
-   <div><h1>See how your business could run with people and AI agents together</h1>
+   <div><h1>Redesign how your business works, with people and AI at one table</h1>
    <p>Describe your company or upload its documents. You get a blueprint of what to automate, what stays human, a new org chart with AI agents, and a working Client Reporting Agent you can test and approve.</p>
-   <div class="row"><button class="pri" data-act="focusProfile">Start with my business</button><button data-act="example">Explore an example agency</button></div>
+   <div class="row"><a class="btn pri" href="#business">Start with my business</a><button data-act="example">Explore an example agency</button></div>
    <p class="mute" style="margin-top:12px;font-size:14px">This first version is built for marketing and creative agencies of about 5 to 50 people.</p></div>
    <div class="flow" aria-label="How it works">
     <div><i>1</i><p style="margin:0"><b>Understand the business</b><span>Documents plus an interview that adapts to your answers</span></p></div>
@@ -397,8 +471,37 @@ function vBusiness(){
     <div><i>4</i><p style="margin:0"><b>Build an agent</b><span>Configure, test, approve, activate and monitor</span></p></div>
     <div><i>5</i><p style="margin:0"><b>Take it with you</b><span>PDF blueprint and JSON specifications</span></p></div>
    </div></section>`;
+
+  const others=W.list.filter(x=>x.id!==W.current);
+  const wsCard=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Your businesses</h3><span class="row"><button class="sm" data-act="wsNew">New</button>${S.profile.name?'<button class="sm" data-act="wsDup">Duplicate</button><button class="sm ghost" data-act="wsDel">Delete</button>':''}</span></div>
+   <div class="wsl" style="margin-top:8px">${(W.list.length?W.list:[{id:W.current,name:wsName(S)}]).map(x=>`<div><span><b>${esc(x.name||'Untitled business')}</b>${x.id===W.current?' <span class="tag t">Open</span>':''}<br><small>${x.updated?'Updated '+esc(when(x.updated)):'Not saved yet'}</small></span>${x.id===W.current?'':`<button class="sm" data-act="wsOpen" data-id="${esc(x.id)}">Open</button>`}</div>`).join('')}</div>
+   <p style="margin:8px 0 0"><small>Rename a business by changing its name in the profile.</small></p></div>`;
+  const appCard=`<div class="card"><h3>Get the app</h3><p style="font-size:15px;margin:0 0 6px"><b>Desktop:</b> in the Claude desktop app, use Install app to give MesobMatrix its own window and icon.</p><p style="font-size:15px;margin:0"><b>Phone:</b> open the hosted link in your browser and choose Add to Home Screen. The app then opens full screen and works offline, except Claude features.</p><button class="sm pri hide" style="margin-top:10px" data-act="install" data-inst="1">Install app</button></div>`;
+  if(!S.profile.name)return hero+`<div class="g2 sec">${wsCard}${appCard}</div>`;
+  const b=S.bp,[nv,nt,nd,nb]=nextStep(),f=b?fin(b):null;
+  const steps=[['business','Profile',!!S.profile.name],['intake','Understand',!!done('intake')],['blueprint','Blueprint',!!b],['lab','AI Lab',!!Object.keys(S.guides).length],['agent','Agent',S.agent.active],['export','Export',false]];
+  const gd=Object.entries(S.guides).reduce((a,[k,g])=>{a[0]+=Object.values(S.guideDone[k]||{}).filter(Boolean).length;a[1]+=g.prerequisites.length+g.steps.length+g.golive.length;return a},[0,0]);
+  const live=S.agent.runs.filter(r=>r.kind==='live'),pend=live.filter(r=>r.status==='pending').length;
+  const act=[...(S.agent.log||[]).slice(-6).reverse().map(l=>[l.at,l.kind,l.text])];if(b)act.push([b.generated,'Blueprint drafted',b.source==='claude'?'By Claude':b.source==='example'?'Example data':'From the agency template']);
+  return `<div class="row" style="justify-content:space-between;align-items:end"><div><h1 style="margin-bottom:.15em">${esc(S.profile.name)}</h1><p class="mute" style="margin:0">${[S.profile.industry,S.profile.country,S.profile.size&&S.profile.size+' people'].filter(Boolean).map(esc).join(' · ')} ${S.example?'<span class="tag c">Example data</span>':''}</p></div></div>
+  <div class="next sec" style="margin-top:20px"><div><h2>${esc(nt)}</h2><p>${esc(nd)}</p></div><a class="btn pri" style="background:var(--bg);color:var(--ink);border-color:var(--bg)" href="#${nv}"${nt.includes('org chart')?' data-jumpto="s4"':''}>${esc(nb)}</a></div>
+  <div class="journey" style="margin-top:14px">${steps.map(([k,l,ok])=>`<a href="#${k}" class="${ok?'ok':k===nv?'nx':''}"><b>${l}</b><span>${ok?'Done':k===nv?'Next':'To do'}</span></a>`).join('')}</div>
+  <div class="stats sec">
+   <div class="stat"><b>${b?readiness(b).toFixed(1):'–'}</b><span>AI readiness, out of 4</span></div>
+   <div class="stat hi"><b>${f?Math.round(f.hours)+' h':'–'}</b><span>staff hours a month AI could release</span></div>
+   <div class="stat"><b>${b?b.agents.length:'–'}</b><span>AI agents proposed</span></div>
+   <div class="stat"><b>${S.agent.active?(S.agent.paused?'Paused':'Active'):'Off'}</b><span>reporting agent${pend?', '+pend+' waiting for approval':''}</span></div>
+   <div class="stat"><b>${gd[1]?Math.round(gd[0]/gd[1]*100)+'%':'–'}</b><span>integration guide progress</span></div>
+  </div>
+  <div class="g2 sec"><div class="card"><h3>Recent activity</h3>${act.length?`<div class="wsl">${act.map(([t,k,x])=>`<div><span><b>${esc(k)}</b><br><small>${esc(x)}</small></span><small>${esc(when(t))}</small></div>`).join('')}</div>`:'<p class="mute">Nothing yet.</p>'}</div>${wsCard}</div>
+  <div class="sec">${appCard}</div>`;
+}
+
+/* ----- 1 business ----- */
+function vBusiness(){
+  const p=S.profile;
   const f=(k,l,ph,t='input')=>`<div><label for="p_${k}">${l}</label>${t==='ta'?`<textarea id="p_${k}" data-f="profile.${k}" placeholder="${esc(ph)}">${esc(p[k])}</textarea>`:`<input id="p_${k}" data-f="profile.${k}" value="${esc(p[k])}" placeholder="${esc(ph)}">`}</div>`;
-  const form=`<section class="sec" id="profile"><h2>Business profile ${S.example?'<span class="tag c">Example data</span>':''}</h2>
+  const form=`<section id="profile"><h2 style="font-size:clamp(30px,4vw,44px)">Business profile ${S.example?'<span class="tag c">Example data</span>':''}</h2>
    <div class="card"><div class="grid">
     ${f('name','Company name','e.g. Brightside Creative')}
     ${f('country','Country','e.g. Kenya')}
@@ -412,9 +515,9 @@ function vBusiness(){
     ${f('objectives','Goals for the next year','e.g. grow without hiring, faster replies','ta')}
     ${f('systems','Tools and systems you use','e.g. Gmail, HubSpot, Asana, Xero','ta')}
    </div>
-   <div class="row" style="margin-top:16px"><a class="btn pri" href="#intake">Continue to understanding</a>${S.profile.name?'<button class="ghost" data-act="reset">Start over with a blank workspace</button>':''}</div>
+   <div class="row" style="margin-top:16px"><a class="btn pri" href="#intake">Continue to understanding</a>${S.profile.name?'<button class="ghost" data-act="reset">Clear this business</button>':''}</div>
    </div></section>`;
-  return hero+form;
+  return form;
 }
 
 /* ----- 2 intake ----- */
@@ -875,7 +978,7 @@ async function mountLab(){
   const grid=new T.PolarGridHelper(26,16,8,64,0x40322c,0x40322c);grid.position.y=.01;sc.add(grid);
   if(labSel==='org')buildOrg(L);else{const a=S.bp.agents.find(x=>x.id===labSel);if(a)buildFlow(L,agentFlow(a))}
   L.home={yaw:L.yaw,pitch:L.pitch,dist:L.dist};
-  const size=()=>{const w=st.clientWidth,h=st.clientHeight;r.setSize(w,h,false);r.domElement.style.width=w+'px';r.domElement.style.height=h+'px';cam.aspect=w/h;cam.updateProjectionMatrix()};
+  const size=()=>{const w=st.clientWidth,h=st.clientHeight;r.setSize(w,h,false);r.domElement.style.width=w+'px';r.domElement.style.height=h+'px';cam.aspect=w/h;L.fit=w/h<1?Math.min(1.9,.85/(w/h)):1;cam.updateProjectionMatrix()};
   L.ro=new ResizeObserver(size);L.ro.observe(st);size();
   // controls
   const el=r.domElement;let drag=null,pts=new Map(),pinch=0,moved=0;
@@ -891,7 +994,7 @@ async function mountLab(){
   const lb=$('#lbls'),v=new T.Vector3();
   const loop=t=>{
     if(L.spin)L.yaw+=.0025;
-    cam.position.set(L.target.x+L.dist*Math.cos(L.pitch)*Math.sin(L.yaw),L.target.y+L.dist*Math.sin(L.pitch),L.target.z+L.dist*Math.cos(L.pitch)*Math.cos(L.yaw));cam.lookAt(L.target);
+    const D=L.dist*(L.fit||1);cam.position.set(L.target.x+D*Math.cos(L.pitch)*Math.sin(L.yaw),L.target.y+D*Math.sin(L.pitch),L.target.z+D*Math.cos(L.pitch)*Math.cos(L.yaw));cam.lookAt(L.target);
     L.anim.forEach(f=>f(t));
     r.render(sc,cam);
     const w=st.clientWidth,h=st.clientHeight;
@@ -1000,7 +1103,7 @@ function vExport(){
   <details class="card" style="margin-top:12px"><summary>Preview the JSON</summary><pre style="max-height:400px;font-size:13px">${esc(JSON.stringify(pkg(),null,2).slice(0,20000))}</pre></details>`}
 function pkg(){
   const b=S.bp,f=fin(b),c=S.agent.cfg;
-  return {schema:'ai-first-blueprint/0.1',kind:'implementation-specification',generatedAt:now(),company:S.profile,
+  return {schema:'ai-first-blueprint/0.1',generator:'MesobMatrix AI',kind:'implementation-specification',generatedAt:now(),company:S.profile,
     blueprint:{executive:b.executive,readiness:b.readiness.map(r=>({...r,label:DIMS.find(d=>d[0]===r.dim)?.[1],criterion:DIMS.find(d=>d[0]===r.dim)?.[2][r.level-1]})),processes:b.processes.map(({id,...p})=>({...p,allocationLabel:ALLOC[p.alloc]?.l})),organisation:b.org,agents:b.agents,
       financial:{assumptions:{costPerHour:S.profile.rate,currency:S.profile.currency,implementation:f.impl,monthlyRecurring:f.monthly},estimates:{hoursReleasedPerMonth:Math.round(f.hours),valuePerMonth:Math.round(f.value),paybackMonths:f.payback&&+f.payback.toFixed(1),firstYearReturnPercent:f.roi&&Math.round(f.roi)},caveat:'Released hours are productivity estimates, not guaranteed cost savings.'},roadmap:b.roadmap},
     workflows:b.workflows.map(w=>({id:w.id,name:w.name,agent:w.agent,accountable:w.owner,trigger:{type:'event',description:w.trigger},steps:w.steps.map(([t,x],i)=>({id:'s'+(i+1),type:t==='human'?'human_approval':t==='ai'?'agent_task':'system_action',description:x})),exceptions:w.exceptions})),
@@ -1018,7 +1121,7 @@ async function makePdf(){
   const t=(s,size=10.5,bold=false,col=[26,24,23])=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...col);for(const ln of doc.splitTextToSize(ascii(s),W-2*M)){if(y>800){doc.addPage();y=M}doc.text(ln,M,y);y+=size*1.4}};
   const h=s=>{y+=10;if(y>740){doc.addPage();y=M}t(s,15,true,[13,118,128]);y+=2};
   const b=S.bp,f=fin(b),c=S.agent.cfg;
-  t(S.profile.name+' - AI-first blueprint',22,true);t(`${S.profile.industry} · ${S.profile.country} · ${S.profile.size} people · ${new Date().toLocaleDateString()}`,10,false,[94,80,75]);
+  t(S.profile.name+' - AI-first blueprint',22,true);t('Prepared with MesobMatrix AI',10,false,[13,118,128]);t(`${S.profile.industry} · ${S.profile.country} · ${S.profile.size} people · ${new Date().toLocaleDateString()}`,10,false,[94,80,75]);
   t('Recommendations are proposals for human review. Status labels show what is confirmed, proposed or needs validation.',9,false,[153,15,61]);
   h('1. Executive assessment');t(b.executive.summary);lines(b.executive.opportunities).forEach(x=>t('+ '+x));lines(b.executive.cautions).forEach(x=>t('! '+x));
   h('2. AI readiness');t(`Average ${readiness(b).toFixed(1)} of 4`,10.5,true);b.readiness.forEach(r=>{const d=DIMS.find(x=>x[0]===r.dim);t(`${d[1]}: level ${r.level} - ${d[2][r.level-1]}. ${r.evidence}${r.actions.length?' Next: '+r.actions.join('; '):''}`)});
@@ -1046,6 +1149,7 @@ document.addEventListener('input',e=>{
   if(el.tagName==='SELECT'||el.type==='checkbox'||(view==='blueprint'&&/hours|share|finance|rate/.test(f)))softRender();
 });
 document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset?.ws){switchWs(el.value);return}
   if(el.dataset?.alloc!=null){const p=S.bp.processes[+el.dataset.alloc];p.share=ALLOC_SHARE[p.alloc];save();softRender()}
   if(el.id==='file')addFiles([...el.files]);
   if(el.id==='csvFile'&&el.files[0])el.files[0].text().then(t=>{$('#csv').value=t});
@@ -1057,13 +1161,19 @@ document.addEventListener('dragover',e=>{const d=e.target.closest?.('#drop');if(
 document.addEventListener('dragleave',e=>{e.target.closest?.('#drop')?.classList.remove('over')});
 document.addEventListener('drop',e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.remove('over');addFiles([...e.dataTransfer.files])}});
 document.addEventListener('click',async e=>{
+  const jt=e.target.closest('[data-jumpto]');if(jt){const id=jt.dataset.jumpto;setTimeout(()=>document.getElementById(id)?.scrollIntoView({behavior:'smooth'}),150)}
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('[data-act]');if(!b)return;
   const act=b.dataset.act,i=+b.dataset.i,A=S.agent;
   switch(act){
     case 'focusProfile':$('#p_name').focus();$('#profile').scrollIntoView({behavior:'smooth'});break;
-    case 'example':S=exampleWorkspace();save();location.hash='#blueprint';route();toast('Example agency loaded. Everything is sample data.');break;
-    case 'reset':if(confirmInline('reset')){S=blank();save();render()}else toast('Press again to clear the whole workspace.');break;
+    case 'example':if(!S.profile.name&&!S.bp){S=exampleWorkspace();save();location.hash='#home';render()}else await newWs(exampleWorkspace(),'#home');toast('Example agency added. Everything in it is sample data.');break;
+    case 'wsNew':await newWs();break;
+    case 'wsDup':await dupWs();break;
+    case 'wsOpen':await switchWs(b.dataset.id);break;
+    case 'wsDel':if(confirmInline('wsdel'))await delWs();else toast('Press Delete again to delete '+wsName(S)+' and all its data.');break;
+    case 'install':doInstall();break;
+    case 'reset':if(confirmInline('reset')){S=blank();save();render()}else toast('Press again to clear everything in this business.');break;
     case 'ivStart':nextQuestion();break;
     case 'ivSkip':S.interview.msgs.push({role:'me',text:'(skipped)'});save();nextQuestion();break;
     case 'ivDone':S.interview.done=true;save();render();break;
@@ -1113,18 +1223,29 @@ function startMic(btn){
 
 /* ---------- boot ---------- */
 let dl=null;
-addEventListener('hashchange',()=>{if(['business','intake','blueprint','lab','agent','export'].includes(location.hash.slice(1))||!location.hash)route()});
+addEventListener('hashchange',()=>{if(views[location.hash.slice(1)]||!location.hash)route()});
+let pwaEvt=null,desk=null,deskState=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();pwaEvt=e;showInstall()});
+function showInstall(){const t=deskState==='installed'?'Open desktop app':deskState==='available'?'Install desktop app':pwaEvt?'Install app':null;document.querySelectorAll('[data-inst]').forEach(x=>{x.classList.toggle('hide',!t);if(t)x.textContent=t})}
+async function doInstall(){
+  try{if(desk&&deskState==='available'){await desk.install.request();deskState=await desk.install.state();showInstall();return}
+  if(desk&&deskState==='installed'){desk.install.open?.();return}
+  if(pwaEvt){pwaEvt.prompt();await pwaEvt.userChoice;pwaEvt=null;showInstall()}}catch(e){toast('Install was not completed')}
+}
+let booted=false;
 async function boot(){
-  await load();ready=true;route();
+  if(booted)return;booted=true;await load();ready=true;route();
 }
 const C=window.claude;
 if(C?.use){
   dl=C.use('downloads').catch(()=>null);
+  C.use('desktop').then(async d=>{if(!d?.install)return;desk=d;try{deskState=await d.install.state()}catch(e){}showInstall()}).catch(()=>{});
   C.use('sample').then(s=>{sample=s;if(ready)render()}).catch(()=>{});
   C.use('dictation').then(d=>{if(!d)return;dict=d;d.onFinal(({text})=>{const a=$('#ans');if(a)a.value=(a.value?a.value+' ':'')+text});d.onState(({state})=>{micOn=state==='listening';const m=$('#mic');if(m)m.textContent=micOn?'Stop':'Speak'});if(ready)render()}).catch(()=>{});
   Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(d&&u){db=d;uidSelf=await u.id()}}).catch(()=>{}).finally(boot);
   setTimeout(()=>{if(!ready)boot()},12000);
 }else boot();
+if('serviceWorker' in navigator&&!C&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
 </body>
