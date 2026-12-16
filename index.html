@@ -191,6 +191,7 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
 </aside>
 <div class="mainc">
 <header class="mb"><a class="logo" href="#home"><svg width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="15" fill="#0d7680"/><path d="M12 33C17 23 26 12 32 6c6 6 15 17 20 27z" fill="#f6ece8"/><path d="M18.5 24h27M15 29.5h34M23.5 17.5h17" stroke="#990f3d" stroke-width="2.2" fill="none"/><g fill="#0d7680"><circle cx="28" cy="21" r="1.7"/><circle cx="36" cy="21" r="1.7"/><circle cx="23" cy="26.7" r="1.7"/><circle cx="32" cy="26.7" r="1.7"/><circle cx="41" cy="26.7" r="1.7"/></g><circle cx="32" cy="6" r="2.6" fill="#f07ea3"/><path d="M10 33h44c0 4-10 6.5-22 6.5S10 37 10 33z" fill="#f07ea3"/><path d="M25 39.5l3 10h8l3-10z" fill="#f6ece8"/><path d="M21 52c0-2.2 5-3.4 11-3.4s11 1.2 11 3.4-5 2.8-11 2.8-11-.6-11-2.8z" fill="#f6ece8"/></svg><span>Mesob<b>AI</b></span></a><select id="wsSelM" data-ws="1" aria-label="Business"></select></header>
+<div id="outside" class="hide" style="background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(5vw,16px)">You are using the public version. Your work is saved in this browser only, and the interview, blueprint, guides and report drafts use built-in templates instead of Claude.</div>
 <main id="main" class="band"><div class="wrap"><p class="busy">Loading MesobMatrix AI</p></div></main>
 <footer class="band"><div class="wrap">MesobMatrix AI. Recommendations are proposals for a person to review, not decisions. Employment decisions need human and legal judgment. <span id="savestM"></span></div></footer>
 </div>
@@ -1111,6 +1112,7 @@ function pkg(){
 }
 async function saveFile(filename,data,mime){
   try{const d=dl?await dl:null;if(d){await d.save({filename,data:data instanceof Blob?data:new Blob([data],{type:mime})});toast('Saved '+filename);return true}}catch(e){if(e?.code!=='dismissed')toast('Download was not completed');return false}
+  if(!window.claude){try{const blob=data instanceof Blob?data:new Blob([data],{type:mime}),u=URL.createObjectURL(blob),l=document.createElement('a');l.href=u;l.download=filename;document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast('Saved '+filename);return true}catch(e){}}
   toast('Downloads are not available here. Use Copy instead.');return false;
 }
 async function makePdf(){
@@ -1244,7 +1246,7 @@ if(C?.use){
   C.use('dictation').then(d=>{if(!d)return;dict=d;d.onFinal(({text})=>{const a=$('#ans');if(a)a.value=(a.value?a.value+' ':'')+text});d.onState(({state})=>{micOn=state==='listening';const m=$('#mic');if(m)m.textContent=micOn?'Stop':'Speak'});if(ready)render()}).catch(()=>{});
   Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(d&&u){db=d;uidSelf=await u.id()}}).catch(()=>{}).finally(boot);
   setTimeout(()=>{if(!ready)boot()},12000);
-}else boot();
+}else{boot();$('#outside').classList.remove('hide')}
 if('serviceWorker' in navigator&&!C&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
