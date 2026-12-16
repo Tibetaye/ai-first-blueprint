@@ -1,0 +1,890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-first blueprint</title>
+<meta name="claude:search" content="A business transformation workspace for small service companies, starting with marketing agencies. Upload company documents or answer an adaptive interview, then get an AI-first blueprint with a readiness assessment, editable process map, human-AI task allocation, an editable org chart with AI agents, agent and workflow specs, ROI and a roadmap. Build, test, approve and monitor a Client Reporting Agent, and export the blueprint as PDF or JSON. Like a consultant's report, org chart editor and agent builder in one, in pale pink, teal and claret.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffe3dc,#1c1512);--ink:light-dark(#1a1817,#f6ece8);--mute:light-dark(#5e504b,#bfb0aa);--teal:light-dark(#0d7680,#4fb8c1);--tealbg:light-dark(#d4ecee,#12363a);--cla:light-dark(#990f3d,#f07ea3);--clabg:light-dark(#f8d3dd,#3d1524);--card:light-dark(#ffffff,#271e1a);--line:light-dark(#efc9bf,#40322c);--soft:light-dark(#fff3ef,#221a17);--ok:light-dark(#1f6f3a,#7fd29b);--warn:light-dark(#8a5300,#f2c26b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 'Libre Franklin',system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(20px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:120px}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800;letter-spacing:-.015em}
+h1{font-size:clamp(32px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;font-weight:700}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:var(--teal)}
+small,.mute{color:var(--mute)}small{font-size:13px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .band{padding-block:10px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px}
+.logo svg{flex:none}
+#co{font-weight:500;color:var(--mute);font-size:15px}
+#savest{font-size:13px;color:var(--mute)}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-top:8px}
+nav a{flex:none;display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:999px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px}
+nav a b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--card);border:1px solid var(--line);font-size:12px}
+nav a.on{background:var(--teal);color:#fff}nav a.on b{background:#fff;color:var(--teal);border-color:#fff}
+nav a.done b{background:var(--ok);color:#fff;border-color:var(--ok)}
+button,.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--teal);background:var(--card);color:var(--teal);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button.pri{background:var(--teal);color:#fff}
+button.cla{background:var(--cla);border-color:var(--cla);color:#fff}
+button.ghost{border-color:transparent;background:transparent}
+button.sm{min-height:36px;padding:0 12px;font-size:14px}
+button:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cla);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;width:100%;min-height:44px}
+textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;font-size:14px;margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.g2{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr))}
+.card{background:var(--card);border-radius:14px;padding:clamp(16px,2.4vw,24px);border:1px solid var(--line)}
+.sec{margin-top:clamp(28px,4vw,48px)}
+.sec>h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px}
+.sec>h2 small{font-weight:500;font-size:14px;letter-spacing:0}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;border-radius:999px;padding:3px 10px;background:var(--soft);border:1px solid var(--line);white-space:nowrap}
+.tag.t{background:var(--tealbg);border-color:transparent;color:var(--teal)}
+.tag.c{background:var(--clabg);border-color:transparent;color:var(--cla)}
+.tag.ok{color:var(--ok)}.tag.w{color:var(--warn)}
+.note{border-left:4px solid var(--cla);padding:8px 14px;background:var(--card);border-radius:0 10px 10px 0;font-size:15px;margin:12px 0}
+.note.t{border-color:var(--teal)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td input,td select{min-height:38px;padding:6px 8px;font-size:15px}
+.hide{display:none!important}
+/* hero */
+.hero{display:grid;gap:28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));align-items:center}
+.hero p{font-size:18px}
+.flow{display:grid;gap:10px}
+.flow div{display:grid;grid-template-columns:48px 1fr;gap:14px;align-items:center;background:var(--card);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.flow i{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--tealbg);color:var(--teal);font-style:normal;font-weight:800}
+.flow div:nth-child(4) i,.flow div:nth-child(5) i{background:var(--cla);color:#fff}
+.flow b{display:block}.flow span{font-size:14px;color:var(--mute)}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;max-height:520px;overflow:auto;padding:4px}
+.msg{max-width:85%;padding:10px 14px;border-radius:14px;white-space:pre-wrap}
+.msg.ai{background:var(--soft);border:1px solid var(--line);align-self:flex-start}
+.msg.me{background:var(--teal);color:#fff;align-self:flex-end}
+.msg small{display:block;margin-top:4px;color:inherit;opacity:.75}
+/* readiness bars */
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) 130px;gap:12px;align-items:center}
+.bar .tr{height:14px;border-radius:7px;background:var(--soft);border:1px solid var(--line);overflow:hidden}
+.bar .tr i{display:block;height:100%;background:var(--teal)}
+.bar.lo .tr i{background:var(--cla)}
+@media(max-width:600px){.bar{grid-template-columns:1fr 110px}.bar .tr{grid-column:1/-1;grid-row:2}}
+/* allocation */
+.alloc{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.alloc span{display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;overflow:hidden;white-space:nowrap}
+.a-human{background:#5e504b}.a-assist{background:#4fb8c1}.a-approve{background:#0d7680}.a-supervise{background:#c2416b}.a-auto{background:#990f3d}
+.lg{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:13px}
+.lg span{display:inline-flex;gap:6px;align-items:center}.lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+/* org chart */
+.org{display:flex;flex-direction:column;align-items:center;gap:0}
+.org .lead{background:var(--ink);color:var(--bg);border-radius:12px;padding:10px 18px;font-weight:700;text-align:center;min-width:220px}
+.org .lead input{background:transparent;color:inherit;border-color:transparent;text-align:center;font-weight:700}
+.org .stem{width:2px;height:22px;background:var(--line)}
+.depts{display:grid;gap:14px;width:100%;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));border-top:2px solid var(--line);padding-top:18px}
+.dept{background:var(--soft);border-radius:14px;padding:12px;border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.dept>input{font-weight:700;background:transparent;border-color:transparent}
+.mem{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px;display:grid;gap:6px}
+.mem.ai{border:2px solid var(--cla);background:var(--clabg)}
+.mem .mh{display:flex;gap:6px;align-items:center}
+.mem input,.mem select{min-height:36px;padding:5px 8px;font-size:15px}
+.mem .kind{font-size:12px;font-weight:700;color:var(--mute);flex:none}
+.mem.ai .kind{color:var(--cla)}
+.x{min-height:36px;min-width:36px;padding:0;border-color:transparent;background:transparent;color:var(--mute);font-size:18px}
+/* workflow */
+.wf{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin:10px 0}
+.wf div{flex:1 1 150px;border-radius:10px;padding:8px 10px;font-size:14px;background:var(--soft);border:1px solid var(--line);position:relative}
+.wf div b{display:block;font-size:12px;text-transform:none;color:var(--mute)}
+.wf .s-ai{background:var(--clabg);border-color:transparent}.wf .s-ai b{color:var(--cla)}
+.wf .s-human{background:var(--tealbg);border-color:transparent}.wf .s-human b{color:var(--teal)}
+/* stats */
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800}
+.stat.hi b{color:var(--cla)}
+.stat span{font-size:14px;color:var(--mute)}
+/* agent stepper */
+.steps{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:16px 0}
+.steps button{flex:none;border-radius:999px;border-color:var(--line);color:var(--ink)}
+.steps button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.report{white-space:pre-wrap;background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px;font-size:15px;max-height:420px;overflow:auto}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+.chk input{width:22px;height:22px;min-height:0;flex:none;margin-top:2px}
+.chk label{font-weight:500;font-size:15px;margin:0}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:20;font-size:15px;max-width:90vw}
+.busy{display:inline-flex;align-items:center;gap:10px;color:var(--mute);font-size:15px}
+.busy::before{content:"";width:16px;height:16px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--teal);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.busy::before{animation:none}}
+.drop{border:2px dashed var(--teal);border-radius:14px;padding:22px;text-align:center;background:var(--card)}
+.drop.over{background:var(--tealbg)}
+details summary{cursor:pointer;font-weight:600;min-height:32px}
+@media(min-width:601px){.ptab{min-width:860px}.ptab td:first-child{min-width:200px}}
+@media(max-width:600px){#co{display:none}.logo{font-size:16px}header .band{padding-block:8px}}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header><div class="band"><div class="wrap">
+  <div class="top">
+    <div class="logo"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="#0d7680"/><rect x="7" y="7" width="9" height="9" rx="2" fill="#fff"/><rect x="18" y="18" width="9" height="9" rx="4.5" fill="#f07ea3"/><path d="M11.5 16v6.5h6.5" stroke="#fff" stroke-width="2" fill="none"/></svg><span>AI-first blueprint</span><span id="co"></span></div>
+    <span id="savest">Not saved yet</span>
+  </div>
+  <nav id="nav" aria-label="Sections">
+    <a href="#business" data-v="business"><b>1</b>Business</a>
+    <a href="#intake" data-v="intake"><b>2</b>Understand</a>
+    <a href="#blueprint" data-v="blueprint"><b>3</b>Blueprint</a>
+    <a href="#agent" data-v="agent"><b>4</b>Reporting agent</a>
+    <a href="#export" data-v="export"><b>5</b>Export</a>
+  </nav>
+</div></div></header>
+<main id="main" class="band"><div class="wrap"><p class="busy">Loading your workspace</p></div></main>
+<footer class="band"><div class="wrap">First version. Recommendations are proposals for a person to review, not decisions. Employment decisions need human and legal judgment.</div></footer>
+<div id="toast" class="toast hide" role="status"></div>
+<script>
+{
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const now=()=>new Date().toISOString();
+const when=t=>{try{return new Date(t).toLocaleString([], {dateStyle:'medium',timeStyle:'short'})}catch(e){return ''}};
+const num=(v,d=0)=>{const n=parseFloat(v);return Number.isFinite(n)?n:d};
+const arr=v=>Array.isArray(v)?v:(v==null||v===''?[]:[v]);
+const lines=v=>arr(v).map(String).filter(s=>s.trim());
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,n));
+let toastT;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.add('hide'),3200)}
+function money(n){const c=S.profile.currency||'USD';try{return new Intl.NumberFormat(undefined,{style:'currency',currency:c,maximumFractionDigits:0}).format(Math.round(n))}catch(e){return c+' '+Math.round(n).toLocaleString()}}
+
+/* ---------- fixed reference data ---------- */
+const ALLOC={
+  human:{l:'Human-led',d:'The task stays mainly a human responsibility'},
+  assist:{l:'AI-assisted',d:'AI supports an employee'},
+  approve:{l:'AI-generated, human-approved',d:'AI prepares work a person approves'},
+  supervise:{l:'AI-executed, human-supervised',d:'AI performs approved activities with monitoring'},
+  auto:{l:'Automated within boundaries',d:'A tested process runs automatically under set conditions'}
+};
+const ALLOC_SHARE={human:0,assist:20,approve:50,supervise:70,auto:85};
+const DIMS=[
+ ['digital','Digital readiness',['Mostly paper, email threads or memory','Some digital records, scattered across tools','Most records kept in shared digital tools','Structured digital records, reachable by integrations']],
+ ['process','Process readiness',['Work is done differently each time','Some recurring steps are habitual but undocumented','Key recurring activities are documented','Documented, measured and consistently followed']],
+ ['data','Data readiness',['Relevant data is missing or unreliable','Data exists but needs manual cleaning','Data is mostly complete and consistent','Clean, complete data with clear owners']],
+ ['technical','Technical readiness',['No core business systems','Core systems exist without integration options','Systems have APIs or exports in use','Systems are integrated and administered']],
+ ['workforce','Workforce readiness',['No one has time or skills to supervise AI','A few staff use AI tools informally','Named staff can review and supervise AI output','Staff trained, with time set aside for oversight']],
+ ['org','Organisational readiness',['No management sponsor','Interest without a plan or owner','A sponsor and a first goal are agreed','Leadership commitment with budget and change plan']],
+ ['finance','Financial readiness',['No budget for implementation','Small budget, decided case by case','A defined budget for a first pilot','A budget for staged rollout and maintenance']],
+ ['gov','Governance readiness',['No privacy, access or accountability rules','Informal rules, not written down','Written data and access policies','Policies, access controls and audit in place']]
+];
+const STATUS=['confirmed','proposed','needs validation'];
+const STEPS=['Define','Configure','Test','Approve','Activate','Monitor'];
+const SOURCES=[['csv','Upload or paste campaign data (CSV)',true],['googleAds','Google Ads',false],['meta','Meta Ads',false],['ga4','Google Analytics 4',false],['linkedin','LinkedIn Ads',false]];
+
+const EXAMPLE_CSV=`client,campaign,channel,period,spend,impressions,clicks,conversions,revenue
+Harbour Dental,Implants search,Google Ads,2026-10,4200,61000,2440,96,28800
+Harbour Dental,Implants search,Google Ads,2026-11,4600,64000,2380,79,24900
+Harbour Dental,Whitening social,Meta Ads,2026-10,1800,152000,2280,41,6150
+Harbour Dental,Whitening social,Meta Ads,2026-11,1750,171000,2910,58,8700
+Harbour Dental,Brand search,Google Ads,2026-10,600,9800,1470,52,15600
+Harbour Dental,Brand search,Google Ads,2026-11,620,10100,1530,55,16500`;
+
+function defaultAgentCfg(spec){
+  const s=spec||{};
+  return {
+    name:s.name||'Client Reporting Agent',dept:s.dept||'Client Services',supervisor:s.supervisor||'Account Manager',
+    responsibilities:lines(s.tasks).length?lines(s.tasks):['Retrieve authorised performance data','Consolidate results across channels','Prepare a reporting draft','Highlight relevant changes','Request human approval before anything reaches a client'],
+    sources:{csv:true},
+    perms:{read:true,draft:true,send:false,edit:false},
+    instructions:'You prepare monthly campaign performance reports for agency clients. Use only the figures you are given; never invent numbers. Lead with the single most important change, then summarise each channel, then list the flagged changes with a likely reason marked as a hypothesis, then propose next steps for the account manager to confirm. Write in plain, client-friendly language.',
+    thresholds:{cpa:20,spend:25,conv:20,roas:20},
+    kpis:['Reports approved without major edits','Time from data to approved draft','Escalations caught before client delivery'],
+    escalation:['A metric moves beyond its threshold','Data is missing for a campaign','The draft would recommend a budget change'],
+    cadence:'Monthly',tone:'Plain and client-friendly',baseHours:3,share:50
+  };
+}
+function blankAgent(){return {cfg:defaultAgentCfg(),stage:0,defined:false,configured:false,approval:null,active:false,paused:false,runs:[],log:[]}}
+function blank(){return {v:1,profile:{name:'',country:'',industry:'Marketing or creative agency',size:'',services:'',objectives:'',systems:'',currency:'USD',rate:45},docs:[],interview:{msgs:[],done:false},bp:null,agent:blankAgent(),updated:null,example:false}}
+
+/* ---------- example workspace (marked as sample) ---------- */
+function exampleWorkspace(){
+  const s=blank();s.example=true;
+  s.profile={name:'Northlight Studio',country:'United Kingdom',industry:'Marketing or creative agency',size:'18',services:'Paid social and search campaigns, content production and monthly reporting for about 25 retained clients',objectives:'Grow to 40 clients without adding account managers; cut time spent on reporting; respond to new enquiries the same day',systems:'Google Workspace, HubSpot CRM, Asana, Google Ads, Meta Business Suite, Looker Studio, Xero',currency:'GBP',rate:38};
+  s.interview={done:true,msgs:[
+    {role:'ai',text:'Which recurring activity takes your team the most time each month?'},
+    {role:'me',text:'Monthly client reports. Account managers pull numbers from Google Ads and Meta into Looker Studio, then write commentary. About 3 hours per client.'},
+    {role:'ai',text:'Who reviews a report before it reaches the client, and what do they check?'},
+    {role:'me',text:'The account director skims every report for tone and for anything that looks like bad news.'},
+    {role:'ai',text:'How do new enquiries arrive, and how quickly are they answered today?'},
+    {role:'me',text:'Website form and email. Usually within 2 days, sometimes longer when we are busy.'}
+  ]};
+  s.bp=exampleBlueprint();
+  return s;
+}
+function exampleBlueprint(){
+  const P=(dept,activity,owner,freq,hours,alloc,why,sup,risk,conf,status,apps,inputs,outputs)=>({id:uid(),dept,activity,owner,freq,hours,alloc,share:ALLOC_SHARE[alloc],why,supervision:sup,risks:risk,confidence:conf,status,apps,inputs,outputs});
+  const procs=[
+    P('Client Services','Monthly performance reporting','Account Managers','Monthly',75,'approve','Data is structured and the report follows a stable pattern; interpretation still needs a person.','Account Manager approves every draft','Wrong figures reaching a client','high','confirmed','Google Ads, Meta, Looker Studio','Campaign data per client','Client report and commentary'),
+    P('Client Services','Client enquiry handling','Account Director','Weekly',16,'approve','Enquiries arrive in writing and can be categorised; replies need a human tone check.','Account Director approves replies','A poor first impression','medium','confirmed','Website form, Gmail, HubSpot','Enquiry message','Reply and CRM record'),
+    P('Client Services','Client onboarding','Account Managers','Per new client',12,'assist','Checklists and document requests repeat, relationship building does not.','Account Manager owns onboarding','Missing access or contracts','medium','proposed','HubSpot, Google Drive','Signed proposal','Onboarding pack, access requests'),
+    P('Creative','Content production','Designers and copywriters','Weekly',220,'assist','AI can draft variants and resize assets; creative direction stays human.','Creative Director','Off-brand content','medium','proposed','Figma, Canva, Google Docs','Brief','Posts, ads, copy'),
+    P('Creative','Content approval and scheduling','Content Coordinator','Weekly',30,'supervise','Status tracking and scheduling are rules-based once content is approved.','Content Coordinator monitors','Posting unapproved content','medium','proposed','Asana, Meta Business Suite','Approved content','Scheduled posts, status updates'),
+    P('Operations','Internal task coordination','Operations Manager','Daily',25,'assist','Summaries and reminders can be generated from Asana; prioritising stays human.','Operations Manager','Noise from too many reminders','low','needs validation','Asana, Slack','Task board','Daily summary'),
+    P('Operations','Invoicing and time tracking','Operations Manager','Monthly',10,'approve','Invoice drafts follow retainers; exceptions need review.','Operations Manager approves invoices','Billing errors','medium','needs validation','Xero','Retainers, timesheets','Invoices'),
+    P('Leadership','New business proposals','Managing Director','Per opportunity',20,'human','Pricing and positioning are judgment calls tied to relationships.','Managing Director','None from AI','high','confirmed','Google Docs','Brief, past proposals','Proposal')
+  ];
+  return {
+    generated:now(),source:'example',
+    executive:{summary:'Northlight Studio is an 18-person agency whose account managers spend about a third of their month on reporting and coordination. The biggest near-term gain is a supervised Client Reporting Agent, followed by an enquiry agent. Creative work stays human-led with AI assistance.',opportunities:['Cut reporting time roughly in half with AI-drafted, human-approved reports','Answer new enquiries the same day with drafted replies','Automate content status tracking once content is approved'],cautions:['Reporting data must come from authorised exports, not copied by hand','Every agent needs a named human supervisor before activation','Staff roles change; discuss changes with the team before rollout']},
+    readiness:[
+      {dim:'digital',level:3,evidence:'All client work runs in Google Workspace, HubSpot and Asana.',actions:['Keep report data in one shared folder per client']},
+      {dim:'process',level:2,evidence:'Reporting follows a habit but no written procedure.',actions:['Write a one-page reporting procedure']},
+      {dim:'data',level:3,evidence:'Ad platforms provide consistent exports.',actions:['Agree one naming rule for campaigns']},
+      {dim:'technical',level:3,evidence:'Google Ads, Meta and HubSpot all offer APIs.',actions:['Confirm who administers each account']},
+      {dim:'workforce',level:2,evidence:'A few staff use AI tools informally.',actions:['Name a supervisor per agent and set review time']},
+      {dim:'org',level:3,evidence:'The owner wants to grow without hiring account managers.',actions:['Set one measurable pilot goal']},
+      {dim:'finance',level:2,evidence:'No set budget yet.',actions:['Approve a pilot budget for 3 months']},
+      {dim:'gov',level:2,evidence:'Client data rules are informal.',actions:['Write who may see which client data','Keep an approval record for each report']}
+    ],
+    processes:procs,
+    org:{lead:'Managing Director',approved:null,depts:[
+      {id:uid(),name:'Client Services',members:[{id:uid(),name:'Account Director',kind:'human'},{id:uid(),name:'Account Manager (×4)',kind:'human'},{id:uid(),name:'Client Reporting Agent',kind:'ai',supervisor:'Account Manager (×4)'},{id:uid(),name:'Client Enquiry Agent',kind:'ai',supervisor:'Account Director'}]},
+      {id:uid(),name:'Creative',members:[{id:uid(),name:'Creative Director',kind:'human'},{id:uid(),name:'Designers and copywriters (×8)',kind:'human'},{id:uid(),name:'Content Coordinator',kind:'human'},{id:uid(),name:'Content Workflow Agent',kind:'ai',supervisor:'Content Coordinator'}]},
+      {id:uid(),name:'Operations',members:[{id:uid(),name:'Operations Manager',kind:'human'},{id:uid(),name:'Admin Assistant',kind:'human'}]}
+    ]},
+    agents:[
+      {id:'reporting',name:'Client Reporting Agent',dept:'Client Services',purpose:'Prepare monthly performance report drafts for account managers to approve.',tasks:['Retrieve authorised performance data','Consolidate results','Prepare reporting drafts','Highlight relevant changes','Request human approval'],sources:['Google Ads export','Meta Ads export','CSV upload'],permissions:['Read campaign performance','Create report drafts','No sending to clients','No changes to campaigns'],supervisor:'Account Manager (×4)',escalation:['Metric beyond threshold','Missing data','Budget recommendation'],kpis:['Approval without major edits','Hours saved per report'],buildable:true},
+      {id:'enquiry',name:'Client Enquiry Agent',dept:'Client Services',purpose:'Categorise enquiries and draft replies for approval.',tasks:['Categorise incoming enquiries','Extract details','Prepare responses','Update CRM records','Escalate complex requests'],sources:['Website form','Shared inbox'],permissions:['Read enquiries','Draft replies','Create CRM contacts'],supervisor:'Account Director',escalation:['Budget over £10k','Complaint'],kpis:['Same-day response rate'],buildable:false},
+      {id:'content',name:'Content Workflow Agent',dept:'Creative',purpose:'Track approved content and coordinate scheduling.',tasks:['Track approved content','Coordinate scheduling','Notify owners','Update statuses','Summarise activity'],sources:['Asana','Meta Business Suite'],permissions:['Read tasks','Update statuses','Schedule approved posts'],supervisor:'Content Coordinator',escalation:['Content not approved by deadline'],kpis:['On-time posting rate'],buildable:false}
+    ],
+    workflows:[
+      {id:uid(),name:'Monthly client report',agent:'reporting',owner:'Account Manager',trigger:'First working day of the month',steps:[['system','Collect last month\'s campaign exports'],['ai','Consolidate and compare with the previous month'],['ai','Draft report and flag changes beyond thresholds'],['human','Account Manager reviews, edits and approves'],['system','Approved report is shared with the client'],['system','Record approval and edits']],exceptions:['Missing data: agent stops and notifies the Account Manager','Large swings: flagged for the Account Director']},
+      {id:uid(),name:'New enquiry',agent:'enquiry',owner:'Account Director',trigger:'Website form or email received',steps:[['ai','Categorise and extract details'],['system','Create CRM record'],['ai','Draft reply'],['human','Account Director approves'],['system','Send and log']],exceptions:['Complaints go straight to the Account Director']}
+    ],
+    finance:{impl:6000,monthly:250,notes:['Released hours are capacity for new clients, not automatic savings','AI service costs depend on report volume']},
+    roadmap:[
+      {phase:'Prepare',when:'Weeks 1–2',owner:'Managing Director',items:['Approve blueprint and org chart','Write reporting procedure','Name agent supervisors']},
+      {phase:'Pilot reporting agent',when:'Weeks 3–8',owner:'Account Director',items:['Test on 3 clients','Approve every draft','Track edits and time']},
+      {phase:'Expand',when:'Months 3–4',owner:'Operations Manager',items:['Roll out to all clients','Start enquiry agent pilot']},
+      {phase:'Review',when:'Month 6',owner:'Managing Director',items:['Compare observed and estimated benefits','Decide on content workflow agent']}
+    ]
+  };
+}
+
+/* ---------- state & storage ---------- */
+let S=blank(),db=null,uidSelf=null,sample=null,dict=null,saveT=null,ready=false,busy={};
+const LS='aifb-workspace-v1';
+function save(){
+  S.updated=now();$('#savest').textContent='Saving…';
+  clearTimeout(saveT);saveT=setTimeout(persist,700);
+}
+async function persist(){
+  const data=JSON.parse(JSON.stringify(S));
+  try{
+    if(db&&uidSelf){
+      const docs=data.docs.map(d=>({id:d.id,name:d.name,chars:d.chars,summary:d.summary||null}));
+      await db.doc('data/users/'+uidSelf+'/main').set({...data,docs,docText:null});
+      for(const d of S.docs){if(!d.saved){await db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).set({id:d.id,text:(d.text||'').slice(0,60000)});d.saved=true}}
+      $('#savest').textContent='Saved to your account';
+    }else{
+      localStorage.setItem(LS,JSON.stringify(data));
+      $('#savest').textContent='Saved in this browser';
+    }
+  }catch(e){
+    try{localStorage.setItem(LS,JSON.stringify(data));$('#savest').textContent='Saved in this browser only'}catch(e2){$('#savest').textContent='Could not save'}
+  }
+}
+async function load(){
+  let got=null;
+  try{
+    if(db&&uidSelf){
+      const snap=await Promise.race([db.doc('data/users/'+uidSelf+'/main').get(),new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
+      if(snap.exists){
+        got=JSON.parse(JSON.stringify(snap.data()));
+        const ds=await db.collection('data/users/'+uidSelf+'/lists/docs').get();
+        const texts={};ds.docs.forEach(x=>{const v=x.data();texts[v.id]=v.text});
+        got.docs=(got.docs||[]).map(d=>({...d,text:texts[d.id]||'',saved:true}));
+      }
+    }
+  }catch(e){}
+  if(!got){try{const ls=localStorage.getItem(LS);if(ls)got=JSON.parse(ls)}catch(e){}}
+  if(got){const b=blank();S={...b,...got,profile:{...b.profile,...got.profile},interview:{...b.interview,...got.interview},agent:{...blankAgent(),...got.agent,cfg:{...defaultAgentCfg(),...(got.agent||{}).cfg}}};$('#savest').textContent=db?'Saved to your account':'Saved in this browser'}
+}
+
+/* ---------- Claude ---------- */
+async function ask(prompt,opts={}){
+  if(!sample)throw {code:'unavailable',message:'Claude is not available in this view.'};
+  try{return await sample.json(prompt,{modelTier:opts.tier||'default',cache:false})}
+  catch(e){
+    if(e&&e.code==='not_granted')throw {code:'not_granted',message:'Claude access was declined for this page.'};
+    if(e&&e.code==='rate_limited')throw {code:'rate_limited',message:'Claude is busy right now. Try again in a minute.'};
+    throw {code:e?.code||'error',message:e?.message||'Claude could not answer.'};
+  }
+}
+async function askText(prompt){
+  if(!sample)throw {code:'unavailable',message:'Claude is not available in this view.'};
+  const r=await sample(prompt,{modelTier:'default',cache:false});return r.text;
+}
+function context(){
+  const p=S.profile;
+  const docs=S.docs.map(d=>`--- Document: ${d.name}\n${(d.text||'').slice(0,12000)}`).join('\n');
+  const iv=S.interview.msgs.map(m=>(m.role==='ai'?'Q: ':'A: ')+m.text).join('\n');
+  return `COMPANY PROFILE\nName: ${p.name}\nCountry: ${p.country}\nIndustry: ${p.industry}\nPeople: ${p.size}\nServices: ${p.services}\nObjectives: ${p.objectives}\nExisting systems: ${p.systems}\nCurrency: ${p.currency}\n\nDOCUMENT INTERPRETATIONS\n${S.docs.map(d=>d.summary?`${d.name}: ${JSON.stringify(d.summary)}`:'').join('\n')}\n\nDOCUMENTS (raw, may be truncated)\n${docs.slice(0,40000)}\n\nINTERVIEW\n${iv}`;
+}
+
+/* ---------- views ---------- */
+let view='business',agentStep=null;
+const views={business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,export:vExport};
+function route(){
+  const h=location.hash.slice(1);view=views[h]?h:'business';
+  render();
+}
+function render(){
+  if(!ready)return;
+  document.querySelectorAll('#nav a').forEach(a=>{a.classList.toggle('on',a.dataset.v===view);a.classList.toggle('done',done(a.dataset.v))});
+  $('#co').textContent=S.profile.name?('· '+S.profile.name+(S.example?' (example)':'')):'';
+  $('#main').innerHTML='<div class="wrap">'+views[view]()+'</div>';
+  after();
+}
+function done(v){
+  return {business:!!S.profile.name,intake:S.interview.done||S.docs.some(d=>d.summary),blueprint:!!S.bp,agent:!!S.agent.active,export:false}[v];
+}
+function after(){
+  if(view==='intake'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
+}
+
+/* ----- 1 business ----- */
+function vBusiness(){
+  const p=S.profile;
+  const hero=`<section class="hero">
+   <div><h1>See how your business could run with people and AI agents together</h1>
+   <p>Describe your company or upload its documents. You get a blueprint of what to automate, what stays human, a new org chart with AI agents, and a working Client Reporting Agent you can test and approve.</p>
+   <div class="row"><button class="pri" data-act="focusProfile">Start with my business</button><button data-act="example">Explore an example agency</button></div>
+   <p class="mute" style="margin-top:12px;font-size:14px">This first version is built for marketing and creative agencies of about 5 to 50 people.</p></div>
+   <div class="flow" aria-label="How it works">
+    <div><i>1</i><p style="margin:0"><b>Understand the business</b><span>Documents plus an interview that adapts to your answers</span></p></div>
+    <div><i>2</i><p style="margin:0"><b>Assess readiness</b><span>Eight dimensions scored against written criteria</span></p></div>
+    <div><i>3</i><p style="margin:0"><b>Redesign the work</b><span>Process map, human-AI split and an editable org chart</span></p></div>
+    <div><i>4</i><p style="margin:0"><b>Build an agent</b><span>Configure, test, approve, activate and monitor</span></p></div>
+    <div><i>5</i><p style="margin:0"><b>Take it with you</b><span>PDF blueprint and JSON specifications</span></p></div>
+   </div></section>`;
+  const f=(k,l,ph,t='input')=>`<div><label for="p_${k}">${l}</label>${t==='ta'?`<textarea id="p_${k}" data-f="profile.${k}" placeholder="${esc(ph)}">${esc(p[k])}</textarea>`:`<input id="p_${k}" data-f="profile.${k}" value="${esc(p[k])}" placeholder="${esc(ph)}">`}</div>`;
+  const form=`<section class="sec" id="profile"><h2>Business profile ${S.example?'<span class="tag c">Example data</span>':''}</h2>
+   <div class="card"><div class="grid">
+    ${f('name','Company name','e.g. Brightside Creative')}
+    ${f('country','Country','e.g. Kenya')}
+    <div><label for="p_industry">Industry</label><select id="p_industry" data-f="profile.industry">${['Marketing or creative agency','Accounting and bookkeeping','Professional services','Hospitality','Retail','Real estate','Education and training','Other'].map(o=>`<option ${o===p.industry?'selected':''}>${o}</option>`).join('')}</select></div>
+    ${f('size','Number of people','e.g. 12')}
+    <div><label for="p_currency">Currency</label><select id="p_currency" data-f="profile.currency">${['USD','EUR','GBP','KES','NGN','ZAR','INR','AUD','CAD','AED','SGD','JPY','BRL','MXN'].map(o=>`<option ${o===p.currency?'selected':''}>${o}</option>`).join('')}</select></div>
+    <div><label for="p_rate">Average loaded cost per staff hour</label><input id="p_rate" type="number" min="0" inputmode="decimal" data-f="profile.rate" data-n="1" value="${esc(p.rate)}"></div>
+   </div>
+   <div class="grid" style="margin-top:16px">
+    ${f('services','Main services','What you sell and to whom','ta')}
+    ${f('objectives','Goals for the next year','e.g. grow without hiring, faster replies','ta')}
+    ${f('systems','Tools and systems you use','e.g. Gmail, HubSpot, Asana, Xero','ta')}
+   </div>
+   <div class="row" style="margin-top:16px"><a class="btn pri" href="#intake">Continue to understanding</a>${S.profile.name?'<button class="ghost" data-act="reset">Start over with a blank workspace</button>':''}</div>
+   </div></section>`;
+  return hero+form;
+}
+
+/* ----- 2 intake ----- */
+function vIntake(){
+  const docs=S.docs.map(d=>`<div class="card" style="padding:14px 16px">
+    <div class="row" style="justify-content:space-between"><b>${esc(d.name)}</b><span class="row"><span class="tag">${Math.round(d.chars/1000)}k characters</span><button class="x" data-act="rmDoc" data-id="${esc(d.id)}" aria-label="Remove ${esc(d.name)}">×</button></span></div>
+    ${d.summary?`<details open><summary>What the platform understood</summary>
+      <p>${esc(d.summary.overview)}</p>
+      ${sumList('Departments and roles',d.summary.roles)}${sumList('Recurring activities',d.summary.activities)}${sumList('Systems',d.summary.systems)}${sumList('Gaps to ask about',d.summary.gaps)}
+      <small>Check this reading. Anything wrong can be corrected in the interview.</small></details>`:
+      (busy['doc'+d.id]?'<p class="busy">Reading the document</p>':`<div class="row" style="margin-top:8px"><button class="sm" data-act="readDoc" data-id="${esc(d.id)}" ${sample?'':'disabled'}>Interpret with Claude</button>${sample?'':'<small>Interpretation needs Claude, available in the Claude app.</small>'}</div>`)}
+  </div>`).join('');
+  const msgs=S.interview.msgs.map(m=>`<div class="msg ${m.role}">${esc(m.text)}${m.why?`<small>${esc(m.why)}</small>`:''}</div>`).join('');
+  const qn=S.interview.msgs.filter(m=>m.role==='ai').length;
+  return `<h1>Understand the business</h1><p>Use documents, the interview, or both. The interview asks about gaps the documents leave.</p>
+  <div class="g2 sec" style="margin-top:20px">
+   <section><h2>Documents</h2>
+    <label class="drop" id="drop" for="file"><b>Drop files here or choose them</b><br><small>Business plans, SOPs, job descriptions, org charts, service descriptions. PDF, Word, text or Markdown.</small><input id="file" type="file" multiple accept=".pdf,.docx,.txt,.md,.csv" class="hide"></label>
+    <div style="display:grid;gap:10px;margin-top:12px">${docs||'<p class="mute">No documents yet.</p>'}</div>
+    <p style="margin-top:12px"><small>Files are read in your browser. Text is saved to your private workspace so the blueprint can use it.</small></p>
+   </section>
+   <section><h2>Guided interview <small>${qn} question${qn===1?'':'s'}${S.interview.done?' · finished':''}</small></h2>
+    <div class="card">
+     <div class="chat" id="chat">${msgs||'<p class="mute">The first question adapts to your profile and any documents.</p>'}${busy.iv?'<p class="busy">Thinking of the next question</p>':''}</div>
+     ${S.interview.done?`<div class="row" style="margin-top:12px"><button data-act="ivResume">Add more answers</button><a class="btn pri" href="#blueprint">Go to the blueprint</a></div>`:
+     (qn===0?`<div class="row" style="margin-top:12px"><button class="pri" data-act="ivStart" ${busy.iv?'disabled':''}>Start the interview</button></div>`:
+     `<form id="ivf" style="margin-top:12px"><label for="ans">Your answer</label><textarea id="ans" placeholder="Type, or use the microphone where offered"></textarea>
+      <div class="row" style="margin-top:8px"><button class="pri" type="submit" ${busy.iv?'disabled':''}>Send answer</button>${dict?'<button type="button" id="mic" data-act="mic">Speak</button>':''}<button type="button" class="ghost" data-act="ivSkip">Skip question</button><button type="button" class="ghost" data-act="ivDone">Finish interview</button></div></form>`)}
+     ${sample?'':'<p style="margin-top:10px"><small>Claude is not available here, so the interview uses a fixed question set.</small></p>'}
+    </div>
+   </section>
+  </div>`;
+}
+function sumList(t,a){a=lines(a);return a.length?`<p style="margin:.4em 0 0"><b style="font-size:14px">${t}:</b> ${a.map(esc).join(' · ')}</p>`:''}
+
+const BANK=[
+ 'Describe a typical week. Which recurring activities take the most staff time?',
+ 'Which of those activities follow the same steps every time?',
+ 'How do new client enquiries arrive, and how quickly are they answered?',
+ 'How do you prepare client reports today? Which tools and how many hours per client?',
+ 'Who approves work before it reaches a client, and what do they check?',
+ 'Where is client and campaign data stored, and who can access it?',
+ 'Which tasks do staff most dislike or find repetitive?',
+ 'Has anyone on the team used AI tools? For what?',
+ 'What budget could you set aside for a first pilot?',
+ 'Are there client contracts or regulations that limit how you use data or AI?'
+];
+async function nextQuestion(){
+  busy.iv=true;render();
+  const qn=S.interview.msgs.filter(m=>m.role==='ai').length;
+  try{
+    if(!sample)throw 'nobank';
+    const r=await ask(`You are running an adaptive business interview for an AI-first organisational redesign. Ask ONE next question, building on earlier answers and on gaps in the documents. Cover over the whole interview: recurring activities with hours and frequency, who owns them, tools and data, approvals and decision points, client reporting, enquiries, onboarding, staff AI skills, budget, data rules. Don't repeat covered ground. After about 10 questions, or when you have enough, set done true.\n\n${context()}\n\nQuestions asked so far: ${qn}.\nReturn JSON: {"question": string, "why": string (one short sentence on why you ask), "done": boolean}`,{tier:'quick'});
+    if(r.done&&qn>=4){S.interview.done=true;S.interview.msgs.push({role:'ai',text:'Thanks. I have enough to draft your blueprint.'})}
+    else S.interview.msgs.push({role:'ai',text:String(r.question||BANK[qn%BANK.length]),why:r.why?String(r.why):''});
+  }catch(e){
+    if(e&&e.message&&e!=='nobank')toast(e.message);
+    if(qn>=BANK.length){S.interview.done=true;S.interview.msgs.push({role:'ai',text:'That covers the question set. You can draft the blueprint now.'})}
+    else S.interview.msgs.push({role:'ai',text:BANK[qn]});
+  }
+  busy.iv=false;save();render();
+  setTimeout(()=>$('#ans')?.focus(),50);
+}
+async function readFile(file){
+  const name=file.name,ext=name.split('.').pop().toLowerCase();
+  if(ext==='pdf'){
+    await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js');
+    await loadScript('https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js');
+    const lib=window.pdfjsLib;lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    const pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+    let out='';for(let i=1;i<=Math.min(pdf.numPages,60);i++){const pg=await pdf.getPage(i);const tc=await pg.getTextContent();out+=tc.items.map(x=>x.str).join(' ')+'\n'}
+    return out;
+  }
+  if(ext==='docx'){
+    await loadScript('https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js');
+    const r=await window.mammoth.extractRawText({arrayBuffer:await file.arrayBuffer()});return r.value;
+  }
+  return await file.text();
+}
+const loaded={};
+function loadScript(src){return loaded[src]||(loaded[src]=new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>{delete loaded[src];rej(new Error('Could not load a library'))};document.head.appendChild(s)}))}
+async function addFiles(files){
+  for(const f of files){
+    if(f.size>15e6){toast(f.name+' is larger than 15 MB');continue}
+    try{
+      const text=(await readFile(f)).replace(/\s+\n/g,'\n').trim();
+      if(!text){toast('No text found in '+f.name);continue}
+      const d={id:uid(),name:f.name,chars:text.length,text,summary:null};
+      S.docs.push(d);save();render();
+      if(sample)interpret(d.id);
+    }catch(e){toast('Could not read '+f.name)}
+  }
+}
+async function interpret(id){
+  const d=S.docs.find(x=>x.id===id);if(!d)return;
+  busy['doc'+id]=true;render();
+  try{
+    const r=await ask(`Read this business document and extract what it tells about how the organisation operates. Only state what the document supports.\n\nDocument "${d.name}":\n${d.text.slice(0,30000)}\n\nReturn JSON: {"overview": string (2-3 sentences), "roles": string[], "activities": string[] (recurring activities, with frequency or hours if stated), "systems": string[], "gaps": string[] (important things the document does not say, phrased as topics to ask about)}`);
+    d.summary={overview:String(r.overview||''),roles:lines(r.roles),activities:lines(r.activities),systems:lines(r.systems),gaps:lines(r.gaps)};
+  }catch(e){toast(e.message||'Could not interpret the document')}
+  busy['doc'+id]=false;save();render();
+}
+
+/* ----- 3 blueprint ----- */
+function vBlueprint(){
+  if(!S.bp){
+    const can=S.profile.name&&(S.interview.msgs.length||S.docs.length);
+    return `<h1>Your AI-first blueprint</h1>
+    <div class="card" style="margin-top:16px"><h3>Nine sections, from assessment to roadmap</h3>
+     <p>Executive assessment, AI readiness, process map, human-AI allocation, organisational redesign, agent architecture, workflow architecture, financial assessment and implementation roadmap.</p>
+     ${busy.bp?`<p class="busy">${esc(busy.bp)}</p>`:`<div class="row">${sample?`<button class="pri" data-act="genBp" ${can?'':'disabled'}>Draft my blueprint with Claude</button>`:''}<button ${sample?'':'class="pri"'} data-act="tplBp" ${S.profile.name?'':'disabled'}>Start from the agency template</button></div>
+     ${can?'':'<p style="margin-top:10px"><small>Fill in the business profile and answer a few interview questions or add a document first.</small></p>'}
+     ${sample?'':'<p style="margin-top:10px"><small>Claude is not available here. The template is a generic agency blueprint you can edit, not a diagnosis of your business.</small></p>'}`}
+    </div>`;
+  }
+  const b=S.bp;
+  const nav=['Assessment','Readiness','Processes','Allocation','Org chart','Agents','Workflows','Finance','Roadmap'];
+  return `<div class="row" style="justify-content:space-between;align-items:end"><div><h1>${esc(S.profile.name)} blueprint</h1>
+   <p class="mute" style="margin:0">${b.source==='claude'?'Drafted by Claude':b.source==='example'?'Example data':'Agency template'} · ${esc(when(b.generated))} · Edit anything below</p></div>
+   <div class="row">${sample?'<button class="sm" data-act="genBp">Redraft with Claude</button>':''}<a class="btn sm pri" href="#export">Export</a></div></div>
+   ${busy.bp?`<p class="busy">${esc(busy.bp)}</p>`:''}
+   <div class="scroll" style="margin-top:14px"><div class="row" style="flex-wrap:nowrap">${nav.map((n,i)=>`<a class="tag" style="text-decoration:none" href="#blueprint" data-jump="s${i}">${n}</a>`).join('')}</div></div>
+   ${secExec(b)}${secReady(b)}${secProc(b)}${secAlloc(b)}${secOrg(b)}${secAgents(b)}${secFlows(b)}${secFin(b)}${secRoad(b)}`;
+}
+const stTag=s=>`<span class="tag ${s==='confirmed'?'ok':s==='proposed'?'t':'w'}">${esc(s)}</span>`;
+function secExec(b){const e=b.executive||{};return `<section class="sec" id="s0"><h2>Executive assessment</h2><div class="g2">
+  <div class="card"><textarea data-f="bp.executive.summary" aria-label="Summary" style="min-height:140px;font-size:17px">${esc(e.summary)}</textarea></div>
+  <div class="card"><h3>Biggest opportunities</h3><ul>${lines(e.opportunities).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><h3>Cautions</h3><ul>${lines(e.cautions).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div></section>`}
+function readiness(b){const r=b.readiness||[];const lv=r.map(x=>x.level);return lv.length?lv.reduce((a,c)=>a+c,0)/lv.length:0}
+function secReady(b){
+  const avg=readiness(b),label=avg>=3.25?'Ready to scale':avg>=2.5?'Ready for a pilot':avg>=1.75?'Prepare first':'Foundations needed';
+  return `<section class="sec" id="s1"><h2>AI readiness <small>${label} · average ${avg.toFixed(1)} of 4</small></h2>
+  <div class="card"><div class="bars">${DIMS.map(([k,l,crit])=>{const r=(b.readiness||[]).find(x=>x.dim===k)||{dim:k,level:1,evidence:'',actions:[]};const i=b.readiness.indexOf(r);
+   return `<div><div class="bar ${r.level<=2?'lo':''}"><b>${l}</b><div class="tr"><i style="width:${r.level*25}%"></i></div><select aria-label="${l} level" data-f="bp.readiness.${i}.level" data-n="1">${crit.map((c,j)=>`<option value="${j+1}" ${r.level===j+1?'selected':''}>Level ${j+1}</option>`).join('')}</select></div>
+   <p style="margin:4px 0 0;font-size:15px"><b>${esc(crit[r.level-1])}.</b> ${esc(r.evidence)} ${lines(r.actions).length?`<span class="mute">Next: ${lines(r.actions).map(esc).join('; ')}</span>`:''}</p></div>`}).join('')}</div>
+  <details style="margin-top:12px"><summary>Criteria for each level</summary><div class="scroll"><table><thead><tr><th>Dimension</th><th>Level 1</th><th>Level 2</th><th>Level 3</th><th>Level 4</th></tr></thead><tbody>${DIMS.map(([k,l,c])=>`<tr><td><b>${l}</b></td>${c.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details></div></section>`}
+function secProc(b){
+  return `<section class="sec" id="s2"><h2>Process map <small>Correct anything wrong before redesign</small></h2>
+  <div class="card"><div class="scroll"><table class="stack ptab"><thead><tr><th>Activity</th><th>Department</th><th>Owner</th><th>Frequency</th><th>Hours a month</th><th>Tools</th><th>Status</th><th></th></tr></thead><tbody>
+  ${b.processes.map((p,i)=>`<tr><td><input aria-label="Activity" data-f="bp.processes.${i}.activity" value="${esc(p.activity)}"></td><td><input aria-label="Department" data-f="bp.processes.${i}.dept" value="${esc(p.dept)}"></td><td><input aria-label="Owner" data-f="bp.processes.${i}.owner" value="${esc(p.owner)}"></td><td><input aria-label="Frequency" data-f="bp.processes.${i}.freq" value="${esc(p.freq)}"></td><td><input aria-label="Hours a month" type="number" min="0" data-n="1" data-f="bp.processes.${i}.hours" value="${esc(p.hours)}" style="max-width:100px"></td><td><input aria-label="Tools" data-f="bp.processes.${i}.apps" value="${esc(p.apps)}"></td><td><select aria-label="Status" data-f="bp.processes.${i}.status">${STATUS.map(s=>`<option ${s===p.status?'selected':''}>${s}</option>`).join('')}</select></td><td><button class="x" data-act="rmProc" data-i="${i}" aria-label="Remove activity">×</button></td></tr>`).join('')}
+  </tbody></table></div><button class="sm" style="margin-top:10px" data-act="addProc">Add activity</button></div></section>`}
+function secAlloc(b){
+  const tot=b.processes.reduce((a,p)=>a+num(p.hours),0)||1;
+  const by={};Object.keys(ALLOC).forEach(k=>by[k]=0);b.processes.forEach(p=>by[p.alloc]=(by[p.alloc]||0)+num(p.hours));
+  return `<section class="sec" id="s3"><h2>Human-AI allocation <small>Share of monthly hours by category</small></h2>
+  <div class="alloc" role="img" aria-label="Allocation of hours">${Object.keys(ALLOC).map(k=>by[k]?`<span class="a-${k}" style="width:${by[k]/tot*100}%" title="${ALLOC[k].l}">${Math.round(by[k]/tot*100)}%</span>`:'').join('')}</div>
+  <div class="lg">${Object.entries(ALLOC).map(([k,v])=>`<span><i class="a-${k}"></i>${v.l}</span>`).join('')}</div>
+  <div style="display:grid;gap:12px;margin-top:16px">${b.processes.map((p,i)=>`<div class="card" style="padding:14px 16px"><div class="row" style="justify-content:space-between"><b>${esc(p.activity)}</b><span class="row">${stTag(p.status)}<span class="tag">Confidence: ${esc(p.confidence)}</span></span></div>
+   <div class="grid" style="margin-top:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))"><div><label for="al${i}">Category</label><select id="al${i}" data-f="bp.processes.${i}.alloc" data-alloc="${i}">${Object.entries(ALLOC).map(([k,v])=>`<option value="${k}" ${k===p.alloc?'selected':''}>${v.l}</option>`).join('')}</select></div>
+   <div><label for="sh${i}">Share of time AI could take (%)</label><input id="sh${i}" type="number" min="0" max="100" data-n="1" data-f="bp.processes.${i}.share" value="${esc(p.share)}"></div>
+   <div><label for="su${i}">Human supervision</label><input id="su${i}" data-f="bp.processes.${i}.supervision" value="${esc(p.supervision)}"></div></div>
+   <p style="margin:8px 0 0;font-size:15px">${esc(p.why)} ${p.risks?`<span class="mute">Risk: ${esc(p.risks)}</span>`:''}</p></div>`).join('')}</div></section>`}
+function people(b){const h=[b.org.lead];b.org.depts.forEach(d=>d.members.forEach(m=>{if(m.kind==='human')h.push(m.name)}));return h.filter(Boolean)}
+function secOrg(b){
+  const o=b.org,ppl=people(b);
+  return `<section class="sec" id="s4"><h2>Organisational redesign <small>${o.approved?`Approved ${esc(when(o.approved.at))} by ${esc(o.approved.by)}`:'Not approved yet'}</small></h2>
+  <div class="card"><div class="org">
+   <div class="lead"><input aria-label="Top of organisation" data-f="bp.org.lead" value="${esc(o.lead)}"></div><div class="stem"></div>
+   <div class="depts">${o.depts.map((d,di)=>`<div class="dept"><div class="row" style="flex-wrap:nowrap"><input aria-label="Department name" data-f="bp.org.depts.${di}.name" value="${esc(d.name)}" style="font-weight:700;background:transparent;border-color:transparent"><button class="x" data-act="rmDept" data-i="${di}" aria-label="Remove department">×</button></div>
+     ${d.members.map((m,mi)=>`<div class="mem ${m.kind}"><div class="mh"><span class="kind">${m.kind==='ai'?'AI agent':'Person'}</span><input aria-label="Name" data-f="bp.org.depts.${di}.members.${mi}.name" value="${esc(m.name)}"><button class="x" data-act="rmMem" data-i="${di}" data-j="${mi}" aria-label="Remove">×</button></div>
+       ${m.kind==='ai'?`<select aria-label="Supervisor" data-f="bp.org.depts.${di}.members.${mi}.supervisor">${[''].concat(ppl).map(n=>`<option value="${esc(n)}" ${n===m.supervisor?'selected':''}>${n?'Supervised by '+esc(n):'Choose a supervisor'}</option>`).join('')}</select>`:''}</div>`).join('')}
+     <div class="row"><button class="sm" data-act="addMem" data-i="${di}" data-k="human">Add person</button><button class="sm" data-act="addMem" data-i="${di}" data-k="ai">Add agent</button></div></div>`).join('')}</div>
+  </div>
+  <div class="row" style="margin-top:16px"><button class="sm" data-act="addDept">Add department</button>
+  ${o.approved?'<button class="sm" data-act="unapproveOrg">Reopen for changes</button>':`<input id="orgBy" aria-label="Approver name" placeholder="Your name and role" style="max-width:260px"><button class="sm cla" data-act="approveOrg">Approve org chart</button>`}</div>
+  ${unsupervised(b).length?`<p class="note">Every AI agent needs a human supervisor. Missing for: ${unsupervised(b).map(esc).join(', ')}.</p>`:''}
+  </div></section>`}
+function unsupervised(b){const r=[];b.org.depts.forEach(d=>d.members.forEach(m=>{if(m.kind==='ai'&&!m.supervisor)r.push(m.name)}));return r}
+function secAgents(b){
+  return `<section class="sec" id="s5"><h2>AI agent architecture</h2><div class="grid">${b.agents.map(a=>`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(a.name)}</h3>${a.buildable?'<span class="tag c">Buildable now</span>':'<span class="tag">Specification</span>'}</div>
+   <p style="margin:.4em 0">${esc(a.purpose)}</p>
+   <p style="font-size:15px;margin:0"><b>Supervisor:</b> ${esc(a.supervisor)}<br><b>Tasks:</b> ${lines(a.tasks).map(esc).join('; ')}<br><b>Permissions:</b> ${lines(a.permissions).map(esc).join('; ')}<br><b>Escalates when:</b> ${lines(a.escalation).map(esc).join('; ')}<br><b>Measured by:</b> ${lines(a.kpis).map(esc).join('; ')}</p>
+   ${a.buildable?'<a class="btn sm pri" style="margin-top:10px" href="#agent">Build this agent</a>':''}</div>`).join('')}</div></section>`}
+function secFlows(b){
+  const lab={trigger:'Trigger',ai:'AI agent',human:'Human decision',system:'System'};
+  return `<section class="sec" id="s6"><h2>Workflow architecture</h2>${b.workflows.map(w=>`<div class="card" style="margin-bottom:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(w.name)}</h3><span class="tag">Accountable: ${esc(w.owner)}</span></div>
+   <div class="wf"><div><b>Trigger</b>${esc(w.trigger)}</div>${w.steps.map(([t,x])=>`<div class="s-${esc(t)}"><b>${lab[t]||'Step'}</b>${esc(x)}</div>`).join('')}</div>
+   ${lines(w.exceptions).length?`<p style="font-size:15px;margin:0"><b>Exceptions:</b> ${lines(w.exceptions).map(esc).join('; ')}</p>`:''}</div>`).join('')}</section>`}
+function fin(b){
+  const rate=num(S.profile.rate);
+  const hours=b.processes.reduce((a,p)=>a+num(p.hours)*clamp(num(p.share),0,100)/100,0);
+  const value=hours*rate,monthly=num(b.finance.monthly),impl=num(b.finance.impl),net=value-monthly;
+  return {hours,value,monthly,impl,net,payback:net>0?impl/net:null,roi:impl>0?(net*12-impl)/impl*100:null};
+}
+function secFin(b){
+  const f=fin(b);
+  return `<section class="sec" id="s7"><h2>Financial assessment <small>Estimates from your inputs</small></h2>
+  <div class="stats"><div class="stat hi"><b>${Math.round(f.hours)} h</b><span>staff hours a month AI could release</span></div><div class="stat"><b>${money(f.value)}</b><span>value of those hours a month</span></div><div class="stat"><b>${f.payback==null?'No payback':f.payback.toFixed(1)+' months'}</b><span>payback on implementation</span></div><div class="stat"><b>${f.roi==null?'n/a':Math.round(f.roi)+'%'}</b><span>first-year return</span></div></div>
+  <div class="card" style="margin-top:14px"><div class="grid"><div><label for="fi">One-off implementation cost</label><input id="fi" type="number" min="0" data-n="1" data-f="bp.finance.impl" value="${esc(b.finance.impl)}"></div><div><label for="fm">Recurring AI and tool costs a month</label><input id="fm" type="number" min="0" data-n="1" data-f="bp.finance.monthly" value="${esc(b.finance.monthly)}"></div><div><label for="fr">Cost per staff hour</label><input id="fr" type="number" min="0" data-n="1" data-f="profile.rate" value="${esc(S.profile.rate)}"></div></div>
+  <p class="note t" style="margin-top:14px">Released hours are productivity, not cash. They lower costs only if work is reorganised, and turn into revenue only if the time goes to billable work. Hours come from the process map times each activity's AI share.</p>
+  ${lines(b.finance.notes).length?`<ul>${lines(b.finance.notes).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</div></section>`}
+function secRoad(b){
+  return `<section class="sec" id="s8"><h2>Implementation roadmap</h2><div class="grid">${b.roadmap.map((r,i)=>`<div class="card"><span class="tag t">${esc(r.when)}</span><h3 style="margin-top:8px">${esc(r.phase)}</h3><ul style="margin:0;padding-left:20px">${lines(r.items).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p style="margin:8px 0 0;font-size:14px" class="mute">Owner: ${esc(r.owner)}</p></div>`).join('')}</div></section>`}
+
+function normBp(r,src){
+  const procs=arr(r.processes).map(p=>{const al=ALLOC[p.alloc]?p.alloc:'assist';return {id:uid(),dept:String(p.dept||''),activity:String(p.activity||'Activity'),owner:String(p.owner||''),freq:String(p.freq||''),hours:num(p.hours),alloc:al,share:clamp(num(p.share,ALLOC_SHARE[al]),0,100),why:String(p.why||''),supervision:String(p.supervision||''),risks:String(p.risks||''),confidence:['high','medium','low'].includes(p.confidence)?p.confidence:'medium',status:STATUS.includes(p.status)?p.status:'proposed',apps:String(p.apps||''),inputs:String(p.inputs||''),outputs:String(p.outputs||'')}});
+  const rd=DIMS.map(([k])=>{const x=arr(r.readiness).find(y=>y.dim===k)||{};return {dim:k,level:clamp(Math.round(num(x.level,2)),1,4),evidence:String(x.evidence||'Not enough information yet.'),actions:lines(x.actions)}});
+  const org=r.org||{};
+  const agents=arr(r.agents).map(a=>({id:String(a.id||uid()),name:String(a.name||'Agent'),dept:String(a.dept||''),purpose:String(a.purpose||''),tasks:lines(a.tasks),sources:lines(a.sources),permissions:lines(a.permissions),supervisor:String(a.supervisor||''),escalation:lines(a.escalation),kpis:lines(a.kpis),buildable:/report/i.test(a.name||'')}));
+  if(!agents.some(a=>a.buildable))agents.unshift({...exampleBlueprint().agents[0],supervisor:'Account Manager'});
+  return {generated:now(),source:src,
+    executive:{summary:String(r.executive?.summary||''),opportunities:lines(r.executive?.opportunities),cautions:lines(r.executive?.cautions)},
+    readiness:rd,processes:procs,
+    org:{lead:String(org.lead||'Managing Director'),approved:null,depts:arr(org.depts).map(d=>({id:uid(),name:String(d.name||'Department'),members:arr(d.members).map(m=>({id:uid(),name:String(m.name||''),kind:m.kind==='ai'?'ai':'human',supervisor:m.kind==='ai'?String(m.supervisor||''):undefined}))}))},
+    agents,
+    workflows:arr(r.workflows).map(w=>({id:uid(),name:String(w.name||'Workflow'),agent:String(w.agent||''),owner:String(w.owner||''),trigger:String(w.trigger||''),steps:arr(w.steps).map(s=>Array.isArray(s)?[String(s[0]),String(s[1])]:[String(s.type||'system'),String(s.text||'')]),exceptions:lines(w.exceptions)})),
+    finance:{impl:num(r.finance?.impl,5000),monthly:num(r.finance?.monthly,200),notes:lines(r.finance?.notes)},
+    roadmap:arr(r.roadmap).map(x=>({phase:String(x.phase||''),when:String(x.when||''),owner:String(x.owner||''),items:lines(x.items)}))
+  };
+}
+async function genBp(){
+  if(S.bp&&!confirmInline('redraft'))return;
+  busy.bp='Mapping processes and assessing readiness (1 of 2)';render();
+  try{
+    const ctx=context();
+    const a=await ask(`You are an organisational analyst designing an AI-first blueprint for a small business. Base everything on the material below; where you infer rather than read something, mark status "proposed" or "needs validation" and lower confidence. Be realistic: do not automate as much as possible, find the best organisation of work. Employment decisions are out of scope.\n\n${ctx}\n\nReadiness dimensions and level criteria (pick level 1-4 by these criteria, cite evidence):\n${DIMS.map(([k,l,c])=>`${k} (${l}): `+c.map((x,i)=>`${i+1}=${x}`).join('; ')).join('\n')}\n\nAllocation categories: human (Human-led), assist (AI-assisted), approve (AI-generated, human-approved), supervise (AI-executed, human-supervised), auto (Automated within defined boundaries).\n\nReturn JSON: {"executive":{"summary":string,"opportunities":string[3],"cautions":string[3]},"readiness":[{"dim":key,"level":1-4,"evidence":string,"actions":string[]}] (all 8),"processes":[{"dept","activity","owner","freq","hours":number per month for the whole team,"apps","inputs","outputs","alloc":category key,"share":0-100 percent of time AI could take,"why","supervision","risks","confidence":"high|medium|low","status":"confirmed|proposed|needs validation"}] (6-12 items)}`,{tier:'complex'});
+    busy.bp='Redesigning the organisation and specifying agents (2 of 2)';render();
+    const b=await ask(`Continue the AI-first blueprint. Material:\n${ctx}\n\nFirst part of the blueprint:\n${JSON.stringify(a).slice(0,20000)}\n\nDesign the human-AI organisation. Each AI agent has a human supervisor who appears in the org chart. Always include a "Client Reporting Agent" if the business reports to clients; otherwise include the closest reporting agent. 2-4 agents total.\nReturn JSON: {"org":{"lead":string,"depts":[{"name","members":[{"name","kind":"human|ai","supervisor":string for ai}]}]},"agents":[{"id","name","dept","purpose","tasks":[],"sources":[],"permissions":[],"supervisor","escalation":[],"kpis":[]}],"workflows":[{"name","agent":agent id,"owner","trigger","steps":[{"type":"ai|human|system","text"}],"exceptions":[]}],"finance":{"impl":one-off implementation cost in ${S.profile.currency},"monthly":recurring monthly AI and tool cost,"notes":[]},"roadmap":[{"phase","when","owner","items":[]}] (3-5 phases)}`,{tier:'complex'});
+    S.bp=normBp({...a,...b},'claude');S.example=false;
+    S.bp.agents.filter(x=>x.buildable).slice(0,1).forEach(x=>{if(!S.agent.defined)S.agent.cfg=defaultAgentCfg(x)});
+    toast('Blueprint drafted');
+  }catch(e){toast(e.message||'Could not draft the blueprint')}
+  busy.bp=null;save();render();
+}
+function tplBp(){const b=exampleBlueprint();b.source='template';b.generated=now();S.bp=b;save();render();toast('Agency template loaded. Edit it to fit your business.')}
+let pending=null;
+function confirmInline(k){if(pending===k){pending=null;return true}pending=k;toast('Press again to confirm. This replaces your current blueprint.');setTimeout(()=>{if(pending===k)pending=null},5000);return false}
+
+/* ----- 4 agent ----- */
+function agentSpec(){return (S.bp?.agents||[]).find(a=>a.buildable)}
+function stageOf(){const a=S.agent;if(a.active)return 5;if(a.approval)return 4;if(a.runs.some(r=>r.kind==='test'&&r.status==='passed'))return 3;if(a.configured)return 2;if(a.defined)return 1;return 0}
+function vAgent(){
+  const a=S.agent,c=a.cfg,st=stageOf();
+  if(agentStep==null||agentStep>st)agentStep=Math.min(st,5);
+  const head=`<div class="row" style="justify-content:space-between;align-items:end"><div><h1>${esc(c.name)}</h1><p class="mute" style="margin:0">${esc(c.dept)} · Supervised by ${esc(c.supervisor||'nobody yet')} · ${a.active?(a.paused?'<span class="tag w">Paused</span>':'<span class="tag ok">Active</span>'):'<span class="tag">Not active</span>'}</p></div>
+   ${a.active?`<button class="sm" data-act="pause">${a.paused?'Resume agent':'Pause agent'}</button>`:''}</div>
+   <p class="note t">This agent works on campaign data you upload or paste. Live connections to ad platforms are not built yet, so it is language-model assistance on data you supply, not tool-enabled execution. Nothing reaches a client without a person approving it.</p>
+   <div class="steps" role="tablist">${STEPS.map((s,i)=>`<button role="tab" aria-selected="${i===agentStep}" class="sm ${i===agentStep?'on':''} ${i<st||(i===5&&a.active)?'done':''}" data-act="step" data-i="${i}" ${i>st?'disabled':''}>${i+1}. ${s}</button>`).join('')}</div>`;
+  return head+[stDefine,stConfig,stTest,stApprove,stActivate,stMonitor][agentStep]();
+}
+function stDefine(){
+  const c=S.agent.cfg,sp=agentSpec();
+  return `<div class="card"><h2>Define the role</h2><p>${sp?'Taken from the approved responsibilities in your blueprint. ':''}Adjust anything, one item per line.</p>
+  <div class="grid"><div><label for="a_name">Agent name</label><input id="a_name" data-f="agent.cfg.name" value="${esc(c.name)}"></div><div><label for="a_dept">Department</label><input id="a_dept" data-f="agent.cfg.dept" value="${esc(c.dept)}"></div>
+  <div><label for="a_sup">Human supervisor</label><input id="a_sup" data-f="agent.cfg.supervisor" value="${esc(c.supervisor)}"></div></div>
+  <div class="grid" style="margin-top:14px"><div><label for="a_resp">Responsibilities</label><textarea id="a_resp" data-f="agent.cfg.responsibilities" data-l="1" style="min-height:150px">${esc(c.responsibilities.join('\n'))}</textarea></div>
+  <div><label for="a_esc">Escalate to the supervisor when</label><textarea id="a_esc" data-f="agent.cfg.escalation" data-l="1" style="min-height:150px">${esc(c.escalation.join('\n'))}</textarea></div>
+  <div><label for="a_kpi">Performance indicators</label><textarea id="a_kpi" data-f="agent.cfg.kpis" data-l="1" style="min-height:150px">${esc(c.kpis.join('\n'))}</textarea></div></div>
+  <div class="row" style="margin-top:14px"><button class="pri" data-act="define" ${c.supervisor?'':'disabled'}>Confirm the role</button>${c.supervisor?'':'<small>A supervisor is required.</small>'}</div></div>`}
+function stConfig(){
+  const c=S.agent.cfg;
+  return `<div class="card"><h2>Configure</h2>
+  <div class="g2"><div><h3>Information sources</h3>${SOURCES.map(([k,l,ok])=>`<div class="chk"><input type="checkbox" id="src_${k}" data-f="agent.cfg.sources.${k}" data-b="1" ${c.sources[k]?'checked':''} ${ok?'':'disabled'}><label for="src_${k}">${l}${ok?'':' <span class="tag">Connector not built yet</span>'}</label></div>`).join('')}
+   <h3 style="margin-top:14px">Permissions</h3>
+   <div class="chk"><input type="checkbox" id="pm_read" checked disabled><label for="pm_read">Read campaign performance data</label></div>
+   <div class="chk"><input type="checkbox" id="pm_draft" checked disabled><label for="pm_draft">Create report drafts</label></div>
+   <div class="chk"><input type="checkbox" id="pm_send" disabled><label for="pm_send">Send reports to clients <span class="tag c">Always needs human approval</span></label></div>
+   <div class="chk"><input type="checkbox" id="pm_edit" disabled><label for="pm_edit">Change campaigns or budgets <span class="tag">Not allowed</span></label></div></div>
+  <div><h3>Escalation thresholds</h3><p style="font-size:15px">Flag a campaign for the supervisor when month-on-month change passes these limits.</p>
+   <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr))">${[['cpa','Cost per conversion rises by %'],['conv','Conversions fall by %'],['roas','Return on ad spend falls by %'],['spend','Spend changes by %']].map(([k,l])=>`<div><label for="th_${k}">${l}</label><input id="th_${k}" type="number" min="1" data-n="1" data-f="agent.cfg.thresholds.${k}" value="${esc(c.thresholds[k])}"></div>`).join('')}</div>
+   <div class="grid" style="margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))"><div><label for="a_cad">Cadence</label><select id="a_cad" data-f="agent.cfg.cadence">${['Weekly','Monthly','Quarterly'].map(x=>`<option ${x===c.cadence?'selected':''}>${x}</option>`).join('')}</select></div><div><label for="a_tone">Tone</label><input id="a_tone" data-f="agent.cfg.tone" value="${esc(c.tone)}"></div>
+   <div><label for="a_bh">Hours per report today</label><input id="a_bh" type="number" min="0" step="0.5" data-n="1" data-f="agent.cfg.baseHours" value="${esc(c.baseHours)}"></div><div><label for="a_sh">Expected time saved (%)</label><input id="a_sh" type="number" min="0" max="100" data-n="1" data-f="agent.cfg.share" value="${esc(c.share)}"></div></div></div></div>
+  <label for="a_ins" style="margin-top:16px">Operating instructions</label><textarea id="a_ins" data-f="agent.cfg.instructions" style="min-height:140px">${esc(c.instructions)}</textarea>
+  <div class="row" style="margin-top:14px"><button class="pri" data-act="configure">Save configuration</button></div></div>`}
+function runCard(r,i){
+  const live=r.kind==='live';
+  return `<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(r.client)} · ${esc(r.period)}</h3><span class="row"><span class="tag">${live?'Live run':'Test'}</span><span class="tag ${/passed|approved/.test(r.status)?'ok':/failed|rejected/.test(r.status)?'c':'w'}">${esc(r.status)}</span></span></div>
+  <div class="scroll" style="margin-top:10px"><table><thead><tr><th>Campaign</th><th>Spend</th><th>Conversions</th><th>Cost per conv.</th><th>ROAS</th><th>Flag</th></tr></thead><tbody>${r.rows.map(x=>`<tr><td>${esc(x.campaign)}<br><small>${esc(x.channel)}</small></td><td>${esc(fmtN(x.cur.spend))} <small>${pct(x.d.spend)}</small></td><td>${esc(fmtN(x.cur.conversions))} <small>${pct(x.d.conversions)}</small></td><td>${esc(x.cur.cpa==null?'–':x.cur.cpa.toFixed(2))} <small>${pct(x.d.cpa)}</small></td><td>${esc(x.cur.roas==null?'–':x.cur.roas.toFixed(2))} <small>${pct(x.d.roas)}</small></td><td>${x.flags.length?`<span class="tag c">${esc(x.flags.join('; '))}</span>`:''}</td></tr>`).join('')}</tbody></table></div>
+  <p style="margin:10px 0 4px"><b>Draft report</b> <small>${r.byClaude?'Written by Claude from the computed figures':'Template draft'}${r.edited?' · edited by a person':''}</small></p>
+  ${r.status==='pending'||r.status==='awaiting review'?`<textarea aria-label="Draft report" data-f="agent.runs.${i}.draft" data-edit="${i}" style="min-height:220px">${esc(r.draft)}</textarea>`:`<div class="report">${esc(r.draft)}</div>`}
+  ${r.status==='awaiting review'?`<div class="row" style="margin-top:10px"><input id="note${i}" aria-label="Reviewer note" placeholder="Note on the result (optional)" style="flex:1 1 220px"><button class="pri sm" data-act="testPass" data-i="${i}">Result is correct</button><button class="sm" data-act="testFail" data-i="${i}">Needs changes</button></div>`:''}
+  ${r.status==='pending'?`<div class="row" style="margin-top:10px"><button class="pri sm" data-act="runApprove" data-i="${i}">Approve for client</button><button class="sm" data-act="runReject" data-i="${i}">Reject</button><button class="sm ghost" data-act="copy" data-i="${i}">Copy report</button></div>`:''}
+  ${r.status==='approved'?`<div class="row" style="margin-top:10px"><button class="sm" data-act="copy" data-i="${i}">Copy report</button><small>Approved ${esc(when(r.decidedAt))}. Send it to the client from your usual email.</small></div>`:''}
+  ${r.note?`<p style="margin:8px 0 0;font-size:15px"><b>Reviewer note:</b> ${esc(r.note)}</p>`:''}</div>`}
+const fmtN=n=>n==null?'–':Math.round(n).toLocaleString();
+const pct=d=>d==null?'':(d>=0?'+':'')+Math.round(d)+'%';
+function dataForm(kind){
+  return `<div class="card"><h2>${kind==='test'?'Test with controlled data':'Run the agent'}</h2>
+   <p>${kind==='test'?'Run the agent on example data or a past month you already reported on, and check its work. At least one test must pass before approval.':'Paste or upload this period\'s export. The agent compares the two latest periods per campaign and drafts the report for approval.'}</p>
+   <label for="csv">Campaign data (CSV with client, campaign, channel, period, spend, impressions, clicks, conversions, revenue)</label>
+   <textarea id="csv" style="min-height:150px;font-family:ui-monospace,monospace;font-size:14px">${esc(kind==='test'?EXAMPLE_CSV:'')}</textarea>
+   <div class="row" style="margin-top:10px"><label class="btn sm" for="csvFile" style="margin:0">Upload CSV</label><input id="csvFile" type="file" accept=".csv,.txt" class="hide"><button class="pri" data-act="run" data-k="${kind}" ${busy.run?'disabled':''}>${kind==='test'?'Run test':'Run agent'}</button>${busy.run?'<span class="busy">Drafting the report</span>':''}</div>
+   ${kind==='test'?'<p style="margin-top:8px"><small>The example rows are sample data for a fictional dental clinic.</small></p>':''}</div>`}
+function stTest(){
+  const runs=S.agent.runs.map((r,i)=>[r,i]).filter(([r])=>r.kind==='test').reverse();
+  return dataForm('test')+runs.map(([r,i])=>runCard(r,i)).join('');
+}
+function stApprove(){
+  const a=S.agent,c=a.cfg,passed=a.runs.filter(r=>r.kind==='test'&&r.status==='passed').length,orgOk=!!S.bp?.org?.approved;
+  const checks=[[!!c.supervisor,'A human supervisor is named: '+(c.supervisor||'none')],[passed>0,passed+' test'+(passed===1?'':'s')+' passed'],[true,'Permissions: read data and draft only; client delivery needs approval'],[orgOk,orgOk?'Org chart approved':'Org chart not approved yet (recommended, not required)']];
+  return `<div class="card"><h2>Approve the agent</h2><p>The authorised business representative reviews the agent's behaviour before it can be activated.</p>
+  ${checks.map(([ok,t])=>`<p style="margin:4px 0">${ok?'<span class="tag ok">Done</span>':'<span class="tag w">Open</span>'} ${esc(t)}</p>`).join('')}
+  ${a.approval?`<p class="note t">Approved by ${esc(a.approval.by)} on ${esc(when(a.approval.at))}.</p><div class="row"><button data-act="step" data-i="4" class="pri">Go to activation</button><button class="ghost" data-act="revoke">Withdraw approval</button></div>`:
+  `<div class="row" style="margin-top:12px"><input id="apBy" aria-label="Approver name and role" placeholder="Your name and role" style="max-width:300px"><button class="cla" data-act="approveAgent" ${c.supervisor&&passed?'':'disabled'}>Approve agent</button></div>`}</div>`}
+function stActivate(){
+  const a=S.agent;
+  if(!a.active)return `<div class="card"><h2>Activate</h2><p>Once active, the agent accepts live data each ${esc(a.cfg.cadence.toLowerCase().replace('ly',''))} and every draft goes to an approval queue for ${esc(a.cfg.supervisor)}.</p><button class="pri" data-act="activate">Activate agent</button></div>`;
+  const runs=a.runs.map((r,i)=>[r,i]).filter(([r])=>r.kind==='live').reverse();
+  const q=runs.filter(([r])=>r.status==='pending').length;
+  return (a.paused?'<p class="note">The agent is paused. Resume it to run.</p>':dataForm('live'))+`<h2 class="sec" style="margin-top:28px">Approval queue <small>${q} waiting</small></h2>`+(runs.map(([r,i])=>runCard(r,i)).join('')||'<p class="mute">No live runs yet.</p>');
+}
+function stMonitor(){
+  const a=S.agent,live=a.runs.filter(r=>r.kind==='live'),ap=live.filter(r=>r.status==='approved'),ed=ap.filter(r=>r.edited),fl=live.reduce((n,r)=>n+r.rows.filter(x=>x.flags.length).length,0);
+  const saved=ap.length*num(a.cfg.baseHours)*num(a.cfg.share)/100;
+  return `<div class="stats"><div class="stat"><b>${live.length}</b><span>live runs</span></div><div class="stat"><b>${ap.length}</b><span>reports approved</span></div><div class="stat"><b>${ap.length?Math.round((ap.length-ed.length)/ap.length*100)+'%':'–'}</b><span>approved without edits</span></div><div class="stat"><b>${fl}</b><span>campaigns escalated</span></div><div class="stat hi"><b>${saved.toFixed(1)} h</b><span>estimated time saved (${esc(a.cfg.share)}% of ${esc(a.cfg.baseHours)} h per report)</span></div></div>
+  <div class="card" style="margin-top:16px"><h2>Activity and audit log</h2><div class="scroll"><table class="stack"><thead><tr><th>When</th><th>Event</th><th>Detail</th></tr></thead><tbody>${a.log.slice().reverse().map(l=>`<tr><td>${esc(when(l.at))}</td><td>${esc(l.kind)}</td><td>${esc(l.text)}</td></tr>`).join('')||'<tr><td colspan="3" class="mute">Nothing recorded yet.</td></tr>'}</tbody></table></div></div>`}
+function log(kind,text){S.agent.log.push({at:now(),kind,text});if(S.agent.log.length>300)S.agent.log.splice(0,S.agent.log.length-300)}
+
+function parseCSV(t){
+  const rows=[];let row=[],f='',q=false;
+  for(let i=0;i<t.length;i++){const ch=t[i];
+    if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}
+    else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}
+  if(f||row.length){row.push(f);rows.push(row)}
+  const clean=rows.filter(r=>r.some(c=>c.trim()));if(clean.length<2)return [];
+  const h=clean[0].map(x=>x.trim().toLowerCase());
+  return clean.slice(1).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])));
+}
+function analyse(recs,th){
+  const need=['campaign','period'];if(!recs.length||!need.every(k=>k in recs[0]))throw new Error('The data needs at least campaign and period columns.');
+  const by={};
+  recs.forEach(r=>{const k=(r.client||'')+'|'+r.campaign+'|'+(r.channel||'');(by[k]=by[k]||{client:r.client||'Client',campaign:r.campaign,channel:r.channel||'',p:{}});const p=by[k].p[r.period]=by[k].p[r.period]||{spend:0,impressions:0,clicks:0,conversions:0,revenue:0};['spend','impressions','clicks','conversions','revenue'].forEach(m=>p[m]+=num(String(r[m]||'').replace(/[^0-9.\-]/g,'')))});
+  const periods=[...new Set(recs.map(r=>r.period))].sort();
+  const cur=periods[periods.length-1],prev=periods[periods.length-2];
+  const met=p=>p?{...p,cpa:p.conversions?p.spend/p.conversions:null,roas:p.spend?p.revenue/p.spend:null,ctr:p.impressions?p.clicks/p.impressions*100:null}:null;
+  const ch=(a,b)=>a==null||b==null||b===0?null:(a-b)/b*100;
+  const rows=Object.values(by).map(g=>{const c=met(g.p[cur]),p=met(g.p[prev]);const d=c&&p?{spend:ch(c.spend,p.spend),conversions:ch(c.conversions,p.conversions),cpa:ch(c.cpa,p.cpa),roas:ch(c.roas,p.roas)}:{};
+    const flags=[];if(!c)flags.push('No data this period');else if(!p)flags.push('No previous period');else{if(d.cpa!=null&&d.cpa>=th.cpa)flags.push('Cost per conversion up '+Math.round(d.cpa)+'%');if(d.conversions!=null&&d.conversions<=-th.conv)flags.push('Conversions down '+Math.round(-d.conversions)+'%');if(d.roas!=null&&d.roas<=-th.roas)flags.push('ROAS down '+Math.round(-d.roas)+'%');if(d.spend!=null&&Math.abs(d.spend)>=th.spend)flags.push('Spend changed '+Math.round(d.spend)+'%')}
+    return {client:g.client,campaign:g.campaign,channel:g.channel,cur:c||{},prev:p,d,flags}});
+  const clients=[...new Set(rows.map(r=>r.client))];
+  return {client:clients.join(', '),period:prev?prev+' to '+cur:cur,cur,prev,rows};
+}
+function templateDraft(an,c){
+  const tot=k=>an.rows.reduce((a,r)=>a+num(r.cur[k]),0),ptot=k=>an.rows.reduce((a,r)=>a+num(r.prev?.[k]),0);
+  const ch=(a,b)=>b?Math.round((a-b)/b*100):0;
+  const fl=an.rows.filter(r=>r.flags.length);
+  return `${an.client}: performance report for ${an.cur}\n\nSummary\nTotal spend ${fmtN(tot('spend'))} (${pct(ch(tot('spend'),ptot('spend')))} on ${an.prev||'last period'}), ${fmtN(tot('conversions'))} conversions (${pct(ch(tot('conversions'),ptot('conversions')))}) and revenue of ${fmtN(tot('revenue'))} (${pct(ch(tot('revenue'),ptot('revenue')))}).\n\nBy campaign\n${an.rows.map(r=>`- ${r.campaign} (${r.channel}): spend ${fmtN(r.cur.spend)} ${pct(r.d.spend)}, conversions ${fmtN(r.cur.conversions)} ${pct(r.d.conversions)}, cost per conversion ${r.cur.cpa==null?'–':r.cur.cpa.toFixed(2)} ${pct(r.d.cpa)}`).join('\n')}\n\n${fl.length?'Changes to review\n'+fl.map(r=>`- ${r.campaign}: ${r.flags.join('; ')}`).join('\n')+'\n\n':''}Next steps\n- Account manager to add commentary and confirm recommendations before sending.`;
+}
+async function run(kind){
+  const t=$('#csv')?.value||'';
+  let an;try{an=analyse(parseCSV(t),S.agent.cfg.thresholds)}catch(e){toast(e.message);return}
+  busy.run=true;render();
+  let draft,byClaude=false;
+  try{
+    const c=S.agent.cfg;
+    draft=await askText(`${c.instructions}\nTone: ${c.tone}. Cadence: ${c.cadence}.\n\nThe figures below are computed already. Use them exactly; do not compute new numbers except simple totals. Flags mark changes beyond the agency's thresholds and must be mentioned. Write the client-facing report as plain text with short headings, under 350 words. End with a line "For the account manager:" listing anything to confirm before sending.\n\nClient: ${an.client}\nPeriods: ${an.prev||'none'} → ${an.cur}\nCampaigns:\n${JSON.stringify(an.rows.map(r=>({campaign:r.campaign,channel:r.channel,current:r.cur,previous:r.prev,changePercent:r.d,flags:r.flags})))}`);
+    byClaude=true;
+  }catch(e){if(e.code&&e.code!=='unavailable')toast(e.message);draft=templateDraft(an,S.agent.cfg)}
+  const r={id:uid(),kind,at:now(),client:an.client,period:an.period,rows:an.rows,draft,orig:draft,byClaude,status:kind==='test'?'awaiting review':'pending',edited:false};
+  S.agent.runs.push(r);if(S.agent.runs.length>60)S.agent.runs.splice(0,S.agent.runs.length-60);
+  const nf=an.rows.filter(x=>x.flags.length).length;
+  log(kind==='test'?'Test run':'Live run',`${an.client}, ${an.period}: ${an.rows.length} campaigns, ${nf} escalated`);
+  busy.run=false;save();render();
+}
+
+/* ----- 5 export ----- */
+function vExport(){
+  if(!S.bp)return `<h1>Export</h1><div class="card"><p>Draft a blueprint first.</p><a class="btn pri" href="#blueprint">Go to the blueprint</a></div>`;
+  return `<h1>Take the blueprint with you</h1><p>Use it in this app, or hand it to your own team or a provider.</p>
+  <div class="grid" style="margin-top:16px">
+   <div class="card"><h3>Blueprint report</h3><p>All nine sections plus the agent specification, as a PDF.</p><button class="pri" data-act="pdf">Download PDF</button></div>
+   <div class="card"><h3>Structured specification</h3><p>Blueprint, org chart, agent configuration and platform-neutral workflow definitions as JSON.</p><div class="row"><button class="pri" data-act="json">Download JSON</button><button data-act="copyJson">Copy JSON</button></div></div>
+  </div>
+  <p class="note">These are implementation specifications. They need a developer or automation provider to adapt them before deployment. No ready-to-run package for an external platform is offered yet, because each export format must be tested first.</p>
+  <details class="card" style="margin-top:12px"><summary>Preview the JSON</summary><pre style="max-height:400px;font-size:13px">${esc(JSON.stringify(pkg(),null,2).slice(0,20000))}</pre></details>`}
+function pkg(){
+  const b=S.bp,f=fin(b),c=S.agent.cfg;
+  return {schema:'ai-first-blueprint/0.1',kind:'implementation-specification',generatedAt:now(),company:S.profile,
+    blueprint:{executive:b.executive,readiness:b.readiness.map(r=>({...r,label:DIMS.find(d=>d[0]===r.dim)?.[1],criterion:DIMS.find(d=>d[0]===r.dim)?.[2][r.level-1]})),processes:b.processes.map(({id,...p})=>({...p,allocationLabel:ALLOC[p.alloc]?.l})),organisation:b.org,agents:b.agents,
+      financial:{assumptions:{costPerHour:S.profile.rate,currency:S.profile.currency,implementation:f.impl,monthlyRecurring:f.monthly},estimates:{hoursReleasedPerMonth:Math.round(f.hours),valuePerMonth:Math.round(f.value),paybackMonths:f.payback&&+f.payback.toFixed(1),firstYearReturnPercent:f.roi&&Math.round(f.roi)},caveat:'Released hours are productivity estimates, not guaranteed cost savings.'},roadmap:b.roadmap},
+    workflows:b.workflows.map(w=>({id:w.id,name:w.name,agent:w.agent,accountable:w.owner,trigger:{type:'event',description:w.trigger},steps:w.steps.map(([t,x],i)=>({id:'s'+(i+1),type:t==='human'?'human_approval':t==='ai'?'agent_task':'system_action',description:x})),exceptions:w.exceptions})),
+    agentPackages:[{name:c.name,department:c.dept,supervisor:c.supervisor,responsibilities:c.responsibilities,instructions:c.instructions,sources:Object.keys(c.sources).filter(k=>c.sources[k]),permissions:{readPerformanceData:true,createDrafts:true,sendToClient:'requires human approval',changeCampaigns:false},escalation:{conditions:c.escalation,thresholdsPercent:c.thresholds},kpis:c.kpis,cadence:c.cadence,status:S.agent.active?(S.agent.paused?'paused':'active'):'draft',approval:S.agent.approval,tests:S.agent.runs.filter(r=>r.kind==='test').map(r=>({at:r.at,period:r.period,status:r.status,note:r.note||null}))}]};
+}
+async function saveFile(filename,data,mime){
+  try{const d=dl?await dl:null;if(d){await d.save({filename,data:data instanceof Blob?data:new Blob([data],{type:mime})});toast('Saved '+filename);return true}}catch(e){if(e?.code!=='dismissed')toast('Download was not completed');return false}
+  toast('Downloads are not available here. Use Copy instead.');return false;
+}
+async function makePdf(){
+  toast('Preparing PDF');
+  try{await loadScript('https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js')}catch(e){toast('Could not load the PDF library');return}
+  const {jsPDF}=window.jspdf,doc=new jsPDF({unit:'pt',format:'a4'}),W=595,M=48;let y=M;
+  const ascii=s=>String(s??'').replace(/[–—]/g,'-').replace(/[‘’]/g,"'").replace(/[“”]/g,'"').replace(/×/g,'x').replace(/→/g,'->').replace(/[^\x00-\xFF]/g,'');
+  const t=(s,size=10.5,bold=false,col=[26,24,23])=>{doc.setFont('helvetica',bold?'bold':'normal');doc.setFontSize(size);doc.setTextColor(...col);for(const ln of doc.splitTextToSize(ascii(s),W-2*M)){if(y>800){doc.addPage();y=M}doc.text(ln,M,y);y+=size*1.4}};
+  const h=s=>{y+=10;if(y>740){doc.addPage();y=M}t(s,15,true,[13,118,128]);y+=2};
+  const b=S.bp,f=fin(b),c=S.agent.cfg;
+  t(S.profile.name+' - AI-first blueprint',22,true);t(`${S.profile.industry} · ${S.profile.country} · ${S.profile.size} people · ${new Date().toLocaleDateString()}`,10,false,[94,80,75]);
+  t('Recommendations are proposals for human review. Status labels show what is confirmed, proposed or needs validation.',9,false,[153,15,61]);
+  h('1. Executive assessment');t(b.executive.summary);lines(b.executive.opportunities).forEach(x=>t('+ '+x));lines(b.executive.cautions).forEach(x=>t('! '+x));
+  h('2. AI readiness');t(`Average ${readiness(b).toFixed(1)} of 4`,10.5,true);b.readiness.forEach(r=>{const d=DIMS.find(x=>x[0]===r.dim);t(`${d[1]}: level ${r.level} - ${d[2][r.level-1]}. ${r.evidence}${r.actions.length?' Next: '+r.actions.join('; '):''}`)});
+  h('3. Process map');b.processes.forEach(p=>t(`${p.activity} (${p.dept}) - owner ${p.owner}, ${p.freq}, ${p.hours} h/month, tools: ${p.apps}. [${p.status}]`));
+  h('4. Human-AI allocation');b.processes.forEach(p=>t(`${p.activity}: ${ALLOC[p.alloc].l}, AI share ${p.share}%. ${p.why} Supervision: ${p.supervision}. Risk: ${p.risks}. Confidence: ${p.confidence}.`));
+  h('5. Organisational redesign');t(b.org.lead,10.5,true);b.org.depts.forEach(d=>{t(d.name,10.5,true);d.members.forEach(m=>t(`   ${m.kind==='ai'?'[AI agent] ':''}${m.name}${m.kind==='ai'?' - supervised by '+(m.supervisor||'UNASSIGNED'):''}`))});t(b.org.approved?`Approved by ${b.org.approved.by}, ${when(b.org.approved.at)}`:'Not yet approved',9.5,false,[94,80,75]);
+  h('6. AI-agent architecture');b.agents.forEach(a=>{t(a.name,10.5,true);t(`${a.purpose} Supervisor: ${a.supervisor}. Tasks: ${a.tasks.join('; ')}. Permissions: ${a.permissions.join('; ')}. Escalation: ${a.escalation.join('; ')}. KPIs: ${a.kpis.join('; ')}.`)});
+  h('7. Workflow architecture');b.workflows.forEach(w=>{t(w.name+' (accountable: '+w.owner+')',10.5,true);t('Trigger: '+w.trigger);w.steps.forEach(([k,x],i)=>t(`${i+1}. [${k}] ${x}`));if(w.exceptions.length)t('Exceptions: '+w.exceptions.join('; '))});
+  h('8. Financial assessment');t(`Hours AI could release: ${Math.round(f.hours)} per month, worth ${money(f.value)} at ${money(S.profile.rate)} per hour. Implementation ${money(f.impl)}, recurring ${money(f.monthly)} per month. Payback: ${f.payback==null?'none':f.payback.toFixed(1)+' months'}. First-year return: ${f.roi==null?'n/a':Math.round(f.roi)+'%'}.`);t('Released hours are productivity, not cash savings, unless work is reorganised.',9.5,false,[153,15,61]);lines(b.finance.notes).forEach(x=>t('- '+x));
+  h('9. Implementation roadmap');b.roadmap.forEach(r=>{t(`${r.phase} (${r.when}, owner ${r.owner})`,10.5,true);r.items.forEach(x=>t('- '+x))});
+  h('Appendix: '+c.name);t(`Department ${c.dept}. Supervisor ${c.supervisor}. Status ${S.agent.active?(S.agent.paused?'paused':'active'):'not active'}.`);t('Responsibilities: '+c.responsibilities.join('; '));t('Escalation: '+c.escalation.join('; ')+`. Thresholds: CPA +${c.thresholds.cpa}%, conversions -${c.thresholds.conv}%, ROAS -${c.thresholds.roas}%, spend ±${c.thresholds.spend}%.`);t('Instructions: '+c.instructions);
+  await saveFile((S.profile.name||'blueprint').replace(/[^\w-]+/g,'-')+'-ai-first-blueprint.pdf',doc.output('blob'),'application/pdf');
+}
+
+/* ---------- events ---------- */
+function setPath(p,v){const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++){o=o[k[i]];if(o==null)return}o[k[k.length-1]]=v}
+function getPath(p){return p.split('.').reduce((o,k)=>o?.[k],S)}
+document.addEventListener('input',e=>{
+  const el=e.target,f=el.dataset?.f;if(!f)return;
+  let v=el.type==='checkbox'?el.checked:el.value;
+  if(el.dataset.n)v=num(v);if(el.dataset.l)v=v.split('\n').map(s=>s.trim()).filter(Boolean);
+  setPath(f,v);
+  if(el.dataset.edit!=null){const r=S.agent.runs[+el.dataset.edit];if(r)r.edited=r.draft!==r.orig}
+  save();
+  if(el.tagName==='SELECT'||el.type==='checkbox'||(view==='blueprint'&&/hours|share|finance|rate/.test(f)))softRender();
+});
+document.addEventListener('change',e=>{const el=e.target;
+  if(el.dataset?.alloc!=null){const p=S.bp.processes[+el.dataset.alloc];p.share=ALLOC_SHARE[p.alloc];save();softRender()}
+  if(el.id==='file')addFiles([...el.files]);
+  if(el.id==='csvFile'&&el.files[0])el.files[0].text().then(t=>{$('#csv').value=t});
+});
+let srT;function softRender(){clearTimeout(srT);srT=setTimeout(()=>{const a=document.activeElement,id=a?.id,f=a?.dataset?.f,ss=a?.selectionStart,y=scrollY;render();const n=id?document.getElementById(id):f?document.querySelector(`[data-f="${CSS.escape(f)}"]`):null;if(n){n.focus({preventScroll:true});try{if(ss!=null)n.setSelectionRange(ss,ss)}catch(e){}}scrollTo(0,y)},400)}
+document.addEventListener('submit',e=>{if(e.target.id==='ivf'){e.preventDefault();const t=$('#ans').value.trim();if(!t)return;S.interview.msgs.push({role:'me',text:t});save();nextQuestion()}});
+document.addEventListener('keydown',e=>{if(e.target.id==='ans'&&e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();$('#ivf').requestSubmit()}});
+document.addEventListener('dragover',e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.add('over')}});
+document.addEventListener('dragleave',e=>{e.target.closest?.('#drop')?.classList.remove('over')});
+document.addEventListener('drop',e=>{const d=e.target.closest?.('#drop');if(d){e.preventDefault();d.classList.remove('over');addFiles([...e.dataTransfer.files])}});
+document.addEventListener('click',async e=>{
+  const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const act=b.dataset.act,i=+b.dataset.i,A=S.agent;
+  switch(act){
+    case 'focusProfile':$('#p_name').focus();$('#profile').scrollIntoView({behavior:'smooth'});break;
+    case 'example':S=exampleWorkspace();save();location.hash='#blueprint';route();toast('Example agency loaded. Everything is sample data.');break;
+    case 'reset':if(confirmInline('reset')){S=blank();save();render()}else toast('Press again to clear the whole workspace.');break;
+    case 'ivStart':nextQuestion();break;
+    case 'ivSkip':S.interview.msgs.push({role:'me',text:'(skipped)'});save();nextQuestion();break;
+    case 'ivDone':S.interview.done=true;save();render();break;
+    case 'ivResume':S.interview.done=false;save();nextQuestion();break;
+    case 'mic':startMic(b);break;
+    case 'readDoc':interpret(b.dataset.id);break;
+    case 'rmDoc':{const id=b.dataset.id;S.docs=S.docs.filter(d=>d.id!==id);try{if(db&&uidSelf)db.doc('data/users/'+uidSelf+'/lists/docs/'+id).delete()}catch(x){}save();render();break}
+    case 'genBp':genBp();break;
+    case 'tplBp':tplBp();break;
+    case 'addProc':S.bp.processes.push({id:uid(),dept:'',activity:'New activity',owner:'',freq:'Monthly',hours:0,alloc:'assist',share:20,why:'',supervision:'',risks:'',confidence:'low',status:'proposed',apps:'',inputs:'',outputs:''});save();render();break;
+    case 'rmProc':S.bp.processes.splice(i,1);save();render();break;
+    case 'addDept':S.bp.org.depts.push({id:uid(),name:'New department',members:[]});S.bp.org.approved=null;save();render();break;
+    case 'rmDept':S.bp.org.depts.splice(i,1);S.bp.org.approved=null;save();render();break;
+    case 'addMem':S.bp.org.depts[i].members.push({id:uid(),name:b.dataset.k==='ai'?'New AI agent':'New role',kind:b.dataset.k,supervisor:b.dataset.k==='ai'?'':undefined});S.bp.org.approved=null;save();render();break;
+    case 'rmMem':S.bp.org.depts[i].members.splice(+b.dataset.j,1);S.bp.org.approved=null;save();render();break;
+    case 'approveOrg':{const by=$('#orgBy').value.trim();if(!by){toast('Add your name and role to approve');$('#orgBy').focus();break}if(unsupervised(S.bp).length){toast('Assign a supervisor to every AI agent first');break}S.bp.org.approved={by,at:now()};log('Org chart approved','By '+by);save();render();break}
+    case 'unapproveOrg':S.bp.org.approved=null;save();render();break;
+    case 'step':agentStep=i;render();scrollTo(0,0);break;
+    case 'define':A.defined=true;log('Role defined',A.cfg.name+', supervisor '+A.cfg.supervisor);agentStep=1;save();render();break;
+    case 'configure':A.configured=true;log('Configuration saved','Thresholds CPA +'+A.cfg.thresholds.cpa+'%, conversions -'+A.cfg.thresholds.conv+'%');agentStep=2;save();render();break;
+    case 'run':run(b.dataset.k);break;
+    case 'testPass':case 'testFail':{const r=A.runs[i];r.status=act==='testPass'?'passed':'failed';r.note=$('#note'+i)?.value.trim()||'';log('Test reviewed',`${r.period}: ${r.status}${r.note?' - '+r.note:''}`);save();render();break}
+    case 'approveAgent':{const by=$('#apBy').value.trim();if(!by){toast('Add your name and role to approve');$('#apBy').focus();break}A.approval={by,at:now()};log('Agent approved','By '+by);agentStep=4;save();render();break}
+    case 'revoke':A.approval=null;A.active=false;log('Approval withdrawn','Agent deactivated');agentStep=3;save();render();break;
+    case 'activate':A.active=true;A.paused=false;log('Agent activated','Supervisor '+A.cfg.supervisor);save();render();break;
+    case 'pause':A.paused=!A.paused;log(A.paused?'Agent paused':'Agent resumed','');save();render();break;
+    case 'runApprove':case 'runReject':{const r=A.runs[i];r.status=act==='runApprove'?'approved':'rejected';r.decidedAt=now();log(act==='runApprove'?'Report approved':'Report rejected',`${r.client}, ${r.period}${r.edited?' (edited)':''}`);save();render();break}
+    case 'copy':{const r=A.runs[i];try{await navigator.clipboard.writeText(r.draft);toast('Report copied')}catch(x){toast('Copy was blocked. Select the text instead.')}break}
+    case 'pdf':makePdf();break;
+    case 'json':saveFile((S.profile.name||'blueprint').replace(/[^\w-]+/g,'-')+'-specification.json',JSON.stringify(pkg(),null,2),'application/json');break;
+    case 'copyJson':try{await navigator.clipboard.writeText(JSON.stringify(pkg(),null,2));toast('JSON copied')}catch(x){toast('Copy was blocked. Open the preview and select the text.')}break;
+  }
+});
+let micOn=false;
+function startMic(btn){
+  if(!dict)return;
+  if(micOn){dict.stop().catch(()=>{});return}
+  dict.start().catch(e=>{if(e?.code==='not_granted'){dict=null;render()}});
+}
+
+/* ---------- boot ---------- */
+let dl=null;
+addEventListener('hashchange',()=>{if(['business','intake','blueprint','agent','export'].includes(location.hash.slice(1))||!location.hash)route()});
+async function boot(){
+  await load();ready=true;route();
+}
+const C=window.claude;
+if(C?.use){
+  dl=C.use('downloads').catch(()=>null);
+  C.use('sample').then(s=>{sample=s;if(ready)render()}).catch(()=>{});
+  C.use('dictation').then(d=>{if(!d)return;dict=d;d.onFinal(({text})=>{const a=$('#ans');if(a)a.value=(a.value?a.value+' ':'')+text});d.onState(({state})=>{micOn=state==='listening';const m=$('#mic');if(m)m.textContent=micOn?'Stop':'Speak'});if(ready)render()}).catch(()=>{});
+  Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(d&&u){db=d;uidSelf=await u.id()}}).catch(()=>{}).finally(boot);
+  setTimeout(()=>{if(!ready)boot()},12000);
+}else boot();
+}
+</script>
+</body>
+</html>
