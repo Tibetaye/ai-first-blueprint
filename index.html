@@ -279,9 +279,13 @@ function blank(){return {v:1,profile:{name:'',country:'',industry:'Marketing or 
 const PRESETS={
  onboarding:{label:'Client Onboarding',focus:'onboarding',blurb:'A new client signs. Access requests, the brief and the kickoff pack are prepared for the account manager to approve.'},
  reporting:{label:'Monthly Reporting',focus:'reporting',blurb:'Campaign data becomes a client-ready report draft, with unusual changes flagged before anything is sent.'},
- triage:{label:'Intake & Triage',focus:'enquiry',blurb:'New enquiries are sorted, logged in the CRM and answered with a draft reply the same day.'}
+ triage:{label:'Intake & Triage',focus:'enquiry',blurb:'New enquiries are sorted, logged in the CRM and answered with a draft reply the same day.'},
+ audit:{label:'Financial Audit Reporting',org:'college',orgName:'Abay Ridge College',focus:'audit',blurb:'A private college drafts its year-end audit schedules and evidence pack, reconciles tuition and bank records, and tracks audit findings to closure.'},
+ creative:{label:'Creative Design & Print',org:'print',orgName:'Gebeta Print and Creative',focus:'design',blurb:'A printing and advertising company tightens creative briefs, adapts approved designs to every format, quotes print jobs the same day and checks proofs before printing.'}
 };
 function exampleWorkspace(preset){
+  const pr=PRESETS[preset];
+  if(pr&&pr.org){const o=pr.org==='college'?collegeWorkspace():printWorkspace();o.example=true;o.tour={preset,seen:{}};return o}
   const s=blank();s.example=true;if(preset&&PRESETS[preset])s.tour={preset,seen:{}};
   s.profile={name:'Northlight Studio',country:'United Kingdom',industry:'Marketing or creative agency',size:'18',services:'Paid social and search campaigns, content production and monthly reporting for about 25 retained clients',objectives:'Grow to 40 clients without adding account managers; cut time spent on reporting; respond to new enquiries the same day',systems:'Google Workspace, HubSpot CRM, Asana, Google Ads, Meta Business Suite, Looker Studio, Xero',currency:'GBP',rate:38};
   s.interview={done:true,msgs:[
@@ -346,6 +350,150 @@ function exampleBlueprint(){
       {phase:'Pilot reporting agent',when:'Weeks 3–8',owner:'Account Director',items:['Test on 3 clients','Approve every draft','Track edits and time']},
       {phase:'Expand',when:'Months 3–4',owner:'Operations Manager',items:['Roll out to all clients','Start enquiry agent pilot']},
       {phase:'Review',when:'Month 6',owner:'Managing Director',items:['Compare observed and estimated benefits','Decide on content workflow agent']}
+    ]
+  };
+}
+
+/* ---------- more example organisations ---------- */
+function mkP(AG){return (dept,activity,owner,freq,hours,alloc,why,sup,risk,conf,status,apps,inputs,outputs)=>({id:uid(),dept,activity,owner,freq,hours,alloc,share:ALLOC_SHARE[alloc],why,supervision:sup,risks:risk,confidence:conf,status,apps,inputs,outputs,agent:AG[activity]||''})}
+const M=(name,kind,supervisor)=>kind==='ai'?{id:uid(),name,kind,supervisor}:{id:uid(),name,kind};
+const ADS_AGENT=(id,name,dept,sup,purpose)=>({id,name,dept,purpose,tasks:['Retrieve authorised campaign data','Consolidate results across channels','Prepare reporting drafts','Highlight relevant changes','Request human approval'],sources:['Meta Ads export','Google Ads export','CSV upload'],permissions:['Read campaign performance','Create report drafts','No sending without approval','No changes to campaigns'],supervisor:sup,escalation:['Metric beyond threshold','Missing data','Budget recommendation'],kpis:['Approval without major edits','Hours saved per report'],buildable:true});
+
+function collegeWorkspace(){
+  const s=blank();
+  s.profile={name:'Abay Ridge College',country:'Ethiopia',industry:'Education and training',size:'140',services:'Private college with about 2,600 students in business, accounting, nursing and IT diploma and degree programmes, across two campuses',objectives:'Close the books within 10 working days of year end; deliver a clean audit file to the external auditor on time; cut repeat audit findings; free finance staff from manual reconciliations',systems:'Peachtree accounting, Excel, Google Workspace, student information system, bank statements from two banks, Telegram for staff messages',currency:'ETB',rate:210};
+  s.interview={done:true,msgs:[
+    {role:'ai',text:'Which finance activity takes your team the most time around the audit?'},
+    {role:'me',text:'Preparing the audit schedules. Tuition receivables, scholarships, payroll and fixed assets are all built by hand in Excel from Peachtree and the student system. It takes three accountants about six weeks.'},
+    {role:'ai',text:'Where do the external auditors find the most problems?'},
+    {role:'me',text:'Tuition income that does not match the student system, unreconciled bank items older than 90 days, and fixed assets without tag numbers.'},
+    {role:'ai',text:'Who approves the financial statements before they go to the board?'},
+    {role:'me',text:'The Finance Head reviews, the Vice President for Administration signs off, and the board audit committee approves.'}
+  ]};
+  s.bp=collegeBlueprint();return s;
+}
+function collegeBlueprint(){
+  const AG={'Bank reconciliations':'recon','Tuition income and receivables reconciliation':'recon','Audit schedule preparation':'audit','Audit evidence requests (PBC list)':'audit','Audit findings follow-up':'findings','Student enrolment campaign reporting':'admissions'};
+  const P=mkP(AG);
+  const procs=[
+    P('Finance','Bank reconciliations','Senior Accountant','Monthly',48,'supervise','Bank lines and ledger entries match on amount, date and reference; only unmatched items need a person.','Senior Accountant reviews unmatched items weekly','Old unreconciled items hidden from the auditor','high','confirmed','Peachtree, bank statements (CSV)','Bank statements, cash book','Reconciliation and list of unmatched items'),
+    P('Finance','Tuition income and receivables reconciliation','Accountant (Revenue)','Monthly',40,'approve','Enrolment, fee and payment records can be compared line by line; write-offs and disputes need judgment.','Finance Head approves the reconciliation','Income that does not match the student system','high','confirmed','Student information system, Peachtree','Enrolment list, fee schedule, receipts','Receivables ageing and variance list'),
+    P('Finance','Audit schedule preparation','Finance Head','Yearly',240,'approve','Lead schedules follow the same structure each year and come from the trial balance; the Finance Head must check every figure.','Finance Head approves each schedule','Wrong figures in the audit file','high','confirmed','Peachtree, Excel','Trial balance, sub-ledgers, prior-year file','Lead schedules with tick marks and cross-references'),
+    P('Finance','Audit evidence requests (PBC list)','Finance Head','Yearly',60,'approve','The auditor\'s "prepared by client" list can be tracked item by item and documents gathered from shared folders.','Finance Head approves what is sent to the auditor','Sending the wrong or confidential document','medium','proposed','Google Drive, email','Auditor request list','Evidence pack and status tracker'),
+    P('Finance','Financial statement notes drafting','Finance Head','Yearly',35,'assist','Notes repeat each year under IFRS for SMEs; accounting judgments and disclosures stay human.','Finance Head writes judgments, AI drafts routine notes','Incorrect disclosure','medium','proposed','Word, Excel','Prior-year statements, schedules','Draft notes to the financial statements'),
+    P('Finance','Audit findings follow-up','Internal Auditor','Quarterly',20,'supervise','Each management-letter point has an owner, an action and a date that can be tracked.','Internal Auditor reviews the tracker monthly','Repeat findings next year','medium','proposed','Google Sheets, Telegram','Management letter','Action tracker and reminders'),
+    P('Finance','Payroll and pension schedules','Payroll Officer','Monthly',30,'approve','Payroll, income tax and pension contributions follow fixed rules; changes need approval.','Finance Head approves','Under- or over-payment of tax or pension','medium','needs validation','Excel, Peachtree','Attendance, contracts','Payroll register, tax and pension schedules'),
+    P('Administration','Fixed asset register update','Procurement and Stores Officer','Quarterly',24,'assist','AI can match purchase invoices to the register and flag untagged items; physical counts stay human.','Procurement Officer','Missing or untagged assets','low','needs validation','Excel','Purchase invoices, count sheets','Updated register and exceptions'),
+    P('Marketing','Student enrolment campaign reporting','Marketing Officer','Monthly',12,'approve','Campaign exports are structured; interpretation for the next intake needs a person.','Marketing Officer approves','Wrong budget decisions before intake','medium','proposed','Meta Ads, Google Ads','Campaign exports','Enrolment campaign report'),
+    P('Leadership','Board audit committee reporting','Vice President for Administration','Quarterly',16,'human','Board communication and accountability stay with leadership.','Vice President for Administration','None from AI','high','confirmed','Word, PowerPoint','Approved statements and findings','Board pack')
+  ];
+  return {
+    generated:now(),source:'example',
+    executive:{summary:'Abay Ridge College is a 140-person private college whose finance team spends about six weeks each year building the external audit file by hand. The biggest gain is a supervised Audit Preparation Agent that drafts lead schedules and tracks the auditor\'s evidence requests, with reconciliations automated underneath it. Accounting judgments, sign-off and board reporting stay human.',opportunities:['Cut audit schedule preparation from about six weeks to two, with the Finance Head approving every schedule','Reconcile bank and tuition records monthly instead of at year end','Track every audit finding to closure so it does not repeat next year'],cautions:['Agents read finance data only; they never post journals or change the ledger','Student and staff personal data must stay inside the college\'s systems','The external auditor\'s independence must be respected: agents prepare the college\'s file, not the auditor\'s work']},
+    readiness:[
+      {dim:'digital',level:2,evidence:'Peachtree holds the ledger, but schedules live in many Excel files.',actions:['Keep one shared folder per audit year']},
+      {dim:'process',level:2,evidence:'Year-end steps are known by the Finance Head but not written down.',actions:['Write a year-end close checklist']},
+      {dim:'data',level:2,evidence:'Student system and ledger use different student and fee codes.',actions:['Agree one fee code list across both systems']},
+      {dim:'technical',level:2,evidence:'Banks provide CSV statements; Peachtree exports to Excel.',actions:['Confirm monthly exports from both banks']},
+      {dim:'workforce',level:2,evidence:'Accountants are skilled in Excel but new to AI tools.',actions:['Train two accountants as agent supervisors']},
+      {dim:'org',level:3,evidence:'Leadership wants fewer audit findings and a faster close.',actions:['Set the audit-file deadline as the pilot goal']},
+      {dim:'finance',level:2,evidence:'No technology budget line for finance yet.',actions:['Approve a pilot budget for one audit cycle']},
+      {dim:'gov',level:3,evidence:'An internal auditor and a board audit committee exist.',actions:['Have the audit committee approve the agent guardrails']}
+    ],
+    processes:procs,
+    org:{lead:'President',approved:null,depts:[
+      {id:uid(),name:'Finance',members:[M('Finance Head','human'),M('Senior Accountant','human'),M('Accountant (Revenue)','human'),M('Accountants (×3)','human'),M('Payroll Officer','human'),M('Audit Preparation Agent','ai','Finance Head'),M('Reconciliation Agent','ai','Senior Accountant')]},
+      {id:uid(),name:'Internal Audit',members:[M('Internal Auditor','human'),M('Audit Findings Tracker Agent','ai','Internal Auditor')]},
+      {id:uid(),name:'Administration',members:[M('Vice President for Administration','human'),M('Procurement and Stores Officer','human'),M('Registrar','human')]},
+      {id:uid(),name:'Marketing',members:[M('Marketing Officer','human'),M('Enrolment Campaign Reporting Agent','ai','Marketing Officer')]}
+    ]},
+    agents:[
+      {id:'audit',name:'Audit Preparation Agent',dept:'Finance',purpose:'Draft the year-end lead schedules and evidence pack for the external audit, for the Finance Head to approve.',tasks:['Build lead schedules from the trial balance and sub-ledgers','Cross-reference each schedule to the prior-year file','Flag balances that moved more than the set threshold','Track the auditor\'s evidence request list item by item','Assemble the evidence pack for approval before it is shared'],sources:['Trial balance export (Peachtree)','Sub-ledger exports','Prior-year audit file','Auditor request list'],permissions:['Read finance exports and shared folders','Create draft schedules','No posting of journals','No sending to the auditor without approval'],supervisor:'Finance Head',escalation:['Balance moved more than 15% from last year','Schedule does not agree to the trial balance','Requested document contains staff or student personal data'],kpis:['Days to a complete audit file','Schedules approved without changes','Audit queries per schedule'],buildable:false},
+      {id:'recon',name:'Reconciliation Agent',dept:'Finance',purpose:'Match bank and tuition records to the ledger every month and list what needs a person.',tasks:['Match bank lines to cash book entries','Compare enrolment and fee records with tuition income','Age unmatched items','Draft the monthly reconciliation','Ask the Senior Accountant about anything unmatched after 30 days'],sources:['Bank statement CSV','Cash book export','Student information system export'],permissions:['Read bank and ledger exports','Draft reconciliations','No ledger changes'],supervisor:'Senior Accountant',escalation:['Unmatched item older than 30 days','Tuition variance above ETB 50,000','Duplicate receipt numbers'],kpis:['Items reconciled automatically','Unreconciled items over 90 days at year end'],buildable:false},
+      {id:'findings',name:'Audit Findings Tracker Agent',dept:'Internal Audit',purpose:'Turn the management letter into tracked actions and chase owners until each finding is closed.',tasks:['Extract findings and recommendations from the management letter','Propose owners and due dates','Send reminders after approval','Collect evidence of closure','Report open findings to the Internal Auditor'],sources:['Management letter','Action tracker'],permissions:['Read the management letter','Update the tracker','Send reminders to staff after approval'],supervisor:'Internal Auditor',escalation:['Finding overdue by 30 days','Same finding as last year'],kpis:['Findings closed before the next audit','Repeat findings'],buildable:false},
+      ADS_AGENT('admissions','Enrolment Campaign Reporting Agent','Marketing','Marketing Officer','Prepare monthly enrolment campaign report drafts for the Marketing Officer to approve.')
+    ],
+    workflows:[
+      {id:uid(),name:'Year-end audit file',agent:'audit',owner:'Finance Head',trigger:'Trial balance closed for the financial year',steps:[['system','Export the trial balance and sub-ledgers'],['ai','Draft lead schedules and cross-reference them to the prior year'],['ai','Flag large movements and balances that do not agree'],['human','Finance Head reviews, corrects and approves each schedule'],['ai','Match the auditor\'s request list to approved documents'],['human','Finance Head approves the evidence pack'],['system','Share the pack with the external auditor and log it']],exceptions:['Schedule does not agree to the trial balance: agent stops and notifies the Finance Head','Document holds personal data: held for the Finance Head to redact','Movement above 15%: explanation required before approval']},
+      {id:uid(),name:'Monthly bank and tuition reconciliation',agent:'recon',owner:'Senior Accountant',trigger:'Bank statements received for the month',steps:[['system','Import bank statements and the cash book'],['ai','Match lines and age unmatched items'],['ai','Compare tuition income with enrolment records'],['human','Senior Accountant investigates unmatched items'],['human','Finance Head approves the reconciliation'],['system','File the reconciliation in the audit folder']],exceptions:['Tuition variance above ETB 50,000: sent to the Finance Head and Registrar','Duplicate receipts: held for the Senior Accountant']},
+      {id:uid(),name:'Audit findings follow-up',agent:'findings',owner:'Internal Auditor',trigger:'Management letter received',steps:[['ai','Extract findings and propose owners and dates'],['human','Internal Auditor confirms owners and dates'],['ai','Send reminders and collect closure evidence'],['human','Internal Auditor accepts or rejects the evidence'],['system','Quarterly status to the board audit committee']],exceptions:['Overdue 30 days: escalated to the Vice President for Administration','Repeat finding: flagged in the board pack']}
+    ],
+    finance:{impl:420000,monthly:15000,notes:['Released hours go to analysis and a faster close, not job cuts','Figures are in Ethiopian birr and are estimates to validate']},
+    roadmap:[
+      {phase:'Prepare',when:'Weeks 1–3',owner:'Finance Head',items:['Approve blueprint and org chart','Write the year-end close checklist','Agree one fee code list with the Registrar']},
+      {phase:'Pilot reconciliations',when:'Months 2–3',owner:'Senior Accountant',items:['Run the Reconciliation Agent on two months','Review every unmatched item','Track time saved']},
+      {phase:'Audit file pilot',when:'Year end',owner:'Finance Head',items:['Draft lead schedules with the Audit Preparation Agent','Approve every schedule','Share the evidence pack with the auditor']},
+      {phase:'Review',when:'After the audit',owner:'Vice President for Administration',items:['Compare audit queries with last year','Start the findings tracker on the new management letter']}
+    ]
+  };
+}
+
+function printWorkspace(){
+  const s=blank();
+  s.profile={name:'Gebeta Print and Creative',country:'Ethiopia',industry:'Printing and advertising',size:'32',services:'Offset and large-format printing, brand identity, packaging, campaign and outdoor advertising design for about 60 business clients',objectives:'Quote print jobs the same day; cut design revision rounds; produce campaign variants and sizes faster without losing creative quality; stop reprints caused by proof errors',systems:'Adobe Creative Cloud, Figma, Excel, Google Workspace, Telegram, Meta Business Suite, QuickBooks',currency:'ETB',rate:190};
+  s.interview={done:true,msgs:[
+    {role:'ai',text:'Which recurring activity takes your team the most time each week?'},
+    {role:'me',text:'Quoting print jobs. Clients send requests on Telegram and email, and the sales officer works out paper, ink, finishing and machine time in Excel. Some quotes take two days.'},
+    {role:'ai',text:'Where do most reprints or rework come from?'},
+    {role:'me',text:'Proofs approved with spelling mistakes, wrong sizes or low-resolution logos. And design briefs that are vague, so we redo the concept.'},
+    {role:'ai',text:'Where does design time go, from brief to final artwork?'},
+    {role:'me',text:'Concepts take a few days, but most hours go on revisions and on resizing one approved design into billboards, flyers, social posts and banners. Usually three revision rounds.'}
+  ]};
+  s.bp=printBlueprint();return s;
+}
+function printBlueprint(){
+  const AG={'Print job quoting':'quote','Prepress proof checking':'preflight','Creative brief intake':'brief','Campaign adaptation and resizing':'design','Client campaign reporting':'adreport'};
+  const P=mkP(AG);
+  const procs=[
+    P('Sales','Print job quoting','Sales Officer','Daily',90,'approve','Quotes follow a price list for paper, ink, finishing and machine time; discounts and rush jobs need a person.','Sales Manager approves every quote','Under-priced jobs','high','confirmed','Telegram, email, Excel price list','Client request, specs','Quote and job card'),
+    P('Production','Prepress proof checking','Prepress Operator','Daily',60,'supervise','Size, bleed, resolution, colour mode and spelling can be checked by rules; the operator decides what to fix.','Prepress Operator reviews every flag','Reprints from proof errors','high','confirmed','Adobe Acrobat, InDesign','Print-ready PDF','Preflight report and marked-up proof'),
+    P('Creative','Creative brief intake','Account Executive','Per project',40,'approve','Briefs can be turned into a structured template with questions for anything missing.','Creative Director approves the brief','Vague briefs causing rework','medium','confirmed','Google Forms, Telegram','Client conversation, references','Structured brief'),
+    P('Creative','Concept and layout design','Graphic Designers','Weekly',260,'assist','AI can suggest layout variants, sizes and copy options; concepts and taste stay human.','Creative Director','Generic or off-brand designs','medium','proposed','Adobe Illustrator, Photoshop','Approved brief, brand assets','Concepts and final artwork'),
+    P('Creative','Campaign adaptation and resizing','Junior Designers','Weekly',140,'approve','Adapting one approved key visual to billboards, flyers, posts and banners follows the brand grid; a designer checks every output.','Senior Designer approves each set','Off-brand or cropped adaptations','medium','proposed','Adobe Illustrator, Figma','Approved key visual, size list','Adapted artwork set'),
+    P('Creative','Brand guideline and asset library','Senior Designer','Monthly',20,'supervise','Logos, colours, fonts and approved templates can be organised and checked automatically.','Senior Designer reviews monthly','Outdated logos used in new work','medium','needs validation','Shared drive, Figma','Client brand files','Brand kit and template library'),
+    P('Client Services','Client campaign reporting','Account Executive','Monthly',24,'approve','Ad platform exports are structured; recommendations need a person.','Account Executive approves','Wrong figures reaching a client','medium','proposed','Meta Ads, Google Ads','Campaign exports','Client campaign report'),
+    P('Operations','Production scheduling','Production Manager','Daily',35,'assist','AI can propose machine schedules from job cards; priorities and rush jobs stay human.','Production Manager','Missed deadlines','low','needs validation','Excel, whiteboard','Job cards, machine capacity','Daily production plan'),
+    P('Leadership','Pricing strategy and key accounts','General Manager','Monthly',20,'human','Pricing and client relationships are judgment calls.','General Manager','None from AI','high','confirmed','Excel','Sales and cost reports','Price list and account plans')
+  ];
+  return {
+    generated:now(),source:'example',
+    executive:{summary:'Gebeta Print and Creative is a 32-person print, design and advertising studio. Its biggest delays are slow quotes, vague briefs, repetitive resizing and proof errors that cause reprints. The plan puts a supervised quoting agent and an automated preflight check first, then a brief agent and a design production assistant that adapts approved designs to every size. Concepts, art direction and final approval stay human.',opportunities:['Send most print quotes the same day, with the Sales Manager approving each one','Catch size, bleed, resolution and spelling errors before plates are made','Cut revision rounds with clearer briefs, and adapt approved designs to every format in hours instead of days'],cautions:['AI never sends a quote or proof without approval','AI-generated images must be checked for originality and usage rights before delivery','Client brand files stay inside the studio\'s shared drive']},
+    readiness:[
+      {dim:'digital',level:2,evidence:'Design is digital, but requests arrive on Telegram and are priced in Excel.',actions:['Move job requests into one shared intake form']},
+      {dim:'process',level:3,evidence:'The print workflow from quote to delivery is well understood.',actions:['Write the quoting rules down as a price matrix']},
+      {dim:'data',level:2,evidence:'The price list exists, but past quotes are scattered.',actions:['Collect the last 6 months of quotes in one sheet']},
+      {dim:'technical',level:2,evidence:'Adobe and Figma are standard; no integrations yet.',actions:['Name an owner for the intake form and shared drive']},
+      {dim:'workforce',level:3,evidence:'Designers already experiment with AI tools.',actions:['Agree what AI may and may not do in creative work']},
+      {dim:'org',level:3,evidence:'The General Manager wants faster quotes and fewer reprints.',actions:['Set same-day quoting as the pilot goal']},
+      {dim:'finance',level:2,evidence:'No set budget yet.',actions:['Approve a three-month pilot budget']},
+      {dim:'gov',level:2,evidence:'No written rules on client files or AI-generated content.',actions:['Write a policy on AI-generated images and usage rights','Keep an approval record for every proof']}
+    ],
+    processes:procs,
+    org:{lead:'General Manager',approved:null,depts:[
+      {id:uid(),name:'Sales',members:[M('Sales Manager','human'),M('Sales Officers (×2)','human'),M('Print Quoting Agent','ai','Sales Manager')]},
+      {id:uid(),name:'Creative',members:[M('Creative Director','human'),M('Account Executive','human'),M('Senior Designer','human'),M('Graphic Designers (×4)','human'),M('Junior Designers (×2)','human'),M('Creative Brief Agent','ai','Creative Director'),M('Design Production Assistant Agent','ai','Senior Designer')]},
+      {id:uid(),name:'Production',members:[M('Production Manager','human'),M('Prepress Operator','human'),M('Press and finishing team (×14)','human'),M('Preflight Check Agent','ai','Prepress Operator')]},
+      {id:uid(),name:'Client Services',members:[M('Account Executive (campaigns)','human'),M('Client Campaign Reporting Agent','ai','Account Executive (campaigns)')]}
+    ]},
+    agents:[
+      {id:'quote',name:'Print Quoting Agent',dept:'Sales',purpose:'Turn print requests into priced quotes and job cards for the Sales Manager to approve.',tasks:['Read requests from Telegram and email','Extract quantity, size, paper, colours and finishing','Price the job from the price matrix','Draft the quote and job card','Ask the client for missing specs'],sources:['Telegram and email requests','Price matrix','Past quotes'],permissions:['Read requests','Draft quotes and job cards','No sending without approval','No discounts'],supervisor:'Sales Manager',escalation:['Job value above ETB 200,000','Rush delivery under 48 hours','Spec not in the price matrix'],kpis:['Quotes sent the same day','Quote win rate','Margin on quoted jobs'],buildable:false},
+      {id:'preflight',name:'Preflight Check Agent',dept:'Production',purpose:'Check every print-ready file for size, bleed, resolution, colour mode and spelling before plates are made.',tasks:['Check trim size, bleed and safe area','Flag images under 300 dpi and RGB colour','Spell-check text in English and Amharic','Compare the file against the approved proof','Write a preflight report'],sources:['Print-ready PDF','Approved proof','Job card'],permissions:['Read files','Write preflight reports','No changes to artwork'],supervisor:'Prepress Operator',escalation:['Any error on an approved proof','Logo below print resolution'],kpis:['Reprints caused by file errors','Files passing first time'],buildable:false},
+      {id:'brief',name:'Creative Brief Agent',dept:'Creative',purpose:'Turn client conversations into structured design briefs, asking for anything missing.',tasks:['Summarise the client request into the brief template','List missing information and draft questions','Attach brand assets and references','Propose deliverables and timelines','Send the brief for Creative Director approval'],sources:['Client messages','Brand asset folder','Past briefs'],permissions:['Read client messages','Draft briefs','Draft questions to clients after approval'],supervisor:'Creative Director',escalation:['Budget or deadline unclear','Request conflicts with the client\'s brand guide'],kpis:['Revision rounds per project','Briefs approved first time'],buildable:false},
+      {id:'design',name:'Design Production Assistant Agent',dept:'Creative',purpose:'Adapt approved key visuals to every size and format, draft copy and layout variants, and keep brand assets current, while concepts and art direction stay human.',tasks:['Adapt the approved key visual to each size on the list','Draft headline and copy variants in English and Amharic','Suggest layout options within the brand grid','Log client comments against each revision','Check every output against the brand guide'],sources:['Approved key visual','Size and format list','Client brand kit'],permissions:['Create draft artwork in the project folder','No changes to approved masters','No delivery without approval'],supervisor:'Senior Designer',escalation:['Design breaks the brand guide','Image usage rights unclear','More than three revision rounds'],kpis:['Revision rounds per project','Hours from approved concept to full artwork set','Adaptations approved first time'],buildable:false},
+      ADS_AGENT('adreport','Client Campaign Reporting Agent','Client Services','Account Executive (campaigns)','Prepare monthly campaign report drafts for advertising clients, for the account executive to approve.')
+    ],
+    workflows:[
+      {id:uid(),name:'Print quote to job card',agent:'quote',owner:'Sales Manager',trigger:'Request received on Telegram or email',steps:[['ai','Extract specs and check what is missing'],['ai','Price the job from the price matrix'],['ai','Draft the quote and job card'],['human','Sales Manager approves or adjusts the price'],['system','Send the quote and log it'],['system','On acceptance, create the job card for production']],exceptions:['Spec missing: agent drafts a question for the client','Above ETB 200,000 or rush: Sales Manager prices it personally']},
+      {id:uid(),name:'Prepress preflight',agent:'preflight',owner:'Prepress Operator',trigger:'Print-ready file uploaded',steps:[['ai','Check size, bleed, resolution and colour mode'],['ai','Spell-check and compare with the approved proof'],['human','Prepress Operator reviews the flags'],['human','Client approves any change'],['system','Release to platemaking']],exceptions:['Error on an approved proof: job held, Account Executive calls the client','Low-resolution logo: held until a new file arrives']},
+      {id:uid(),name:'Campaign design to every format',agent:'design',owner:'Senior Designer',trigger:'Client approves the key visual',steps:[['human','Designers create the concept and key visual'],['ai','Adapt the key visual to each size and format'],['ai','Draft copy variants and check against the brand guide'],['human','Senior Designer reviews and corrects the set'],['human','Client approves the artwork'],['system','Send approved files to prepress and log approval']],exceptions:['Brand guide broken: held for the Senior Designer','Usage rights unclear: held for the Creative Director','Fourth revision round: Account Executive reviews the brief with the client']},
+      {id:uid(),name:'Creative brief',agent:'brief',owner:'Account Executive',trigger:'New design project',steps:[['ai','Draft the brief from client messages'],['ai','List gaps and draft questions'],['human','Account Executive checks with the client'],['human','Creative Director approves the brief'],['system','Assign to the design team']],exceptions:['Budget or deadline unclear: no work starts until confirmed']}
+    ],
+    finance:{impl:380000,monthly:14000,notes:['Released hours become capacity for more jobs and campaigns','Figures are in Ethiopian birr and are estimates to validate']},
+    roadmap:[
+      {phase:'Prepare',when:'Weeks 1–2',owner:'General Manager',items:['Approve blueprint and org chart','Write the price matrix','Write a policy on AI-generated images and usage rights']},
+      {phase:'Pilot quoting and preflight',when:'Weeks 3–8',owner:'Sales Manager',items:['Approve every AI quote','Run preflight on all jobs','Track reprints and quote times']},
+      {phase:'Creative pilots',when:'Months 3–4',owner:'Creative Director',items:['Use the brief agent on new projects','Pilot the design assistant on five campaigns']},
+      {phase:'Review',when:'Month 6',owner:'General Manager',items:['Compare reprints, quote times and revision rounds','Decide on campaign reporting rollout']}
     ]
   };
 }
@@ -531,7 +679,7 @@ function vHome(){
     <div><i>5</i><p style="margin:0"><b>Take it with you</b><span>PDF blueprint and JSON specifications</span></p></div>
    </div></section>
    <section class="sec"><h2>Try a sample in two minutes <small class="mute" style="font-size:14px;font-weight:500">No documents needed. Everything in them is sample data.</small></h2>
-   <div class="grid">${Object.entries(PRESETS).map(([k,v])=>`<div class="card preset"><span class="tag c">${esc(v.label)}</span><p style="margin:10px 0 12px">${esc(v.blurb)}</p><p class="mute" style="font-size:14px;margin:0 0 12px">Diagnostic, nine-section blueprint, then the workflow and its exceptions.</p><button class="pri" data-act="preset" data-id="${k}">Start the ${esc(v.label.toLowerCase())} tour</button></div>`).join('')}</div></section>`;
+   <div class="grid">${Object.entries(PRESETS).map(([k,v])=>`<div class="card preset"><span class="tag c">${esc(v.label)}</span><small class="mute" style="display:block;margin-top:6px">${esc(v.orgName||'Northlight Studio, a marketing agency')}</small><p style="margin:10px 0 12px">${esc(v.blurb)}</p><p class="mute" style="font-size:14px;margin:0 0 12px">Diagnostic, nine-section blueprint, then the workflow and its exceptions.</p><button class="pri" data-act="preset" data-id="${k}">Start the ${esc(v.label.toLowerCase())} tour</button></div>`).join('')}</div></section>`;
 
   const others=W.list.filter(x=>x.id!==W.current);
   const wsCard=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Your businesses</h3><span class="row"><button class="sm" data-act="wsNew">New</button>${S.profile.name?'<button class="sm" data-act="wsDup">Duplicate</button><button class="sm ghost" data-act="wsDel">Delete</button>':''}</span></div>
@@ -653,9 +801,9 @@ function vBusiness(){
    <div class="card"><div class="grid">
     ${f('name','Company name','e.g. Brightside Creative')}
     ${f('country','Country','e.g. Kenya')}
-    <div><label for="p_industry">Industry</label><select id="p_industry" data-f="profile.industry">${['Marketing or creative agency','Accounting and bookkeeping','Professional services','Hospitality','Retail','Real estate','Education and training','Other'].map(o=>`<option ${o===p.industry?'selected':''}>${o}</option>`).join('')}</select></div>
+    <div><label for="p_industry">Industry</label><select id="p_industry" data-f="profile.industry">${['Marketing or creative agency','Accounting and bookkeeping','Professional services','Hospitality','Retail','Real estate','Education and training','Printing and advertising','Other'].map(o=>`<option ${o===p.industry?'selected':''}>${o}</option>`).join('')}</select></div>
     ${f('size','Number of people','e.g. 12')}
-    <div><label for="p_currency">Currency</label><select id="p_currency" data-f="profile.currency">${['USD','EUR','GBP','KES','NGN','ZAR','INR','AUD','CAD','AED','SGD','JPY','BRL','MXN'].map(o=>`<option ${o===p.currency?'selected':''}>${o}</option>`).join('')}</select></div>
+    <div><label for="p_currency">Currency</label><select id="p_currency" data-f="profile.currency">${['USD','EUR','GBP','ETB','KES','NGN','ZAR','INR','AUD','CAD','AED','SGD','JPY','BRL','MXN'].map(o=>`<option ${o===p.currency?'selected':''}>${o}</option>`).join('')}</select></div>
     <div><label for="p_rate">Average loaded cost per staff hour</label><input id="p_rate" type="number" min="0" inputmode="decimal" data-f="profile.rate" data-n="1" value="${esc(p.rate)}"></div>
    </div>
    <div class="grid" style="margin-top:16px">

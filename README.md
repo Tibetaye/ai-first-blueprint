@@ -11,7 +11,7 @@ MesobMatrix AI (Mesob AI for short) is the AI-First Business Transformation & Au
 
 ## What it does
 
-0. **Try a sample in two minutes**: three sample workspaces (Client Onboarding, Monthly Reporting, Intake & Triage) with a guided tour from the diagnostic to the nine-section blueprint to the workflow and its exceptions.
+0. **Try a sample in two minutes**: five sample workspaces: three for a marketing agency (Client Onboarding, Monthly Reporting, Intake & Triage), a private college preparing its financial audit report, and a printing and advertising company focused on creative design with a guided tour from the diagnostic to the nine-section blueprint to the workflow and its exceptions.
 1. **Business profile**: company, country, industry, size, services, goals, systems, currency and staff cost per hour.
 2. **Understand**: a five-question quick start drafts a first blueprint straight away. Then upload documents (PDF, Word, text, Markdown; read in the browser). Claude then interprets each one, and follow-up questions target only unconfirmed or low-confidence processes. Voice dictation works where it is available.
 3. **Blueprint** in nine sections: executive assessment, AI readiness (8 dimensions with written level criteria), an editable process map, the human-AI allocation (5 categories), an editable human-AI org chart with sign-off, agent architecture, workflow architecture, a financial assessment (ROI and payback) and an implementation roadmap. Each allocation card opens an execution spec: role responsibilities, data inputs and outputs, agent actions and human approval triggers, linked to the agent, its AI Lab workflow and its integration guide. Roadmap items can be ticked off.
