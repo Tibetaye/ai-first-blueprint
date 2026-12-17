@@ -569,7 +569,7 @@ async function load(){
 }
 function wsOptions(){
   const list=W.list.length?W.list:[{id:W.current,name:wsName(S)}];
-  const h=list.map(x=>`<option value="${esc(x.id)}" ${x.id===W.current?'selected':''}>${esc(x.name||'Untitled business')}</option>`).join('');
+  const h=`<optgroup label="Your businesses">${list.map(x=>`<option value="${esc(x.id)}" ${x.id===W.current?'selected':''}>${esc(x.name||'Untitled business')}</option>`).join('')}</optgroup><optgroup label="Open a sample">${Object.entries(PRESETS).map(([k,v])=>`<option value="preset:${k}">${esc((v.orgName||'Northlight Studio')+': '+v.label)}</option>`).join('')}</optgroup>`;
   document.querySelectorAll('[data-ws]').forEach(sel=>{if(sel!==document.activeElement)sel.innerHTML=h});
 }
 async function switchWs(id){
@@ -1561,7 +1561,7 @@ document.addEventListener('input',e=>{
   if(el.tagName==='SELECT'||el.type==='checkbox'||(view==='blueprint'&&/hours|share|finance|rate/.test(f)))softRender();
 });
 document.addEventListener('change',e=>{const el=e.target;if(el.dataset.mrole){CL.setRole(el.dataset.mrole,el.value).then(()=>{acct={};render();toast('Role changed.')},er=>toast(er.message));return}
-  if(el.dataset?.ws){switchWs(el.value);return}
+  if(el.dataset?.ws){if(el.value.startsWith('preset:')){const b=document.createElement('button');b.dataset.act='preset';b.dataset.id=el.value.slice(7);el.blur();wsOptions();document.body.appendChild(b);b.click();b.remove()}else switchWs(el.value);return}
   if(el.dataset?.alloc!=null){const p=S.bp.processes[+el.dataset.alloc];p.share=ALLOC_SHARE[p.alloc];save();softRender()}
   if(el.id==='file')addFiles([...el.files]);
   if(el.id==='csvFile'&&el.files[0])el.files[0].text().then(t=>{$('#csv').value=t});
