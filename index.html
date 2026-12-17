@@ -199,17 +199,18 @@ footer{border-top:1px solid var(--line);font-size:14px;color:var(--mute)}
   <div><label for="wsSel">Business</label><select id="wsSel" data-ws="1"></select>
    <div class="row" style="margin-top:8px"><button class="sm" data-act="wsNew">New business</button></div></div>
   <nav class="side" id="nav" aria-label="Sections"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#business" data-v="business"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V6l8-3v18M12 9h8v12M3 21h18M8 9v.01M8 13v.01M8 17v.01M16 13v.01M16 17v.01"/></svg>Business</a><a href="#intake" data-v="intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Understand</a><a href="#blueprint" data-v="blueprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Blueprint</a><a href="#lab" data-v="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>AI Lab</a><a href="#agent" data-v="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M6 9h12v10H6zM10 13v1M14 13v1M9 17h6M3 13v2M21 13v2"/></svg>Reporting agent</a><a href="#export" data-v="export"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg>Export</a></nav>
-  <div class="sbf"><a href="#trust" style="color:#e6f3f4;font-size:14px">Data boundaries</a><button class="sm pri hide" data-act="install" data-inst="1">Install app</button><span id="savest">Not saved yet</span></div>
+  <div class="sbf"><a href="#account" style="color:#e6f3f4;font-size:14px" id="acctLink">Account and team</a><a href="#trust" style="color:#e6f3f4;font-size:14px">Data boundaries</a><button class="sm pri hide" data-act="install" data-inst="1">Install app</button><span id="savest">Not saved yet</span></div>
 </aside>
 <div class="mainc">
 <header class="mb"><a class="logo" href="#home"><svg width="30" height="30" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="lg30" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f8c97"/><stop offset="1" stop-color="#074b52"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg30)"/><g stroke="#f6ece8" stroke-width="1.6" fill="none" opacity=".9"><path d="M32 9L20 22M32 9L44 22M32 9v13M20 22h24M20 22L14 33M44 22l6 11M20 22l6 11M44 22l-6 11M32 22l-6 11M32 22l6 11"/></g><g fill="#f6ece8"><circle cx="20" cy="22" r="2.4"/><circle cx="44" cy="22" r="2.4"/><circle cx="32" cy="22" r="2.4"/><circle cx="14" cy="33" r="2"/><circle cx="26" cy="33" r="2"/><circle cx="38" cy="33" r="2"/><circle cx="50" cy="33" r="2"/></g><circle cx="32" cy="9" r="3.4" fill="#f07ea3"/><path d="M9 35h46c-1 5-11 8-23 8S10 40 9 35z" fill="#f07ea3"/><path d="M25 43l3 7h8l3-7z" fill="#f6ece8"/><rect x="21" y="50" width="22" height="4" rx="2" fill="#f6ece8"/></svg><span>Mesob<b>AI</b></span></a><select id="wsSelM" data-ws="1" aria-label="Business"></select></header>
 <div id="outside" class="hide" style="background:var(--ink);color:var(--bg);font-size:14px;padding:8px max(5vw,16px)">You are using the public version. Your work is saved in this browser only, and the interview, blueprint, guides and report drafts use built-in templates instead of Claude.</div>
 <main id="main" class="band"><div class="wrap"><p class="busy">Loading MesobMatrix AI</p></div></main>
-<footer class="band"><div class="wrap">MesobMatrix AI. Recommendations are proposals for a person to review, not decisions. Employment decisions need human and legal judgment. <a href="#trust">Data boundaries</a>. <span id="savestM"></span></div></footer>
+<footer class="band"><div class="wrap">MesobMatrix AI. Recommendations are proposals for a person to review, not decisions. Employment decisions need human and legal judgment. <a href="#trust">Data boundaries</a>. <a href="#account">Account and team</a>. <span id="savestM"></span></div></footer>
 </div>
 <nav class="tabbar" id="tabbar" aria-label="Sections"><a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>Home</a><a href="#intake" data-v="intake"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg>Understand</a><a href="#blueprint" data-v="blueprint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>Blueprint</a><a href="#lab" data-v="lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9zM12 12l8-4.5M12 12v9M12 12L4 7.5"/></svg>AI Lab</a><a href="#agent" data-v="agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M6 9h12v10H6zM10 13v1M14 13v1M9 17h6M3 13v2M21 13v2"/></svg>Agent</a></nav>
 </div>
 <div id="toast" class="toast hide" role="status"></div>
+<script src="config.js"></script><script src="cloud.js"></script>
 <script>
 {
 /* ---------- helpers ---------- */
@@ -350,6 +351,7 @@ function exampleBlueprint(){
 }
 
 /* ---------- state & storage ---------- */
+const CL=window.MMCloud||{configured:false,ready:false};const cloudOn=()=>!!CL.ready;
 let S=blank(),db=null,uidSelf=null,sample=null,dict=null,saveT=null,ready=false,busy={},dirty=false;
 const LS='aifb-workspace-v1',IDX='mm-index-v1';
 let W={current:'main',list:[]};
@@ -365,7 +367,12 @@ async function persist(){
   const e=W.list.find(x=>x.id===id);const meta={id,name:wsName(S)+(S.example?' (example)':''),updated:S.updated||now()};
   if(e)Object.assign(e,meta);else W.list.push(meta);
   try{
-    if(db&&uidSelf){
+    if(cloudOn()){
+      if(!CL.canEdit){setSave('Read only: your role cannot save');wsOptions();return}
+      const docs=data.docs.map(d=>({id:d.id,name:d.name,chars:d.chars,summary:d.summary||null}));
+      await CL.saveWorkspace(id,meta.name,{...data,docs,docText:null},S.docs);
+      setSave('Saved to '+CL.org.name);
+    }else if(db&&uidSelf){
       const docs=data.docs.map(d=>({id:d.id,name:d.name,chars:d.chars,summary:d.summary||null}));
       await db.doc(wsDoc(id)).set({...data,docs,docText:null});
       for(const d of S.docs){if(!d.saved){await db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).set({id:d.id,text:(d.text||'').slice(0,60000)});d.saved=true}}
@@ -376,6 +383,7 @@ async function persist(){
       setSave('Saved in this browser');
     }
   }catch(err){
+    if(cloudOn()){dirty=true;setSave('Not saved: '+(err.message||'connection problem')+'. Retrying');clearTimeout(saveT);saveT=setTimeout(persist,8000);return}
     try{localStorage.setItem(lsKey(id),JSON.stringify(data));localStorage.setItem(IDX,JSON.stringify(W));setSave('Saved in this browser only')}catch(e2){setSave('Could not save')}
   }
   wsOptions();
@@ -383,13 +391,25 @@ async function persist(){
 const timeout=p=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r('timeout'),10000))]);
 async function readWs(id){
   let got=null;
+  if(cloudOn()){try{got=await timeout(CL.getWorkspace(id))}catch(e){toast('Could not load from the cloud: '+(e.message||e))}return got}
   try{if(db&&uidSelf){const snap=await timeout(db.doc(wsDoc(id)).get());if(snap.exists){got=JSON.parse(JSON.stringify(snap.data()));
     if((got.docs||[]).length){const texts={};await Promise.all(got.docs.map(async d=>{try{const t=await db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).get();if(t.exists)texts[d.id]=t.data().text}catch(e){}}));got.docs=got.docs.map(d=>({...d,text:texts[d.id]||'',saved:true}))}}}}catch(e){}
   if(!got){try{const ls=localStorage.getItem(lsKey(id));if(ls)got=JSON.parse(ls)}catch(e){}}
   return got;
 }
 function hydrate(got){const b=blank();return {...b,...got,profile:{...b.profile,...got.profile},interview:{...b.interview,...got.interview},agent:{...blankAgent(),...got.agent,sims:(got.agent||{}).sims||{},cfg:{...defaultAgentCfg(),...(got.agent||{}).cfg}},guides:got.guides||{},guideDone:got.guideDone||{},quick:{...b.quick,...(got.quick||{})},roadDone:got.roadDone||{}}}
+const curKey=()=>'mm-cloud-cur-'+CL.org.id;
+async function loadCloud(){
+  let list=[];try{list=await timeout(CL.listWorkspaces())}catch(e){toast('Could not load your businesses: '+(e.message||e))}
+  W={current:localStorage.getItem(curKey())||'',list};
+  if(!list.some(x=>x.id===W.current))W.current=list[0]?.id||newId();
+  const got=list.length?await readWs(W.current):null;S=got?hydrate(got):blank();
+  setSave(list.length?'Saved to '+CL.org.name:'Not saved yet');wsOptions();
+}
+const newId=()=>cloudOn()&&crypto.randomUUID?crypto.randomUUID():uid();
+function setIdx(){try{if(cloudOn())localStorage.setItem(curKey(),W.current);else if(db&&uidSelf)db.doc('data/users/'+uidSelf+'/index').set(JSON.parse(JSON.stringify(W)));else localStorage.setItem(IDX,JSON.stringify(W))}catch(e){}}
 async function load(){
+  if(cloudOn())return loadCloud();
   let idx=null;
   try{if(db&&uidSelf){const s2=await timeout(db.doc('data/users/'+uidSelf+'/index').get());if(s2.exists)idx=JSON.parse(JSON.stringify(s2.data()))}}catch(e){}
   if(!idx){try{const l=localStorage.getItem(IDX);if(l)idx=JSON.parse(l)}catch(e){}}
@@ -407,11 +427,11 @@ function wsOptions(){
 async function switchWs(id){
   if(id===W.current)return;await flush();
   const got=await readWs(id);W.current=id;S=got?hydrate(got):blank();agentStep=null;labSel='org';
-  try{if(db&&uidSelf)await db.doc('data/users/'+uidSelf+'/index').set(JSON.parse(JSON.stringify(W)));else localStorage.setItem(IDX,JSON.stringify(W))}catch(e){}
+  setIdx();
   wsOptions();location.hash='#home';render();toast('Switched to '+wsName(S));
 }
 async function newWs(state,hash){
-  await flush();const id=uid();S=state||blank();W.current=id;W.list.push({id,name:wsName(S),updated:now()});agentStep=null;labSel='org';
+  await flush();const id=newId();S=state||blank();W.current=id;W.list.push({id,name:wsName(S),updated:now()});agentStep=null;labSel='org';
   save();wsOptions();location.hash=hash||'#business';render();
 }
 async function dupWs(){
@@ -420,10 +440,10 @@ async function dupWs(){
 }
 async function delWs(){
   const id=W.current;
-  try{if(db&&uidSelf){await db.doc(wsDoc(id)).delete();for(const d of S.docs)db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).delete().catch(()=>{})}else localStorage.removeItem(lsKey(id))}catch(e){}
+  try{if(cloudOn())await CL.deleteWorkspace(id);else if(db&&uidSelf){await db.doc(wsDoc(id)).delete();for(const d of S.docs)db.doc('data/users/'+uidSelf+'/lists/docs/'+d.id).delete().catch(()=>{})}else localStorage.removeItem(lsKey(id))}catch(e){}
   W.list=W.list.filter(x=>x.id!==id);dirty=false;clearTimeout(saveT);
   if(W.list.length){W.current='';await switchWs(W.list[0].id)}
-  else{W.current=uid();S=blank();save();location.hash='#home';render()}
+  else{W.current=newId();S=blank();save();location.hash='#home';render()}
   toast('Business deleted');
 }
 /* ---------- Claude ---------- */
@@ -450,9 +470,10 @@ function context(){
 
 /* ---------- views ---------- */
 let view='home',agentStep=null;
-const views={trust:vTrust,home:vHome,business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,lab:vLab,export:vExport};
+const views={account:vAccount,trust:vTrust,home:vHome,business:vBusiness,intake:vIntake,blueprint:vBlueprint,agent:vAgent,lab:vLab,export:vExport};
 function route(){
   const h=location.hash.slice(1);view=views[h]?h:'home';
+  if(view==='account'&&lastView!=='account')acct={};
   render();
 }
 function render(){
@@ -537,10 +558,84 @@ function vHome(){
   <div class="sec">${appCard}</div>`;
 }
 
+/* ----- account, organisation and team (cloud mode) ----- */
+let acct={};const ROLES={owner:'Owner',admin:'Admin',consultant:'Consultant',viewer:'Viewer (read only)'};
+const ROLE_HELP='Owners and admins manage people. Consultants create and edit client businesses. Viewers, such as a client, can only read.';
+function outsideNote(){
+  const o=$('#outside');if(!o||window.claude)return;
+  if(cloudOn())o.innerHTML=`Signed in as ${esc(CL.user.email)}. Your work is saved to <b>${esc(CL.org.name)}</b> in the cloud${CL.canEdit?'':' (read only for your role)'}. Interview, blueprint and report drafts use built-in templates. <a href="#account" style="color:inherit">Account and team</a>`;
+  else if(CL.configured)o.innerHTML=`Your work is saved in this browser only. <a href="#account" style="color:inherit">Sign in</a> to save it to the cloud and share it with your team.`;
+}
+async function loadAcct(){
+  if(acct.loading)return;acct.loading=true;
+  try{
+    const [members,invites,audit,versions,deleted]=await Promise.all([CL.members(),CL.invitations(),CL.audit(30),W.list.some(x=>x.id===W.current)?CL.versions(W.current):[],CL.canEdit?CL.deletedWorkspaces():[]]);
+    acct={loaded:true,members,invites,audit,versions,deleted};
+  }catch(e){acct={loaded:true,error:e.message||String(e)}}
+  if(view==='account')render();
+}
+function localWorkspaces(){
+  let idx=null;try{idx=JSON.parse(localStorage.getItem(IDX)||'null')}catch(e){}
+  const ids=idx?.list?.map(x=>x.id)||(localStorage.getItem(LS)?['main']:[]);
+  return ids.map(id=>{try{const d=JSON.parse(localStorage.getItem(lsKey(id))||'null');return d?{id,data:d}:null}catch(e){return null}}).filter(Boolean);
+}
+function vAccount(){
+  const h1='<h1>Account and team</h1>';
+  if(window.claude)return h1+`<div class="card"><p>Inside Claude, your businesses are saved in your private Claude workspace. Shared team accounts are part of the hosted version of MesobMatrix AI.</p></div>`;
+  if(!CL.configured)return h1+`<div class="card"><h3>Cloud accounts are not switched on for this copy</h3><p>Your work is saved in this browser only. To give consultants accounts, shared client workspaces, roles and an audit trail, the site owner connects a free Supabase project. The steps are in <code>saas/README.md</code> in the repository.</p></div>`;
+  if(CL.error&&!CL.user)return h1+`<div class="card"><p>Could not reach the sign-in service: ${esc(CL.error)}</p><button data-act="acReload">Try again</button></div>`;
+  if(!CL.user)return h1+`<div class="card" style="max-width:560px"><h3>Sign in</h3><p>We email you a one-time sign-in link. No password needed.</p>
+    <label for="acEmail">Work email</label><input id="acEmail" type="email" autocomplete="email" placeholder="you@consultancy.com" value="${esc(acct.email||'')}">
+    <div class="row" style="margin-top:12px"><button class="pri" data-act="acSignIn">Email me a sign-in link</button></div>${acct.sent?`<p style="margin-top:10px"><b>Check your inbox.</b> Open the link on this device to finish signing in.</p>`:''}</div>`;
+  const out=`<button class="sm ghost" data-act="acOut">Sign out</button>`;
+  if(!CL.org||acct.newOrg)return h1+`<div class="card" style="max-width:560px"><p>Signed in as <b>${esc(CL.user.email)}</b>. ${out}</p><h3>Create your organisation</h3><p>Your consultancy or firm. You become its owner and can invite colleagues and clients. If a colleague invited you, ask them to check the address they used.</p>
+    <label for="acOrg">Organisation name</label><input id="acOrg" placeholder="e.g. Addis Advisory"><div class="row" style="margin-top:12px"><button class="pri" data-act="acOrgNew">Create organisation</button>${CL.org?'<button class="ghost" data-act="acRefresh">Cancel</button>':''}</div></div>`;
+  if(!acct.loaded){loadAcct();return h1+'<p class="busy">Loading your organisation</p>'}
+  if(acct.error)return h1+`<div class="card"><p>Could not load: ${esc(acct.error)}</p><button data-act="acRefresh">Try again</button></div>`;
+  const orgSel=CL.orgs.length>1?`<div class="row" style="margin-top:10px"><select id="acOrgSel" aria-label="Organisation">${CL.orgs.map(o=>`<option value="${esc(o.id)}" ${o.id===CL.org.id?'selected':''}>${esc(o.name)} (${ROLES[o.role]})</option>`).join('')}</select><button class="sm" data-act="acOrgSwitch">Switch</button></div>`:'';
+  const me=CL.user.id,mg=CL.canManage;
+  const people=acct.members.map(m=>`<div><span><b>${esc(m.email||'Member')}</b>${m.user_id===me?' <small>(you)</small>':''}</span><span class="row">${mg&&m.role!=='owner'&&m.user_id!==me?`<select data-mrole="${esc(m.user_id)}" aria-label="Role of ${esc(m.email||'member')}">${['admin','consultant','viewer'].map(r=>`<option value="${r}" ${r===m.role?'selected':''}>${ROLES[r]}</option>`).join('')}</select><button class="sm ghost" data-act="acRemove" data-id="${esc(m.user_id)}">Remove</button>`:`<span class="tag">${ROLES[m.role]}</span>`}</span></div>`).join('');
+  const inv=mg?`<h3 style="margin-top:18px">Invite someone</h3><div class="grid"><div><label for="acInvEmail">Email</label><input id="acInvEmail" type="email" placeholder="colleague@firm.com"></div><div><label for="acInvRole">Role</label><select id="acInvRole">${['consultant','viewer','admin'].map(r=>`<option value="${r}">${ROLES[r]}</option>`).join('')}</select></div></div>
+    <div class="row" style="margin-top:10px"><button class="pri sm" data-act="acInvite">Add invitation</button></div><p><small>They join when they sign in with that address. Send them the link to this page yourself.</small></p>
+    ${acct.invites.length?`<div class="wsl">${acct.invites.map(i=>`<div><span>${esc(i.email)} <small>${ROLES[i.role]}, waiting</small></span><button class="sm ghost" data-act="acCancelInv" data-id="${esc(i.id)}">Cancel</button></div>`).join('')}</div>`:''}`:'';
+  const ACT={'workspace.created':'Created business','workspace.deleted':'Deleted business','workspace.restored':'Restored business','workspace.version_restored':'Restored an earlier version','member.added':'Member joined','member.removed':'Member removed','member.role_changed':'Role changed','member.invited':'Invitation added','workspace.imported':'Imported from a browser','blueprint.exported':'Exported'};
+  const who=id=>acct.members.find(m=>m.user_id===id)?.email||'Someone';
+  const audit=acct.audit.length?`<div class="wsl">${acct.audit.map(a=>`<div><span><b>${esc(ACT[a.action]||a.action)}</b><br><small>${esc(who(a.actor))}${a.detail?.name?' · '+esc(a.detail.name):''}${a.detail?.email&&a.action.startsWith('member')?' · '+esc(a.detail.email)+(a.detail.role?' as '+esc(ROLES[a.detail.role]||a.detail.role):''):''}</small></span><small>${esc(when(a.at))}</small></div>`).join('')}</div>`:'<p class="mute">Nothing yet.</p>';
+  const vers=acct.versions.length?`<div class="wsl">${acct.versions.slice(0,10).map(v=>`<div><span>Version ${v.version}<br><small>${esc(v.name||'')}</small></span><span class="row"><small>${esc(when(v.saved_at))}</small>${CL.canEdit?`<button class="sm" data-act="acRestoreVer" data-i="${v.version}">Restore</button>`:''}</span></div>`).join('')}</div>`:'<p class="mute">Earlier versions appear here after the next saves.</p>';
+  const del=acct.deleted.length?`<div class="card"><h3>Deleted businesses</h3><div class="wsl">${acct.deleted.map(w=>`<div><span>${esc(w.name)}<br><small>Deleted ${esc(when(w.deleted_at))}</small></span><button class="sm" data-act="acRestoreWs" data-id="${esc(w.id)}">Restore</button></div>`).join('')}</div></div>`:'';
+  const loc=CL.canEdit&&!localStorage.getItem('mm-imported-'+CL.org.id)?localWorkspaces():[];
+  const imp=loc.length?`<div class="card"><h3>Businesses saved in this browser</h3><p>${loc.length} business${loc.length>1?'es are':' is'} still saved only on this device. Copy ${loc.length>1?'them':'it'} into ${esc(CL.org.name)} so your team can see ${loc.length>1?'them':'it'}. The browser copy stays as a backup.</p><button class="pri sm" data-act="acImport">Copy to ${esc(CL.org.name)}</button></div>`:'';
+  return h1+`<div class="card"><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">${esc(CL.org.name)}</h2><small>${esc(CL.user.email)} · ${ROLES[CL.role]} · ${esc(CL.org.plan)} plan</small></div>${out}</div>${orgSel}</div>
+   <div class="g2 sec"><div class="card"><h3>People and roles</h3><div class="wsl">${people}</div><p><small>${ROLE_HELP}</small></p>${inv}</div>
+   <div class="card"><h3>Activity log</h3><p><small>Recorded by the database. Nobody can edit or delete it from the app.</small></p>${audit}</div></div>
+   <div class="g2 sec"><div class="card"><h3>Version history: ${esc(wsName(S))}</h3><p><small>Every save keeps the previous version (last 30). Restoring keeps the current one too.</small></p>${vers}</div>${del||imp?`<div style="display:grid;gap:16px">${del}${imp}</div>`:'<div class="card"><h3>New organisation?</h3><button class="sm" data-act="acOrgAdd">Create another organisation</button></div>'}</div>`;
+}
+async function acctAct(act,b){
+  try{
+    switch(act){
+      case 'acReload':location.reload();break;
+      case 'acSignIn':{const e=$('#acEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast('Enter a valid email address.');return}acct.email=e;await CL.signIn(e);acct.sent=true;render();break}
+      case 'acOut':await flush();await CL.signOut();location.hash='#home';location.reload();break;
+      case 'acOrgAdd':acct={newOrg:true};render();break;
+      case 'acOrgNew':{const n=$('#acOrg').value.trim();if(!n){toast('Enter a name.');return}await CL.createOrg(n);acct={};await loadCloud();outsideNote();render();toast(n+' created. You are its owner.');break}
+      case 'acOrgSwitch':{await flush();CL.setOrg($('#acOrgSel').value);acct={};await loadCloud();outsideNote();render();toast('Switched to '+CL.org.name);break}
+      case 'acRefresh':acct={};render();break;
+      case 'acInvite':{const e=$('#acInvEmail').value.trim(),r=$('#acInvRole').value;if(!/^\S+@\S+\.\S+$/.test(e)){toast('Enter a valid email address.');return}await CL.invite(e,r);acct={};render();toast('Invitation added for '+e+'.');break}
+      case 'acCancelInv':await CL.cancelInvite(b.dataset.id);acct={};render();break;
+      case 'acRemove':if(acct.rm!==b.dataset.id){acct.rm=b.dataset.id;toast('Press Remove again to remove this person.');return}await CL.removeMember(b.dataset.id);acct={};render();toast('Removed.');break;
+      case 'acRestoreVer':{await flush();await CL.restoreVersion(W.current,+b.dataset.i);const got=await readWs(W.current);if(got)S=hydrate(got);W.list=await CL.listWorkspaces();wsOptions();acct={};render();toast('Version '+b.dataset.i+' restored.');break}
+      case 'acRestoreWs':{await CL.restoreWorkspace(b.dataset.id);W.list=await CL.listWorkspaces();wsOptions();acct={};render();toast('Business restored.');break}
+      case 'acImport':{await flush();const loc=localWorkspaces();let n=0;
+        for(const {data} of loc){const d=hydrate(data),id=newId(),docs=(d.docs||[]).map(x=>({...x,id:newId(),saved:false}));const nm=wsName(d)+(d.example?' (example)':'');
+          await CL.saveWorkspace(id,nm,{...d,docs:docs.map(x=>({id:x.id,name:x.name,chars:x.chars,summary:x.summary||null})),docText:null},docs);CL.log('workspace.imported',{name:nm},id);n++}
+        localStorage.setItem('mm-imported-'+CL.org.id,'1');await loadCloud();acct={};render();toast(n+' business'+(n>1?'es':'')+' copied to '+CL.org.name+'.');break}
+    }
+  }catch(e){toast(e.message||String(e))}
+}
 /* ----- data boundaries ----- */
 function trustCols(){
   const inC=!!window.claude;
-  return [['Stored',inC?['Your businesses, answers, blueprints and agent runs are saved in your private Claude workspace for this app.','Uploaded documents are read in your browser; only their text is kept.','People you share the app link with get their own separate workspace. They cannot see yours.']:['Everything is saved in this browser only, on this device.','Uploaded documents are read in your browser; only their text is kept.','Clearing your browser data deletes it. Nothing is stored on a server.']],
+  return [['Stored',cloudOn()?['Your businesses are saved in your organisation\'s cloud database ('+CL.org.name+'), not on this device.','Only members of your organisation can read them. The database enforces this, not the browser.','Every save keeps the previous version, and an activity log records who changed what.']:inC?['Your businesses, answers, blueprints and agent runs are saved in your private Claude workspace for this app.','Uploaded documents are read in your browser; only their text is kept.','People you share the app link with get their own separate workspace. They cannot see yours.']:['Everything is saved in this browser only, on this device.','Uploaded documents are read in your browser; only their text is kept.','Clearing your browser data deletes it. Nothing is stored on a server.']],
    ['Sent to Claude',inC?['Only when you press a Claude button: profile, quick-start answers, interview answers and document text for drafting and interpretation.','For report drafts: the computed campaign figures, not the raw file.','Every button that sends data says so beside it.']:['Nothing. This public version runs without Claude and uses built-in templates.']],
    ['Never leaves',['No connections to your ad accounts, CRM or email exist yet, so the app cannot read or change them.','The reporting agent cannot send anything to clients. People copy approved reports themselves.','No data goes to advertisers, analytics or other third parties.']]];
 }
@@ -1315,7 +1410,7 @@ document.addEventListener('input',e=>{
   save();
   if(el.tagName==='SELECT'||el.type==='checkbox'||(view==='blueprint'&&/hours|share|finance|rate/.test(f)))softRender();
 });
-document.addEventListener('change',e=>{const el=e.target;
+document.addEventListener('change',e=>{const el=e.target;if(el.dataset.mrole){CL.setRole(el.dataset.mrole,el.value).then(()=>{acct={};render();toast('Role changed.')},er=>toast(er.message));return}
   if(el.dataset?.ws){switchWs(el.value);return}
   if(el.dataset?.alloc!=null){const p=S.bp.processes[+el.dataset.alloc];p.share=ALLOC_SHARE[p.alloc];save();softRender()}
   if(el.id==='file')addFiles([...el.files]);
@@ -1332,6 +1427,7 @@ document.addEventListener('click',async e=>{
   const j=e.target.closest('[data-jump]');if(j){e.preventDefault();document.getElementById(j.dataset.jump)?.scrollIntoView({behavior:'smooth'});return}
   const b=e.target.closest('[data-act]');if(!b)return;
   const act=b.dataset.act,i=+b.dataset.i,A=S.agent;
+  if(/^ac[A-Z]/.test(act)){await acctAct(act,b);return}
   switch(act){
     case 'focusProfile':$('#p_name').focus();$('#profile').scrollIntoView({behavior:'smooth'});break;
     case 'example':if(!S.profile.name&&!S.bp){S=exampleWorkspace();save();location.hash='#home';render()}else await newWs(exampleWorkspace(),'#home');toast('Example agency added. Everything in it is sample data.');break;
@@ -1423,7 +1519,7 @@ if(C?.use){
   C.use('dictation').then(d=>{if(!d)return;dict=d;d.onFinal(({text})=>{const a=$('#ans');if(a)a.value=(a.value?a.value+' ':'')+text});d.onState(({state})=>{micOn=state==='listening';const m=$('#mic');if(m)m.textContent=micOn?'Stop':'Speak'});if(ready)render()}).catch(()=>{});
   Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(d&&u){db=d;uidSelf=await u.id()}}).catch(()=>{}).finally(boot);
   setTimeout(()=>{if(!ready)boot()},12000);
-}else{boot();$('#outside').classList.remove('hide')}
+}else{$('#outside').classList.remove('hide');(CL.init?Promise.race([CL.init(),new Promise(r=>setTimeout(r,10000))]):Promise.resolve()).finally(()=>{outsideNote();boot()})}
 if('serviceWorker' in navigator&&!C&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 }
 </script>
