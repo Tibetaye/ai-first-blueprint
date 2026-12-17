@@ -28,6 +28,10 @@ Opened anywhere else, for example as a plain file or on GitHub Pages, it still w
 
 PDF, Word and PDF-export libraries (pdf.js 3.11.174, mammoth 1.6.0, jsPDF 2.5.1) are loaded from jsDelivr only when needed.
 
+## Cloud accounts and teams
+
+When `config.js` holds a Supabase project URL and public key, the hosted app adds email sign-in, organisations, roles (owner, admin, consultant, viewer), shared client workspaces, version history and a database-enforced audit log, under **Account and team**. Without it, nothing changes. Setup and tests: `saas/README.md`.
+
 ## Not yet built
 
 - Live connectors (Google Ads, Meta, GA4). The agent works on CSV data you upload or paste.
