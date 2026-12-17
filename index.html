@@ -164,6 +164,25 @@ details summary{cursor:pointer;font-weight:600;min-height:32px}
 @media(min-width:601px){.ptab{min-width:860px}.ptab td:first-child{min-width:200px}}
 .labwrap{display:grid;gap:16px;grid-template-columns:minmax(0,1fr) 300px;margin-top:14px}
 @media(max-width:860px){.labwrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.stats{grid-template-columns:1fr 1fr;gap:8px}.stat{padding:10px 12px}.stat b{font-size:24px}.stat span{font-size:13px}}
+.hero3d .hstage{height:clamp(300px,48vh,460px)}
+.hstage.hempty{display:grid;place-items:center;text-align:center;color:#f6ece8;padding:24px;background:radial-gradient(circle at 50% 40%,#3a2a25,#1c1512)}
+.hstage.hempty p{color:#d9cbc5;max-width:36ch;margin:.4em auto 1em}
+.hcap{position:absolute;left:12px;top:12px;z-index:2;color:#f6ece8;pointer-events:none;background:rgba(28,21,18,.78);border-radius:999px;padding:6px 12px;font-size:14px}
+.hcap small{color:#d9cbc5;font-size:12px}
+.hstage .lbl:not(.dept):not(.lead):not(.ai){display:none!important}
+@media(max-width:600px){.hstage .lbl.ai{display:none!important}}
+.hpick{position:absolute;left:12px;bottom:56px;max-width:min(320px,70%);color:#f6ece8;font-size:14px}
+.hpick:empty{display:none}
+.hpick>*{background:rgba(28,21,18,.85);border-radius:12px;padding:10px 12px}
+.nextl{display:flex;gap:10px;align-items:baseline;margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.nextl>span{flex:none;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:#fff;background:var(--teal);border-radius:999px;padding:3px 10px}
+.nextl a{color:var(--ink);text-decoration:none}.nextl small{color:var(--mute);display:block}
+.steps2{display:flex;gap:8px;margin-top:12px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.steps2 a{flex:none;display:flex;gap:8px;align-items:center;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px 7px 7px;font-size:14px;font-weight:600}
+.steps2 i{font-style:normal;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--line);font-size:12px}
+.steps2 a.ok{border-color:var(--ok)}.steps2 a.ok i{background:var(--ok);color:#fff}
+.steps2 a.nx{border-color:var(--teal);background:var(--teal);color:#fff}.steps2 a.nx i{background:#fff;color:var(--teal)}
 .stage{position:relative;height:clamp(380px,62vh,620px);border-radius:16px;overflow:hidden;background:#1c1512;touch-action:none}
 .stage canvas{display:block;outline:none}
 .lbls{position:absolute;inset:0;pointer-events:none;overflow:hidden}
@@ -651,7 +670,7 @@ function done(v){
 }
 function after(){
   showInstall();
-  if(view==='lab'&&labMode==='3d')mountLab();else disposeLab();
+  if(view==='lab'&&labMode==='3d')mountLab();else if(view==='home'&&S.bp&&$('#stage')){labSel='org';mountLab()}else disposeLab();
   if(view==='intake'){const c=$('#chat');if(c)c.scrollTop=c.scrollHeight}
 }
 
@@ -684,7 +703,7 @@ function vHome(){
   const others=W.list.filter(x=>x.id!==W.current);
   const wsCard=`<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Your businesses</h3><span class="row"><button class="sm" data-act="wsNew">New</button>${S.profile.name?'<button class="sm" data-act="wsDup">Duplicate</button><button class="sm ghost" data-act="wsDel">Delete</button>':''}</span></div>
    <div class="wsl" style="margin-top:8px">${(W.list.length?W.list:[{id:W.current,name:wsName(S)}]).map(x=>`<div><span><b>${esc(x.name||'Untitled business')}</b>${x.id===W.current?' <span class="tag t">Open</span>':''}<br><small>${x.updated?'Updated '+esc(when(x.updated)):'Not saved yet'}</small></span>${x.id===W.current?'':`<button class="sm" data-act="wsOpen" data-id="${esc(x.id)}">Open</button>`}</div>`).join('')}</div>
-   <p style="margin:8px 0 0"><small>Rename a business by changing its name in the profile.</small></p></div>`;
+   <p style="margin:8px 0 0"><small>Rename a business by changing its name in the profile. Sample organisations are in the business menu at the top.</small></p></div>`;
   const appCard=`<div class="card"><h3>Get the app</h3><p style="font-size:15px;margin:0 0 6px"><b>Desktop:</b> in the Claude desktop app, use Install app to give MesobMatrix its own window and icon.</p><p style="font-size:15px;margin:0"><b>Phone:</b> open the hosted link in your browser and choose Add to Home Screen. The app then opens full screen and works offline, except Claude features.</p><button class="sm pri hide" style="margin-top:10px" data-act="install" data-inst="1">Install app</button></div>`;
   if(!S.profile.name)return hero+`<div class="g2 sec">${wsCard}${appCard}</div>`;
   const b=S.bp,[nv,nt,nd,nb]=nextStep(),f=b?fin(b):null;
@@ -693,8 +712,12 @@ function vHome(){
   const live=S.agent.runs.filter(r=>r.kind==='live'),pend=live.filter(r=>r.status==='pending').length;
   const act=[...(S.agent.log||[]).slice(-6).reverse().map(l=>[l.at,l.kind,l.text])];if(b)act.push([b.generated,'Blueprint drafted',b.source==='claude'?'By Claude':b.source==='example'?'Example data':'From the agency template']);
   return `<div class="row" style="justify-content:space-between;align-items:end"><div><h1 style="margin-bottom:.15em">${esc(S.profile.name)}</h1><p class="mute" style="margin:0">${[S.profile.industry,S.profile.country,S.profile.size&&S.profile.size+' people'].filter(Boolean).map(esc).join(' · ')} ${S.example?'<span class="tag c">Example data</span>':''}</p></div></div>
-  <div class="next sec" style="margin-top:20px"><div><h2>${esc(nt)}</h2><p>${esc(nd)}</p></div><a class="btn pri" style="background:var(--bg);color:var(--ink);border-color:var(--bg)" href="#${nv}"${nt.includes('org chart')?' data-jumpto="s4"':''}>${esc(nb)}</a></div>
-  <div class="journey" style="margin-top:14px">${steps.map(([k,l,ok])=>`<a href="#${k}" class="${ok?'ok':k===nv?'nx':''}"><b>${l}</b><span>${ok?'Done':k===nv?'Next':'To do'}</span></a>`).join('')}</div>
+  <div class="hero3d sec" style="margin-top:18px">${b?`<div class="stage hstage" id="stage"><div class="lbls" id="lbls"></div><p class="busy" id="stageMsg" style="position:absolute;left:16px;top:12px;color:#d9cbc5">Loading your organisation in 3D</p>
+    <div class="hcap"><b>Your organisation in 3D</b> <small>Drag to turn · tap a shape</small></div>
+    <div class="sctl"><button class="sm" data-act="labSpin" aria-pressed="true">Auto-rotate</button><a class="btn sm pri" href="#lab" data-act="labOpen" data-id="org" data-m="3d">Open AI Lab</a></div><div id="pick" class="hpick"></div></div>`
+    :`<div class="stage hstage hempty"><div><b>Your organisation in 3D appears here</b><p>Draft a blueprint and you will see every department, person and AI agent as a 3D model.</p><a class="btn pri" href="#${nv}">${esc(nb)}</a></div></div>`}</div>
+  <div class="nextl"><span>Next</span><a href="#${nv}"${nt.includes('org chart')?' data-jumpto="s4"':''}><b>${esc(nt)}</b> <small>${esc(nd)}</small></a></div>
+  <div class="steps2">${steps.map(([k,l,ok],i)=>`<a href="#${k}" class="${ok?'ok':k===nv?'nx':''}"><i>${ok?'✓':i+1}</i>${l}</a>`).join('')}</div>
   <div class="stats sec">
    <div class="stat"><b>${b?readiness(b).toFixed(1):'–'}</b><span>AI readiness, out of 4</span></div>
    <div class="stat hi"><b>${f?Math.round(f.hours)+' h':'–'}</b><span>staff hours a month AI could release</span></div>
@@ -703,8 +726,6 @@ function vHome(){
    <div class="stat"><b>${gd[1]?Math.round(gd[0]/gd[1]*100)+'%':'–'}</b><span>integration guide progress</span></div>
   </div>
   <div class="g2 sec"><div class="card"><h3>Recent activity</h3>${act.length?`<div class="wsl">${act.map(([t,k,x])=>`<div><span><b>${esc(k)}</b><br><small>${esc(x)}</small></span><small>${esc(when(t))}</small></div>`).join('')}</div>`:'<p class="mute">Nothing yet.</p>'}</div>${wsCard}</div>
-  <section class="sec"><h2>Sample organisations <small class="mute" style="font-size:14px;font-weight:500">Each opens as a separate business. Your own work stays as it is.</small></h2>
-   <div class="grid">${Object.entries(PRESETS).map(([k,v])=>`<div class="card preset"><span class="tag c">${esc(v.label)}</span><small class="mute" style="display:block;margin-top:6px">${esc(v.orgName||'Northlight Studio, a marketing agency')}</small><p style="margin:10px 0 12px;font-size:15px">${esc(v.blurb)}</p><button class="sm pri" data-act="preset" data-id="${k}">Open this sample</button></div>`).join('')}</div></section>
   <div class="sec">${appCard}</div>`;
 }
 
@@ -1387,6 +1408,7 @@ async function mountLab(){
   const ground=new T.Mesh(new T.CircleGeometry(90,64),new T.MeshLambertMaterial({color:0x271e1a}));ground.rotation.x=-Math.PI/2;sc.add(ground);
   const grid=new T.PolarGridHelper(26,16,8,64,0x40322c,0x40322c);grid.position.y=.01;sc.add(grid);
   if(labSel==='org')buildOrg(L);else{const a=S.bp.agents.find(x=>x.id===labSel);if(a)buildFlow(L,agentFlow(a))}
+  if(st.classList.contains('hstage')){L.dist*=st.clientWidth<600?1.75:1.25;L.pitch=.75}
   L.home={yaw:L.yaw,pitch:L.pitch,dist:L.dist};
   const size=()=>{const w=st.clientWidth,h=st.clientHeight;r.setSize(w,h,false);r.domElement.style.width=w+'px';r.domElement.style.height=h+'px';cam.aspect=w/h;L.fit=w/h<1?Math.min(1.9,.85/(w/h)):1;cam.updateProjectionMatrix()};
   L.ro=new ResizeObserver(size);L.ro.observe(st);size();
@@ -1587,7 +1609,7 @@ document.addEventListener('click',async e=>{
     case 'tourEnd':if(S.tour){S.tour.done=true;save();render()}break;
     case 'quickDraft':if(sample){await genBp();if(S.bp)location.hash='#blueprint'}else{tplBp();location.hash='#blueprint'}break;
     case 'road':S.roadDone[b.dataset.k]=b.checked;save();break;
-    case 'labOpen':labSel=b.dataset.id;labPick=null;{const g=b.dataset.g;if(location.hash==='#lab')render();else location.hash='#lab';setTimeout(()=>{const el=g?document.querySelector('.guidesec'):document.querySelector('.labwrap,.oplist');el?.scrollIntoView({behavior:'smooth'})},250)}break;
+    case 'labOpen':labSel=b.dataset.id;labPick=null;if(b.dataset.m)labMode=b.dataset.m;{const g=b.dataset.g;if(location.hash==='#lab')render();else location.hash='#lab';setTimeout(()=>{const el=g?document.querySelector('.guidesec'):document.querySelector('.labwrap,.oplist');el?.scrollIntoView({behavior:'smooth'})},250)}break;
     case 'labMode':labMode=b.dataset.id;render();break;
     case 'wsDup':await dupWs();break;
     case 'wsOpen':await switchWs(b.dataset.id);break;
