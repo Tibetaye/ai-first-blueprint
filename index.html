@@ -703,6 +703,8 @@ function vHome(){
    <div class="stat"><b>${gd[1]?Math.round(gd[0]/gd[1]*100)+'%':'–'}</b><span>integration guide progress</span></div>
   </div>
   <div class="g2 sec"><div class="card"><h3>Recent activity</h3>${act.length?`<div class="wsl">${act.map(([t,k,x])=>`<div><span><b>${esc(k)}</b><br><small>${esc(x)}</small></span><small>${esc(when(t))}</small></div>`).join('')}</div>`:'<p class="mute">Nothing yet.</p>'}</div>${wsCard}</div>
+  <section class="sec"><h2>Sample organisations <small class="mute" style="font-size:14px;font-weight:500">Each opens as a separate business. Your own work stays as it is.</small></h2>
+   <div class="grid">${Object.entries(PRESETS).map(([k,v])=>`<div class="card preset"><span class="tag c">${esc(v.label)}</span><small class="mute" style="display:block;margin-top:6px">${esc(v.orgName||'Northlight Studio, a marketing agency')}</small><p style="margin:10px 0 12px;font-size:15px">${esc(v.blurb)}</p><button class="sm pri" data-act="preset" data-id="${k}">Open this sample</button></div>`).join('')}</div></section>
   <div class="sec">${appCard}</div>`;
 }
 
@@ -1668,7 +1670,7 @@ if(C?.use){
   Promise.all([C.use('db'),C.use('user')]).then(async([d,u])=>{if(d&&u){db=d;uidSelf=await u.id()}}).catch(()=>{}).finally(boot);
   setTimeout(()=>{if(!ready)boot()},12000);
 }else{$('#outside').classList.remove('hide');(CL.init?Promise.race([CL.init(),new Promise(r=>setTimeout(r,10000))]):Promise.resolve()).finally(()=>{outsideNote();boot()})}
-if('serviceWorker' in navigator&&!C&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&!C&&location.protocol==='https:')navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 </script>
 </body>
